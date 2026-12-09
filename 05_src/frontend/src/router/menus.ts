@@ -29,6 +29,8 @@ export interface MenuNode {
   /** 같은 메뉴로 표시할 다른 화면 주소 (한 메뉴 안의 탭 화면) */
   also?: string[]
   badge?: string
+  /** 하위 메뉴 묶음 제목 (예: 회계 관리 > 수납 · 경비). 같은 값이 이어진 항목을 한 묶음으로 보여 준다 */
+  section?: string
   children?: MenuNode[]
 }
 
@@ -79,16 +81,17 @@ export const academyMenu: MenuNode[] = [
     label: '회계 관리',
     icon: Receipt,
     children: [
-      // 수입: 수납 → 청구 → 교육비 기준
-      { id: 'M-AC-07-7', label: '월별 수납', to: '/billing/collect' },
+      // 수납(수입): 수납 → 청구 → 교육비 기준 → 현금영수증
+      { id: 'M-AC-07-7', section: '수납', label: '월별 수납', to: '/billing/collect' },
       // 청구서·월 일괄 청구·개별 청구를 한 메뉴의 탭으로 (예전 M-AC-07-2·07-6)
-      { id: 'M-AC-07-1', label: '교육비 청구', to: '/billing/invoices', also: ['/billing/batch', '/billing/individual'] },
-      { id: 'M-AC-07-5', label: '교육비 관리', to: '/billing/tuition' },
-      // 비용: 5월 종합소득세 신고 준비 (지출증빙)
-      { id: 'M-AC-07-10', label: '지출 관리', to: '/accounting/expenses', also: ['/accounting/guide'] },
-      { id: 'M-AC-07-11', label: '카드 내역 가져오기', to: '/accounting/import' },
-      { id: 'M-AC-07-12', label: '고정자산·감가상각', to: '/accounting/assets' },
-      { id: 'M-AC-07-13', label: '연간 합계표', to: '/accounting/summary' },
+      { id: 'M-AC-07-1', section: '수납', label: '교육비 청구', to: '/billing/invoices', also: ['/billing/batch', '/billing/individual'] },
+      { id: 'M-AC-07-5', section: '수납', label: '교육비 관리', to: '/billing/tuition' },
+      { id: 'M-AC-07-14', section: '수납', label: '현금영수증', to: '/billing/cash-receipts' },
+      // 경비(비용): 5월 종합소득세 신고 준비 (지출증빙)
+      { id: 'M-AC-07-10', section: '경비', label: '지출 관리', to: '/accounting/expenses', also: ['/accounting/guide'] },
+      { id: 'M-AC-07-11', section: '경비', label: '카드 내역 가져오기', to: '/accounting/import' },
+      { id: 'M-AC-07-12', section: '경비', label: '고정자산·감가상각', to: '/accounting/assets' },
+      { id: 'M-AC-07-13', section: '경비', label: '연간 합계표', to: '/accounting/summary' },
     ],
   },
   {

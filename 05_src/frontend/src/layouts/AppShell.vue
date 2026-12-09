@@ -88,8 +88,23 @@ function toOption(node: MenuNode): MenuOption {
     key: node.to ?? node.id,
     label: node.to ? () => withBadge(node, h(RouterLink, { to: node.to! }, { default: () => node.label })) : () => withBadge(node, node.label),
     icon: node.icon ? () => h(node.icon!, { size: 18 }) : undefined,
-    children: node.children?.map(toOption),
+    children: node.children ? childOptions(node.id, node.children) : undefined,
   }
+}
+/** 하위 메뉴: section 이 같은 항목이 이어지면 묶음 제목(그룹)으로 감싼다 (예: 회계 관리 > 수납 · 경비) */
+function childOptions(parentId: string, children: MenuNode[]): MenuOption[] {
+  const out: MenuOption[] = []
+  for (const c of children) {
+    const last = out[out.length - 1]
+    if (c.section && last?.type === 'group' && last.key === `${parentId}:${c.section}`) {
+      last.children!.push(toOption(c))
+    } else if (c.section) {
+      out.push({ type: 'group', key: `${parentId}:${c.section}`, label: c.section, children: [toOption(c)] })
+    } else {
+      out.push(toOption(c))
+    }
+  }
+  return out
 }
 /** 메뉴 검색어 (공백·대소문자 무시). 상위 메뉴가 일치하면 하위 전체, 아니면 일치하는 하위만 남긴다 */
 const menuQuery = ref('')
@@ -134,7 +149,7 @@ const activeGroup = computed(() => props.menu.find((n) => n.to === activeKey.val
 const groupTopOptions = computed<MenuOption[]>(() =>
   props.menu.map((n) => ({ key: n.id, label: () => withBadge(n, n.label), icon: n.icon ? () => h(n.icon!, { size: 17 }) : undefined })),
 )
-const groupOptions = computed(() => activeGroup.value?.children?.map(toOption) ?? [])
+const groupOptions = computed(() => (activeGroup.value?.children ? childOptions(activeGroup.value.id, activeGroup.value.children) : []))
 function goGroup(id: string) {
   const n = props.menu.find((x) => x.id === id)
   const to = n?.to ?? n?.children?.[0]?.to

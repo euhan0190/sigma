@@ -57,6 +57,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'billing/overdue', redirect: { path: '/billing/collect', query: { tab: 'overdue' } } },
       { path: 'billing/payments', redirect: { path: '/billing/collect', query: { tab: 'payments' } } },
       { path: 'billing/tuition', component: () => import('@/views/academy/billing/TuitionSettingsView.vue'), meta: { title: '교육비 관리' } },
+      { path: 'billing/cash-receipts', component: () => import('@/views/academy/billing/CashReceiptView.vue'), meta: { title: '현금영수증' } },
       // 회계 관리 — 비용(지출증빙)
       { path: 'accounting/expenses', component: () => import('@/views/academy/accounting/ExpenseListView.vue'), meta: { title: '지출 관리' } },
       { path: 'accounting/import', component: () => import('@/views/academy/accounting/ExpenseImportView.vue'), meta: { title: '카드 내역 가져오기' } },
