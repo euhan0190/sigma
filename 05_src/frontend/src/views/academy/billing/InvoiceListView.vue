@@ -52,7 +52,15 @@ const methodOptions = (['TRANSFER', 'CASH', 'CARD'] as const).map((m) => ({ labe
 const columns: DataTableColumns<InvoiceRow> = [
   { type: 'selection', disabled: (r) => r.status === 'PAID' || r.status === 'CANCELED' },
   { title: '청구 번호', key: 'invoiceNo', width: 150, render: (r) => h('span', { class: 'num muted' }, r.invoiceNo) },
-  { title: '학생', key: 'studentName', render: (r) => h('a', { class: 'link', onClick: () => router.push(`/students/${r.studentId}`) }, `${r.studentName} (${r.grade})`) },
+  {
+    title: '학생',
+    key: 'studentName',
+    // 삭제된 학생의 청구서(수납 기록)는 학생 연결 없이 남는다
+    render: (r) =>
+      r.studentId
+        ? h('a', { class: 'link', onClick: () => router.push(`/students/${r.studentId}`) }, `${r.studentName} (${r.grade})`)
+        : h('span', { class: 'muted' }, r.studentName),
+  },
   { title: '내용', key: 'title', render: (r) => h('div', null, [h('div', null, r.title), h('div', { class: 'muted small' }, invoiceItemsText(r))]) },
   { title: '청구액', key: 'total', align: 'right', sorter: (a, b) => a.total - b.total, render: (r) => h('div', { class: 'num' }, [h('div', null, won(r.total)), r.discount ? h('div', { class: 'muted small' }, `할인 ${won(r.discount)}`) : null]) },
   { title: '납부액', key: 'paid', align: 'right', render: (r) => h('span', { class: 'num' }, won(r.paid)) },

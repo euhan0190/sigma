@@ -7,19 +7,11 @@ import {
   ArrowUpRight,
   Banknote,
   CalendarCheck,
-  CircleAlert,
-  Clock,
-  CreditCard,
-  DoorOpen,
-  Megaphone,
-  Send,
   Settings2,
   Sparkles,
   TriangleAlert,
-  UserPlus,
   Users,
   Wallet,
-  Zap,
 } from '@lucide/vue'
 import StatCard from '@/components/StatCard.vue'
 import ChartCard from '@/components/ChartCard.vue'
@@ -32,7 +24,7 @@ import { academy } from '@/api/mock/db'
 import { useAppStore } from '@/stores/app'
 import { useChartBase } from '@/composables/useChart'
 import { status as statusColor } from '@/theme/palette'
-import { dayjs, fromNow, num, percent, wonCompact } from '@/utils/format'
+import { dayjs, num, percent, wonCompact } from '@/utils/format'
 import { ATTENDANCE } from '@/utils/labels'
 
 const router = useRouter()
@@ -120,7 +112,6 @@ const dayProgress = computed(() => {
   return Math.min(100, Math.max(0, ((nowMin - start) / (end - start)) * 100))
 })
 
-const activityIcon = { PAYMENT: CreditCard, STUDENT: UserPlus, CONSULT: Megaphone, ATTENDANCE: TriangleAlert, MESSAGE: Send }
 // 인사말: 로그인한 직원 이름과 역할 (예시 모드는 예시 원장)
 const appStore = useAppStore()
 const ROLE_TITLE: Record<string, string> = { OWNER: '원장님', MANAGER: '실장님', STAFF: '선생님', TEACHER: '선생님' }
@@ -236,8 +227,8 @@ const userTitle = computed(() => ROLE_TITLE[appStore.me?.member?.roleCode ?? 'OW
     <!-- 시간대별 수업·출석 현황 (날짜 이동 가능) -->
     <DashboardLessonBoard v-if="data" />
 
-    <!-- 오늘 수업 + 재원생 변동 + 충원율 -->
-    <div v-if="data" class="grid grid-3">
+    <!-- 오늘 수업 · 오늘 출결 -->
+    <div v-if="data" class="grid grid-2">
       <section class="card rise lessons">
         <div class="card-head">
           <div>
@@ -275,38 +266,6 @@ const userTitle = computed(() => ROLE_TITLE[appStore.me?.member?.roleCode ?? 'OW
           </li>
         </ol>
       </section>
-
-      <ChartCard title="재원생 변동" subtitle="최근 6개월 신규 등록과 퇴원" :table="studentTable">
-        <VueApexCharts type="bar" height="240" :options="studentOptions" :series="studentSeries" />
-        <div class="mini-stats">
-          <div><span class="muted">현재 재원생</span><b>{{ num(data.enrolled) }}명</b></div>
-          <div><span class="muted">6개월 신규</span><b>{{ num(data.monthlyStudents.reduce((s, m) => s + m.joined, 0)) }}명</b></div>
-          <div><span class="muted">6개월 퇴원</span><b>{{ num(data.monthlyStudents.reduce((s, m) => s + m.left, 0)) }}명</b></div>
-        </div>
-      </ChartCard>
-
-      <ChartCard title="반별 충원율" subtitle="정원 대비 현재 수강생" :table="[['반', '수강생', '정원', '충원율'], ...data.classFill.map((c) => [c.name, c.enrolled, c.capacity, percent(c.rate, 0)])]">
-        <ul class="fill-list">
-          <li v-for="c in data.classFill.slice(0, 8)" :key="c.id">
-            <div class="between">
-              <span class="fill-name"><span class="dot" :style="{ background: subjectColor(c.subject) }" />{{ c.name }}</span>
-              <span class="num small"><b>{{ c.enrolled }}</b><span class="muted">/{{ c.capacity }}</span></span>
-            </div>
-            <div class="fill-track">
-              <div class="fill-bar" :style="{ width: `${Math.min(100, c.rate)}%`, background: subjectColor(c.subject) }" />
-            </div>
-            <StatusBadge v-if="c.rate >= 100" tone="critical" label="정원 마감" class="fill-tag" />
-            <StatusBadge v-else-if="c.rate >= 90" tone="warning" label="마감 임박" class="fill-tag" />
-          </li>
-        </ul>
-        <div class="legend-inline muted">
-          <span v-for="s in ['수학', '영어', '국어', '과학']" :key="s"><span class="dot" :style="{ background: subjectColor(s) }" />{{ s }}</span>
-        </div>
-      </ChartCard>
-    </div>
-
-    <!-- 오늘 출결·상담·활동 -->
-    <div v-if="data" class="grid grid-3">
       <ChartCard title="오늘 출결 현황" :subtitle="`체크 대상 ${num(attTotal)}명 (시작된 수업 기준)`" :table="attTable">
         <div class="donut">
           <VueApexCharts type="donut" height="230" :options="attOptions" :series="attSeries" />
@@ -323,6 +282,10 @@ const userTitle = computed(() => ROLE_TITLE[appStore.me?.member?.roleCode ?? 'OW
           </li>
         </ul>
       </ChartCard>
+    </div>
+
+    <!-- 다가오는 상담 · 재원생 변동 -->
+    <div v-if="data" class="grid grid-2">
       <section class="card rise">
         <div class="card-head">
           <div>
@@ -343,30 +306,14 @@ const userTitle = computed(() => ROLE_TITLE[appStore.me?.member?.roleCode ?? 'OW
           </div>
         </div>
       </section>
-
-
-      <section class="card rise">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">최근 활동</h3>
-            <div class="card-sub">학원에서 방금 일어난 일</div>
-          </div>
-          <span class="live small"><Zap :size="13" /> 실시간</span>
+      <ChartCard title="재원생 변동" subtitle="최근 6개월 신규 등록과 퇴원" :table="studentTable">
+        <VueApexCharts type="bar" height="240" :options="studentOptions" :series="studentSeries" />
+        <div class="mini-stats">
+          <div><span class="muted">현재 재원생</span><b>{{ num(data.enrolled) }}명</b></div>
+          <div><span class="muted">6개월 신규</span><b>{{ num(data.monthlyStudents.reduce((s, m) => s + m.joined, 0)) }}명</b></div>
+          <div><span class="muted">6개월 퇴원</span><b>{{ num(data.monthlyStudents.reduce((s, m) => s + m.left, 0)) }}명</b></div>
         </div>
-        <ul class="feed">
-          <li v-for="a in data.activities" :key="a.id">
-            <span class="feed-icon" :class="a.kind"><component :is="activityIcon[a.kind]" :size="14" /></span>
-            <div class="grow">
-              <div class="small">{{ a.text }}</div>
-              <div class="muted tiny"><Clock :size="11" /> {{ fromNow(a.at) }}</div>
-            </div>
-          </li>
-        </ul>
-        <div class="points">
-          <DoorOpen :size="14" /> 메시지 포인트 <b>{{ num(data.messagePoints) }}P</b>
-          <CircleAlert v-if="data.messagePoints < 1000" :size="14" class="warn" />
-        </div>
-      </section>
+      </ChartCard>
     </div>
   </div>
 </template>
@@ -725,61 +672,6 @@ const userTitle = computed(() => ROLE_TITLE[appStore.me?.member?.roleCode ?? 'OW
   margin-top: 2px;
 }
 
-/* ---------- 충원율 ---------- */
-.fill-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-.fill-list li {
-  position: relative;
-}
-.fill-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.fill-track {
-  height: 8px;
-  border-radius: 8px;
-  background: var(--surface-2);
-  margin-top: 6px;
-  overflow: hidden;
-}
-.fill-bar {
-  height: 100%;
-  border-radius: 8px;
-  animation: grow 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  transform-origin: left;
-}
-@keyframes grow {
-  from {
-    transform: scaleX(0);
-  }
-}
-.fill-tag {
-  position: absolute;
-  right: 52px;
-  top: -2px;
-  transform: scale(0.88);
-  transform-origin: right;
-}
-.legend-inline {
-  display: flex;
-  gap: 14px;
-  font-size: 12px;
-  margin-top: 14px;
-}
-.legend-inline span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
 /* ---------- 리스트 ---------- */
 .date-chip {
   width: 52px;
@@ -804,50 +696,5 @@ const userTitle = computed(() => ROLE_TITLE[appStore.me?.member?.roleCode ?? 'OW
 }
 .date-chip.today small {
   color: rgba(255, 255, 255, 0.85);
-}
-.feed {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 12px;
-}
-.feed li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-.feed-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  flex: none;
-  background: var(--surface-2);
-  color: var(--text-2);
-}
-.feed-icon.PAYMENT {
-  color: var(--good-text);
-}
-.feed-icon.ATTENDANCE {
-  color: var(--warning);
-}
-.feed-icon.STUDENT,
-.feed-icon.MESSAGE {
-  color: var(--brand);
-}
-.points {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  font-size: 12.5px;
-  color: var(--text-2);
-}
-.warn {
-  color: var(--warning);
 }
 </style>

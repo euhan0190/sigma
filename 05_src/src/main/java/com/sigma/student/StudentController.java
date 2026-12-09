@@ -690,7 +690,7 @@ class StudentController {
   /**
    * 학생 삭제 — 퇴원(WITHDRAWN) 처리된 학생만 지울 수 있다. 재원·휴원 학생은 409.
    *
-   * <p>학생과 관련된 기록과 개인정보를 모두 지운다: 상담(상담 기록·상담 요청·답변, 이 학생으로 전환된 신규 상담), 청구·수납·환불, 출결·등하원, 반
+   * <p>학생과 관련된 기록과 개인정보를 모두 지운다: 상담(상담 기록·상담 요청·답변, 이 학생으로 전환된 신규 상담), 결제 없는 청구서, 출결·등하원, 반
    * 배정·수강료·할인, 성적·과제·학습·포인트, 사진·일정, 다른 학생과 연결되지 않은 보호자. 문자 발송 이력은 포인트 차감 근거라 행은 남기되 학생·보호자 연결과
    * 연락처·발송 문구를 지운다.
    */
@@ -767,27 +767,41 @@ class StudentController {
             guardians);
     consults += purge("delete from consultation_lead where converted_student_id = ?", id);
 
-    // 청구·수납·환불
+    // 청구·수납: 결제가 한 번도 없는 청구서는 지우고, 결제가 있는 청구서(수납·환불 기록)는 남기되 학생 연결과 납부자 이름·결제 링크를 지운다
     purge(
         """
-        delete from refund where payment_id in
-          (select p.id from tuition_payment p join invoice i on i.id = p.invoice_id where i.student_id = ?)
+        delete from invoice_item
+         where invoice_id in (select i.id from invoice i where i.student_id = ?
+                                 and not exists (select 1 from tuition_payment p where p.invoice_id = i.id))
         """,
         id);
+    int invoices =
+        purge(
+            """
+            delete from invoice i where i.student_id = ?
+               and not exists (select 1 from tuition_payment p where p.invoice_id = i.id)
+            """,
+            id);
     purge(
-        "delete from tuition_payment where invoice_id in (select id from invoice where student_id = ?)",
+        """
+        update tuition_payment set payer_name = null
+         where invoice_id in (select id from invoice where student_id = ?)
+        """,
         id);
-    purge(
-        "delete from invoice_item where invoice_id in (select id from invoice where student_id = ?)",
-        id);
-    // 다른 학생 청구서에 묶인 항목은 남기고 이 학생 수강료와의 연결만 끊는다
+    int keptInvoices =
+        purge(
+            """
+            update invoice set student_id = null, pay_link_token = null, payssam_url = null, updated_at = now()
+             where student_id = ?
+            """,
+            id);
+    // 다른 청구서에 묶인 항목은 남기고 이 학생 수강료와의 연결만 끊는다
     purge(
         """
         update invoice_item set student_tuition_id = null
          where student_tuition_id in (select id from student_tuition where student_id = ?)
         """,
         id);
-    int invoices = purge("delete from invoice where student_id = ?", id);
 
     // 학습·과제·성적·포인트
     purge(
@@ -826,7 +840,8 @@ class StudentController {
         Map.of(
             "studentNo", target.studentNo(),
             "consults", String.valueOf(consults),
-            "invoices", String.valueOf(invoices),
+            "invoicesDeleted", String.valueOf(invoices),
+            "invoicesKept", String.valueOf(keptInvoices),
             "attendance", String.valueOf(attendance),
             "checkins", String.valueOf(checkins),
             "guardians", String.valueOf(guardianCount),

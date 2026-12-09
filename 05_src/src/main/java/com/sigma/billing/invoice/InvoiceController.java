@@ -890,8 +890,8 @@ class InvoiceController {
     return jdbc.sql(
             """
             select p.id, p.invoice_id, i.student_id, p.method, p.channel, p.amount, coalesce(p.paid_at, p.created_at) as paid_at,
-                   p.status, s.name as student_name, i.invoice_no, i.title, p.cash_receipt
-              from tuition_payment p join invoice i on i.id = p.invoice_id join student s on s.id = i.student_id
+                   p.status, coalesce(s.name, '(삭제된 학생)') as student_name, i.invoice_no, i.title, p.cash_receipt
+              from tuition_payment p join invoice i on i.id = p.invoice_id left join student s on s.id = i.student_id
              where ?::date is null
                 or (coalesce(p.paid_at, p.created_at) >= ?::date at time zone 'Asia/Seoul'
                     and coalesce(p.paid_at, p.created_at) < (?::date + interval '1 month') at time zone 'Asia/Seoul')
@@ -1347,8 +1347,8 @@ class InvoiceController {
                             ((Number) row.get("discount_amount")).longValue())));
     return jdbc.sql(
             """
-            select i.*, s.name as student_name, s.grade, g.phone_enc as guardian_phone
-              from invoice i join student s on s.id = i.student_id
+            select i.*, coalesce(s.name, '(삭제된 학생)') as student_name, s.grade, g.phone_enc as guardian_phone
+              from invoice i left join student s on s.id = i.student_id
               left join lateral (select g.phone_enc from student_guardian sg join guardian g on g.id = sg.guardian_id
                                   where sg.student_id = s.id order by sg.is_primary desc limit 1) g on true
             """

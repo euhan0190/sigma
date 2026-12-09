@@ -201,7 +201,7 @@ class BillingAutomation {
           List<UUID> students =
               jdbc.sql(
                       """
-                      select student_id from invoice where status in ('UNPAID', 'PARTIAL')
+                      select student_id from invoice where status in ('UNPAID', 'PARTIAL') and student_id is not null
                        group by student_id
                       having min(due_date) <= ?::date - ?
                          and (max(last_reminded_at) is null or max(last_reminded_at) < now() - make_interval(days => ?) + interval '1 hour')

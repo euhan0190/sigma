@@ -797,14 +797,20 @@ export function deleteStudentPhoto(id: string): Promise<void> {
   return respond(undefined, 150)
 }
 
-/** 학생 삭제. 퇴원 처리된 학생만 가능하며 상담·청구·출결 등 학생의 모든 기록과 개인정보를 함께 지운다. */
+/** 학생 삭제. 퇴원 처리된 학생만 가능하며 상담·출결 등 학생의 기록과 개인정보를 지운다. 수납 기록(결제가 있는 청구서)은 남긴다. */
 export function deleteStudent(id: string): Promise<void> {
   if (isReal('students')) return del(`/academy/students/${id}`)
   if (db.students.find((x) => x.id === id)?.status !== 'WITHDRAWN') {
     return Promise.reject(new Error('퇴원 처리된 학생만 삭제할 수 있습니다. 먼저 퇴원 처리하세요.'))
   }
   db.students.splice(db.students.findIndex((x) => x.id === id), 1)
-  for (const list of [db.enrollments, db.studentTuitions, db.attendance, db.invoices, db.consultNotes] as { studentId?: string }[][]) {
+  for (let i = db.invoices.length - 1; i >= 0; i--) {
+    const inv = db.invoices[i]!
+    if (inv.studentId !== id) continue
+    if (inv.paid > 0) inv.studentId = ''
+    else db.invoices.splice(i, 1)
+  }
+  for (const list of [db.enrollments, db.studentTuitions, db.attendance, db.consultNotes] as { studentId?: string }[][]) {
     for (let i = list.length - 1; i >= 0; i--) if (list[i]!.studentId === id) list.splice(i, 1)
   }
   return respond(undefined, 200)

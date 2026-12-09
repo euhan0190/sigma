@@ -244,9 +244,10 @@ class StudentManageApiIT extends IntegrationTestSupport {
   }
 
   @Test
-  @DisplayName("재원 학생은 삭제할 수 없고(409), 퇴원 후 삭제하면 청구·수납 기록까지 지워진다")
+  @DisplayName("재원 학생은 삭제할 수 없고(409), 퇴원 후 삭제하면 결제 없는 청구서는 지워지고 수납 기록은 학생 연결만 끊겨 남는다")
   void onlyWithdrawnStudentCanBeDeleted() {
     String id = create("청구학생" + suffix(), phone());
+    String unpaidNo = "D-" + suffix();
     platformDb
         .jdbc()
         .sql(
@@ -255,17 +256,59 @@ class StudentManageApiIT extends IntegrationTestSupport {
                                  gross_amount, discount_amount, total_amount, due_date)
             values (?, ?, ?::uuid, ?, 'MANUAL', '수강료', 100000, 0, 100000, ?)
             """)
-        .params(demo.tenantId(), demo.branchId(), id, "D-" + suffix(), LocalDate.now())
+        .params(demo.tenantId(), demo.branchId(), id, unpaidNo, LocalDate.now())
         .update();
     Response r = api.delete(STUDENTS + "/" + id, owner);
     assertThat(r.status()).isEqualTo(409);
     assertThat((String) r.json("$.detail")).contains("퇴원 처리된 학생만");
     assertThat(api.get(STUDENTS + "/" + id, owner).status()).isEqualTo(200);
 
+    // 결제가 있는 청구서 (수납 기록)
+    String paidNo = "P-" + suffix();
+    UUID paidInvoice =
+        platformDb
+            .jdbc()
+            .sql(
+                """
+                insert into invoice (tenant_id, branch_id, student_id, invoice_no, source, title,
+                                     gross_amount, discount_amount, total_amount, paid_amount, status, due_date)
+                values (?, ?, ?::uuid, ?, 'MANUAL', '수강료', 50000, 0, 50000, 50000, 'PAID', ?) returning id
+                """)
+            .params(demo.tenantId(), demo.branchId(), id, paidNo, LocalDate.now())
+            .query(UUID.class)
+            .single();
+    platformDb
+        .jdbc()
+        .sql(
+            """
+            insert into tuition_payment (tenant_id, invoice_id, method, channel, amount, status, payer_name, paid_at)
+            values (?, ?, 'CASH', 'OFFLINE', 50000, 'PAID', '홍길동 어머니', now())
+            """)
+        .params(demo.tenantId(), paidInvoice)
+        .update();
+
     withdraw(id);
     Response deleted = api.delete(STUDENTS + "/" + id, owner);
     assertThat(deleted.status()).as(deleted.body()).isEqualTo(204);
     assertThat(count("select count(*) from invoice where student_id = ?::uuid", id)).isZero();
+    // 결제 없는 청구서는 지워지고, 수납 기록은 남되 학생 연결·납부자 이름이 지워진다
+    assertThat(count("select count(*) from invoice where invoice_no = ?", unpaidNo)).isZero();
+    assertThat(
+            count(
+                "select count(*) from invoice where invoice_no = ? and student_id is null", paidNo))
+        .isEqualTo(1);
+    assertThat(
+            count(
+                """
+                select count(*) from tuition_payment p join invoice i on i.id = p.invoice_id
+                 where i.invoice_no = ? and p.amount = 50000 and p.payer_name is null
+                """,
+                paidNo))
+        .isEqualTo(1);
+    // 수납 내역 화면에도 그대로 나온다
+    Response payments = api.get("/api/v1/academy/payments", owner);
+    assertThat(payments.status()).isEqualTo(200);
+    assertThat(payments.body()).contains(paidNo).contains("(삭제된 학생)");
   }
 
   private void withdraw(String id) {

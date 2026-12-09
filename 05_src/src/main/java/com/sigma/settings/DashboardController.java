@@ -315,8 +315,8 @@ class DashboardController {
     List<Activity> out = new ArrayList<>();
     jdbc.sql(
             """
-            (select 'PAYMENT' as kind, p.id::text as id, s.name || ' 학생 수강료 ' || to_char(p.amount, 'FM999,999,999,990') || '원 수납' as text, coalesce(p.paid_at, p.created_at) as at
-               from tuition_payment p join invoice i on i.id = p.invoice_id join student s on s.id = i.student_id
+            (select 'PAYMENT' as kind, p.id::text as id, coalesce(s.name, '(삭제된 학생)') || ' 학생 수강료 ' || to_char(p.amount, 'FM999,999,999,990') || '원 수납' as text, coalesce(p.paid_at, p.created_at) as at
+               from tuition_payment p join invoice i on i.id = p.invoice_id left join student s on s.id = i.student_id
               where p.status = 'PAID' order by 4 desc limit 8)
             union all
             (select 'STUDENT', s.id::text, s.name || ' 학생 등록 (' || coalesce(s.grade, '') || ')', s.created_at
