@@ -22,10 +22,11 @@ import {
   useMessage,
   type DataTableColumns,
 } from 'naive-ui'
-import { BookOpen, Download, Paperclip, Plus, Search, Trash2, Upload } from '@lucide/vue'
+import { BookOpen, Download, Paperclip, Plus, Search, Table2, Trash2, Upload } from '@lucide/vue'
 import PageHeader from '@/components/PageHeader.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import AuthFile from '@/components/AuthFile.vue'
+import GridEditor, { type GridColumn, type GridInitialRow } from '@/components/GridEditor.vue'
 import {
   DEFAULT_SETTING,
   FLAGS,
@@ -33,6 +34,7 @@ import {
   PROOF_TYPES,
   accountOf,
   accountOptions,
+  bulkSaveExpenses,
   createExpense,
   deleteExpense,
   deleteExpenseFile,
@@ -267,6 +269,80 @@ async function markSpouse(excluded: boolean) {
   }
 }
 
+// ---------------------------------------------------------------------
+// 그리드 입력 (엑셀처럼 여러 건을 한 번에 입력·수정, 엑셀 범위 붙여넣기)
+// ---------------------------------------------------------------------
+const gridMode = ref(route.query.mode === 'grid')
+const gridRows = ref<GridInitialRow[]>([])
+const gridColumns: GridColumn[] = [
+  { name: 'spentOn', label: '날짜', type: 'date', required: true, width: 110 },
+  { name: 'amount', label: '금액', type: 'number', required: true, width: 110 },
+  { name: 'merchant', label: '거래처(가맹점)', required: true, width: 160 },
+  { name: 'account', label: '계정과목', type: 'select', options: accountOptions, required: true, width: 150 },
+  { name: 'payMethod', label: '결제수단', type: 'select', options: payOptions, required: true, width: 110 },
+  { name: 'proofType', label: '증빙 종류', type: 'select', options: proofOptions.map((o) => ({ label: PROOF_TYPES[o.value], value: o.value })), required: true, width: 140 },
+  { name: 'businessRatio', label: '사업비율(%)', type: 'number', width: 84 },
+  { name: 'counterparty', label: '상대방·관계', width: 130 },
+  { name: 'memo', label: '메모', width: 200 },
+]
+const gridRo = [
+  { name: 'deductible', label: '경비 반영' },
+  { name: 'flags', label: '확인 사항' },
+]
+const gridDefaults = computed(() => ({
+  spentOn: (dayjs().year() === year.value ? dayjs() : dayjs(`${year.value}-12-31`)).format('YYYY-MM-DD'),
+  payMethod: 'OWN_CARD',
+  proofType: 'CARD',
+  businessRatio: '100',
+}))
+function toGridRow(r: Expense): GridInitialRow {
+  return {
+    id: r.id,
+    vals: { spentOn: r.spentOn, amount: String(r.amount), merchant: r.merchant, account: r.account, payMethod: r.payMethod, proofType: r.proofType, businessRatio: String(r.businessRatio), counterparty: r.counterparty ?? '', memo: r.memo ?? '' },
+    ro: { deductible: won(r.deductible), flags: r.flags.filter((f) => f !== 'RATIO').map((f) => FLAGS[f].label).join(', ') || '정상' },
+  }
+}
+/** 그리드를 열거나 연·월을 바꿀 때만 다시 채운다 (저장 후 목록을 새로 불러와도 그리드의 저장 표시는 유지) */
+function refillGrid() {
+  gridRows.value = shown.value
+    .slice()
+    .sort((a, b) => a.spentOn.localeCompare(b.spentOn) || a.createdAt.localeCompare(b.createdAt))
+    .map(toGridRow)
+}
+function openGrid() {
+  refillGrid()
+  gridMode.value = true
+  router.replace({ query: { ...route.query, mode: 'grid' } })
+}
+function closeGrid() {
+  gridMode.value = false
+  router.replace({ query: { ...route.query, mode: undefined } })
+}
+watch([year, month], () => {
+  if (gridMode.value) loadedThen(refillGrid)
+})
+let afterLoad: (() => void) | null = null
+function loadedThen(fn: () => void) {
+  afterLoad = fn
+}
+watch(loading, (on) => {
+  if (!on && afterLoad) {
+    afterLoad()
+    afterLoad = null
+  }
+})
+onMounted(() => {
+  if (gridMode.value) loadedThen(refillGrid)
+})
+// 단건 입력과 같은 규칙: 결제수단에 맞춰 증빙 종류, 경조사비는 청첩장·부고
+function gridCellChange(vals: Record<string, string>, name: string) {
+  if (name === 'account' && vals.account === 'EVENT_GIFT') vals.proofType = 'EVENT_NOTICE'
+  if (name === 'payMethod') {
+    if (vals.payMethod === 'OWN_CARD' || vals.payMethod === 'SPOUSE_CARD') vals.proofType = 'CARD'
+    else if (vals.payMethod === 'CASH') vals.proofType = 'CASH_RECEIPT'
+  }
+}
+
 /** 간편장부 형식(날짜·거래내용·거래처·비용·증빙) CSV */
 function exportCsv() {
   const head = ['일자', '계정과목', '거래내용', '거래처', '금액', '경비반영액', '사업사용비율(%)', '결제수단', '증빙', '상대방·관계', '확인사항', '첨부']
@@ -295,7 +371,8 @@ function exportSpouse() {
       <NButton secondary @click="router.push('/accounting/guide')"><template #icon><BookOpen :size="16" /></template>지출증빙 안내</NButton>
       <NButton secondary @click="router.push('/accounting/import')"><template #icon><Upload :size="16" /></template>카드 내역 가져오기</NButton>
       <NButton secondary @click="exportCsv"><template #icon><Download :size="16" /></template>장부 내려받기</NButton>
-      <NButton type="primary" :disabled="closed" @click="openNew"><template #icon><Plus :size="16" /></template>지출 입력</NButton>
+      <NButton v-if="!gridMode" secondary :disabled="closed" @click="openGrid"><template #icon><Table2 :size="16" /></template>그리드 입력</NButton>
+      <NButton type="primary" :disabled="closed" @click="openNew"><template #icon><Plus :size="16" /></template>단건 입력</NButton>
     </PageHeader>
 
     <NAlert v-if="closed" type="info" class="mb" :show-icon="true">{{ year }}년은 신고를 마쳐 마감한 연도입니다. 고치려면 연간 합계표 &gt; 기준·마감에서 마감을 푸세요.</NAlert>
@@ -333,7 +410,22 @@ function exportSpouse() {
       </template>
     </section>
 
-    <section class="card rise">
+    <GridEditor
+      v-if="gridMode"
+      class="rise"
+      :columns="gridColumns"
+      :ro-columns="gridRo"
+      :rows="gridRows"
+      :defaults="gridDefaults"
+      :loading="loading && !gridRows.length"
+      :readonly="closed"
+      :on-cell-change="gridCellChange"
+      :save="bulkSaveExpenses"
+      @saved="load"
+      @close="closeGrid"
+    />
+
+    <section v-else class="card rise">
       <NDataTable
         v-model:checked-row-keys="checked"
         :columns="columns"

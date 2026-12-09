@@ -5,7 +5,9 @@ import com.sigma.shared.error.ErrorCode;
 import com.sigma.shared.security.AccessGuard;
 import com.sigma.shared.security.CurrentUser;
 import com.sigma.shared.security.Permission;
+import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Valid;
+import jakarta.validation.Validator;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -17,7 +19,10 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -29,7 +34,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -116,14 +123,46 @@ class ExpenseController {
 
   record StoredFile(String fileName, String contentType, byte[] data) {}
 
+  /**
+   * 그리드 입력 한 행. 엑셀 붙여넣기 값을 그대로 받으므로 모두 문자열이고, 형식 오류는 그 칸의 오류로 돌려준다. id 가 있으면 수정, delete 면 삭제, 둘 다
+   * 없으면 신규.
+   */
+  record BulkRow(
+      String id,
+      Boolean delete,
+      String spentOn,
+      String amount,
+      String merchant,
+      String account,
+      String payMethod,
+      String proofType,
+      String businessRatio,
+      String counterparty,
+      String memo) {}
+
+  record BulkRequest(@NotNull @Size(max = 1000) List<BulkRow> rows) {}
+
+  record BulkItem(int index, boolean ok, UUID id, String error, Map<String, String> fieldErrors) {}
+
+  record BulkResult(int total, int success, int failed, List<BulkItem> results) {}
+
   private final JdbcClient jdbc;
   private final AccessGuard guard;
   private final Accounting accounting;
+  private final Validator validator;
+  private final TransactionTemplate tx;
 
-  ExpenseController(DataSource dataSource, AccessGuard guard, Accounting accounting) {
+  ExpenseController(
+      DataSource dataSource,
+      AccessGuard guard,
+      Accounting accounting,
+      Validator validator,
+      PlatformTransactionManager transactionManager) {
     this.jdbc = JdbcClient.create(dataSource);
     this.guard = guard;
     this.accounting = accounting;
+    this.validator = validator;
+    this.tx = new TransactionTemplate(transactionManager);
   }
 
   /** 기간 지출 목록 (기본: 올해) */
@@ -223,6 +262,10 @@ class ExpenseController {
   @Transactional
   Expense create(@Valid @RequestBody Save r) {
     CurrentUser user = guard.write(Permission.BILLING_WRITE);
+    return find(insert(user, r));
+  }
+
+  private UUID insert(CurrentUser user, Save r) {
     Accounting.validateCodes(r.account(), r.payMethod(), r.proofType());
     accounting.requireOpen(r.spentOn());
     UUID id =
@@ -247,13 +290,18 @@ class ExpenseController {
                 user.memberId())
             .query(UUID.class)
             .single();
-    return find(id);
+    return id;
   }
 
   @PutMapping("/expenses/{id}")
   @Transactional
   Expense update(@PathVariable UUID id, @Valid @RequestBody Save r) {
     guard.write(Permission.BILLING_WRITE);
+    change(id, r);
+    return find(id);
+  }
+
+  private void change(UUID id, Save r) {
     Accounting.validateCodes(r.account(), r.payMethod(), r.proofType());
     accounting.requireOpen(find(id).spentOn(), r.spentOn());
     jdbc.sql(
@@ -275,7 +323,6 @@ class ExpenseController {
             Boolean.TRUE.equals(r.spouseExcluded()),
             id)
         .update();
-    return find(id);
   }
 
   @DeleteMapping("/expenses/{id}")
@@ -283,8 +330,136 @@ class ExpenseController {
   @Transactional
   void delete(@PathVariable UUID id) {
     guard.write(Permission.BILLING_WRITE);
+    remove(id);
+  }
+
+  private void remove(UUID id) {
     accounting.requireOpen(find(id).spentOn());
     jdbc.sql("delete from expense where id = ?").param(id).update();
+  }
+
+  /**
+   * 그리드 입력 저장. 행마다 따로 처리(행마다 트랜잭션)하므로 한 행이 실패해도 나머지는 저장된다. 결과는 보낸 순서대로 돌려준다.
+   *
+   * <p>수정할 때 배우자 공제 제외 표시는 그리드에 없는 값이라 기존 값을 그대로 둔다.
+   */
+  @PostMapping("/expenses/bulk")
+  BulkResult bulk(@Valid @RequestBody BulkRequest req) {
+    CurrentUser user = guard.write(Permission.BILLING_WRITE);
+    List<BulkItem> results = new ArrayList<>();
+    for (int i = 0; i < req.rows().size(); i++) {
+      results.add(bulkRow(user, i, req.rows().get(i)));
+    }
+    int ok = (int) results.stream().filter(BulkItem::ok).count();
+    return new BulkResult(results.size(), ok, results.size() - ok, results);
+  }
+
+  private BulkItem bulkRow(CurrentUser user, int index, BulkRow row) {
+    UUID id;
+    try {
+      id = row.id() == null || row.id().isBlank() ? null : UUID.fromString(row.id());
+    } catch (IllegalArgumentException ex) {
+      return new BulkItem(index, false, null, "잘못된 행입니다.", Map.of());
+    }
+    if (Boolean.TRUE.equals(row.delete())) {
+      if (id == null) {
+        return new BulkItem(index, true, null, null, Map.of());
+      }
+      return run(index, id, () -> remove(id));
+    }
+    Map<String, String> fe = new LinkedHashMap<>();
+    LocalDate spentOn = null;
+    try {
+      spentOn =
+          row.spentOn() == null || row.spentOn().isBlank()
+              ? null
+              : LocalDate.parse(row.spentOn().strip());
+    } catch (DateTimeParseException ex) {
+      fe.put("spentOn", "날짜는 YYYY-MM-DD 형식으로 입력하세요");
+    }
+    Long amount = number(row.amount(), "amount", "금액은 숫자로 입력하세요", fe);
+    Long ratio = number(row.businessRatio(), "businessRatio", "사업 비율은 숫자(%)로 입력하세요", fe);
+    String account = blank(row.account());
+    String payMethod = blank(row.payMethod());
+    String proofType = blank(row.proofType());
+    if (account != null && !Accounting.ACCOUNTS.containsKey(account)) {
+      fe.put("account", "목록에 있는 계정과목을 고르세요");
+    }
+    if (payMethod != null && !Accounting.PAY_METHODS.contains(payMethod)) {
+      fe.put("payMethod", "목록에 있는 결제수단을 고르세요");
+    }
+    if (proofType != null && !Accounting.PROOF_TYPES.contains(proofType)) {
+      fe.put("proofType", "목록에 있는 증빙 종류를 고르세요");
+    }
+    Boolean spouse =
+        id == null
+            ? Boolean.FALSE
+            : jdbc.sql("select spouse_excluded from expense where id = ?")
+                .param(id)
+                .query(Boolean.class)
+                .optional()
+                .orElse(Boolean.FALSE);
+    Save save =
+        new Save(
+            spentOn,
+            amount,
+            row.merchant() == null ? null : row.merchant().strip(),
+            account,
+            payMethod,
+            proofType,
+            ratio == null ? null : ratio.intValue(),
+            row.counterparty(),
+            row.memo(),
+            spouse);
+    for (ConstraintViolation<Save> v : validator.validate(save)) {
+      fe.putIfAbsent(v.getPropertyPath().toString(), label(v));
+    }
+    if (!fe.isEmpty()) {
+      return new BulkItem(index, false, id, "입력값을 확인하세요.", fe);
+    }
+    if (id == null) {
+      try {
+        UUID created = tx.execute(status -> insert(user, save));
+        return new BulkItem(index, true, created, null, Map.of());
+      } catch (BusinessException ex) {
+        return new BulkItem(index, false, null, ex.getMessage(), Map.of());
+      }
+    }
+    return run(index, id, () -> change(id, save));
+  }
+
+  private BulkItem run(int index, UUID id, Runnable work) {
+    try {
+      tx.executeWithoutResult(status -> work.run());
+      return new BulkItem(index, true, id, null, Map.of());
+    } catch (BusinessException ex) {
+      return new BulkItem(index, false, id, ex.getMessage(), Map.of());
+    }
+  }
+
+  private static Long number(String raw, String field, String msg, Map<String, String> fe) {
+    if (raw == null || raw.isBlank()) {
+      return null;
+    }
+    try {
+      return Long.parseLong(raw.replaceAll("[,\\s원₩%]", ""));
+    } catch (NumberFormatException ex) {
+      fe.put(field, msg);
+      return null;
+    }
+  }
+
+  private static String label(ConstraintViolation<Save> v) {
+    return switch (v.getPropertyPath().toString()) {
+      case "spentOn" -> "날짜를 입력하세요";
+      case "amount" -> "금액은 0보다 커야 합니다";
+      case "merchant" -> v.getMessage().contains("100") ? "100자까지 입력할 수 있습니다" : "거래처(가맹점)를 입력하세요";
+      case "account" -> "계정과목을 고르세요";
+      case "payMethod" -> "결제수단을 고르세요";
+      case "proofType" -> "증빙 종류를 고르세요";
+      case "businessRatio" -> "사업 비율은 1~100(%) 사이로 입력하세요";
+      default -> v.getMessage();
+    };
   }
 
   /** 배우자 카드 결제분: 배우자 연말정산 카드 공제에서 뺐는지 한꺼번에 표시 */

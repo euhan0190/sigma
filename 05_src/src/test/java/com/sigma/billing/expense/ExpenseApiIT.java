@@ -203,6 +203,75 @@ class ExpenseApiIT extends IntegrationTestSupport {
     }
   }
 
+  @Test
+  @DisplayName("그리드 일괄 저장: 행마다 따로 처리하고, 잘못된 칸은 그 칸 오류로 돌려주며 신규·수정·삭제가 한 번에 된다")
+  void bulkSave() {
+    String tag = suffix();
+    String existing =
+        api.post(EXPENSES, owner, expense("SUPPLIES", 10_000, "OWN_CARD", "CARD")).json("$.id");
+    List<Map<String, Object>> rows =
+        List.of(
+            // 0: 신규 (엑셀에서 붙여넣은 듯한 값: 쉼표·원 단위)
+            Map.of(
+                "spentOn", YEAR + "-04-01",
+                "amount", "12,000원",
+                "merchant", "그리드상점-" + tag,
+                "account", "BOOKS",
+                "payMethod", "OWN_CARD",
+                "proofType", "CARD",
+                "businessRatio", "100"),
+            // 1: 날짜·금액·계정과목 오류
+            Map.of(
+                "spentOn", "2031/13/45",
+                "amount", "abc",
+                "merchant", "오류상점-" + tag,
+                "account", "NOPE",
+                "payMethod", "OWN_CARD",
+                "proofType", "CARD"),
+            // 2: 기존 건 수정
+            Map.of(
+                "id", existing,
+                "spentOn", YEAR + "-03-10",
+                "amount", "15000",
+                "merchant", "수정상점-" + tag,
+                "account", "SUPPLIES",
+                "payMethod", "CASH",
+                "proofType", "CASH_RECEIPT",
+                "businessRatio", "50"));
+    Response r = api.post(EXPENSES + "/bulk", owner, Map.of("rows", rows));
+    assertThat(r.status()).as(r.body()).isEqualTo(200);
+    assertThat((Integer) r.json("$.success")).isEqualTo(2);
+    assertThat((Integer) r.json("$.failed")).isEqualTo(1);
+    assertThat((Boolean) r.json("$.results[1].ok")).isFalse();
+    Map<String, String> fe = r.json("$.results[1].fieldErrors");
+    assertThat(fe).containsKeys("spentOn", "amount", "account");
+    String created = r.json("$.results[0].id");
+
+    List<Map<String, Object>> list =
+        api.get(EXPENSES + "?from=" + YEAR + "-01-01&to=" + YEAR + "-12-31", owner).json("$");
+    Map<String, Object> c =
+        list.stream().filter(e -> created.equals(e.get("id"))).findFirst().orElseThrow();
+    assertThat(((Number) c.get("amount")).longValue()).isEqualTo(12_000);
+    Map<String, Object> u =
+        list.stream().filter(e -> existing.equals(e.get("id"))).findFirst().orElseThrow();
+    assertThat(u.get("merchant")).isEqualTo("수정상점-" + tag);
+    assertThat(((Number) u.get("businessRatio")).intValue()).isEqualTo(50);
+    assertThat(list).noneMatch(e -> ("오류상점-" + tag).equals(e.get("merchant")));
+
+    // 삭제도 같은 API로
+    Response del =
+        api.post(
+            EXPENSES + "/bulk",
+            owner,
+            Map.of(
+                "rows",
+                List.of(
+                    Map.of("id", created, "delete", true),
+                    Map.of("id", existing, "delete", true))));
+    assertThat(del.status()).as(del.body()).isEqualTo(200);
+    assertThat((Integer) del.json("$.success")).isEqualTo(2);
+  }
+
   private static String suffix() {
     return java.util.UUID.randomUUID().toString().substring(0, 8);
   }

@@ -4,6 +4,7 @@
  * 증빙 기준 문구는 국세청 일반 기준과 세무 안내 자료를 정리한 것으로, 신고 전 세무사·국세청(126) 확인을 권한다.
  */
 import { del, get, getBlob, post, postForm, put } from './client'
+import type { GridBulkResult, GridSaveRow } from '@/components/GridEditor.vue'
 
 export type PayMethod = 'OWN_CARD' | 'SPOUSE_CARD' | 'TRANSFER' | 'CASH' | 'OTHER'
 export type ProofType = 'CARD' | 'CASH_RECEIPT' | 'TAX_INVOICE' | 'INVOICE' | 'SIMPLE_RECEIPT' | 'EVENT_NOTICE' | 'OTHER_DOC' | 'NONE'
@@ -118,6 +119,8 @@ export const listExpenses = (from: string, to: string) => get<Expense[]>(`/acade
 export const createExpense = (body: ExpenseSave) => post<Expense>('/academy/expenses', body)
 export const updateExpense = (id: string, body: ExpenseSave) => put<Expense>(`/academy/expenses/${id}`, body)
 export const deleteExpense = (id: string) => del<void>(`/academy/expenses/${id}`)
+/** 그리드 입력 저장: 행마다 따로 처리하고 행별 결과(오류 칸)를 돌려준다 */
+export const bulkSaveExpenses = (rows: GridSaveRow[]) => post<GridBulkResult>('/academy/expenses/bulk', { rows })
 export const setSpouseExcluded = (ids: string[], excluded: boolean) => put<number>('/academy/expenses/spouse-excluded', { ids, excluded })
 export const uploadExpenseFiles = (id: string, files: File[]) => postForm<Expense>(`/academy/expenses/${id}/files`, { files })
 export const loadExpenseFile = (fileId: string) => getBlob(`/academy/expense-files/${fileId}`)
