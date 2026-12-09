@@ -210,7 +210,7 @@ class StudentManageApiIT extends IntegrationTestSupport {
   }
 
   @Test
-  @DisplayName("기록이 없는 학생은 수강료·반 배정·보호자와 함께 삭제된다")
+  @DisplayName("퇴원 처리한 학생은 수강료·반 배정·보호자와 함께 삭제된다")
   void deleteStudent() {
     UUID cg = testData().classGroup(demo, "삭제반-" + suffix(), 200_000);
     String guardianPhone = phone();
@@ -227,6 +227,7 @@ class StudentManageApiIT extends IntegrationTestSupport {
                 List.of(Map.of("classGroupId", cg.toString()))));
     assertThat(created.status()).as(created.body()).isEqualTo(201);
     String id = created.json("$.id");
+    withdraw(id);
 
     assertThat(api.delete(STUDENTS + "/" + id, owner).status()).isEqualTo(204);
     assertThat(api.get(STUDENTS + "/" + id, owner).status()).isEqualTo(404);
@@ -243,8 +244,8 @@ class StudentManageApiIT extends IntegrationTestSupport {
   }
 
   @Test
-  @DisplayName("청구서가 있는 학생은 삭제할 수 없다 (409)")
-  void studentWithInvoiceCannotBeDeleted() {
+  @DisplayName("재원 학생은 삭제할 수 없고(409), 퇴원 후 삭제하면 청구·수납 기록까지 지워진다")
+  void onlyWithdrawnStudentCanBeDeleted() {
     String id = create("청구학생" + suffix(), phone());
     platformDb
         .jdbc()
@@ -258,8 +259,22 @@ class StudentManageApiIT extends IntegrationTestSupport {
         .update();
     Response r = api.delete(STUDENTS + "/" + id, owner);
     assertThat(r.status()).isEqualTo(409);
-    assertThat((String) r.json("$.detail")).contains("퇴원");
+    assertThat((String) r.json("$.detail")).contains("퇴원 처리된 학생만");
     assertThat(api.get(STUDENTS + "/" + id, owner).status()).isEqualTo(200);
+
+    withdraw(id);
+    Response deleted = api.delete(STUDENTS + "/" + id, owner);
+    assertThat(deleted.status()).as(deleted.body()).isEqualTo(204);
+    assertThat(count("select count(*) from invoice where student_id = ?::uuid", id)).isZero();
+  }
+
+  private void withdraw(String id) {
+    Response r =
+        api.post(
+            STUDENTS + "/" + id + "/status-changes",
+            owner,
+            Map.of("toStatus", "WITHDRAWN", "effectiveOn", LocalDate.now().toString()));
+    assertThat(r.status()).as(r.body()).isLessThan(300);
   }
 
   @Test

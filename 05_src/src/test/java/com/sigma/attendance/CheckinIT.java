@@ -222,7 +222,7 @@ class CheckinIT extends IntegrationTestSupport {
   }
 
   @Test
-  @DisplayName("학생을 삭제하면 수업 출결·등하원 기록도 함께 지워지고, 보낸 알림 이력은 학생 연결만 끊긴다")
+  @DisplayName("퇴원 학생만 삭제되고, 삭제하면 상담·출결·보호자 정보가 지워지며 알림 이력은 개인정보만 지워진다")
   void deletingStudentRemovesAttendance() {
     String suffix = String.format("%04d", System.nanoTime() % 10000);
     useSms();
@@ -245,12 +245,53 @@ class CheckinIT extends IntegrationTestSupport {
             .query(UUID.class)
             .single();
 
+    UUID guardianId =
+        platformDb
+            .jdbc()
+            .sql("select guardian_id from student_guardian where student_id = ?")
+            .param(studentId)
+            .query(UUID.class)
+            .single();
+    var note =
+        api.post(
+            "/api/v1/academy/students/" + studentId + "/consult-notes",
+            owner,
+            Map.of("channel", "PHONE", "content", "퇴원 상담"));
+    assertThat(note.status()).as(note.body()).isEqualTo(201);
+
+    // 재원 학생은 삭제할 수 없다
+    var refused = api.delete("/api/v1/academy/students/" + studentId, owner);
+    assertThat(refused.status()).as(refused.body()).isEqualTo(409);
+    assertThat(refused.body()).contains("퇴원 처리된 학생만");
+
+    var withdraw =
+        api.post(
+            "/api/v1/academy/students/" + studentId + "/status-changes",
+            owner,
+            Map.of("toStatus", "WITHDRAWN", "effectiveOn", java.time.LocalDate.now().toString()));
+    assertThat(withdraw.status()).as(withdraw.body()).isLessThan(300);
+
     var deleted = api.delete("/api/v1/academy/students/" + studentId, owner);
     assertThat(deleted.status()).as(deleted.body()).isEqualTo(204);
     assertThat(api.get("/api/v1/academy/students/" + studentId, owner).status()).isEqualTo(404);
     assertThat(count("select count(*) from attendance where student_id = ?", studentId)).isZero();
     assertThat(count("select count(*) from checkin_log where student_id = ?", studentId)).isZero();
+    assertThat(count("select count(*) from consultation_note where student_id = ?", studentId))
+        .isZero();
+    assertThat(count("select count(*) from student_status_history where student_id = ?", studentId))
+        .isZero();
+    assertThat(count("select count(*) from guardian where id = ?", guardianId)).isZero();
+    // 발송 이력은 남되 학생 연결·연락처 해시·문구는 지워진다
     assertThat(count("select count(*) from message_recipient where message_send_id = ?", sendId))
+        .isOne();
+    assertThat(
+            count(
+                """
+                select count(*) from message_recipient
+                 where message_send_id = ? and student_id is null and guardian_id is null
+                   and phone_hash is null and rendered_content = '(삭제된 학생)'
+                """,
+                sendId))
         .isOne();
   }
 

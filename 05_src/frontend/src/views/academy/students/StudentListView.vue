@@ -34,11 +34,14 @@ function openEdit(r: StudentRow) {
   showForm.value = true
 }
 
-// 잘못 등록한 학생 삭제. 청구·출결 등 기록이 있으면 서버가 거부하고 퇴원 처리를 안내한다
+// 퇴원 처리된 학생만 삭제할 수 있다. 상담·청구·출결 등 모든 기록과 개인정보를 함께 지운다
 function confirmDelete(r: StudentRow) {
   dialog.warning({
-    title: '학생 삭제',
-    content: `${r.name}(${r.studentNo}) 학생을 삭제할까요? 반 배정·수강료·출결(수업 출결·등하원) 기록도 함께 지워지며 되돌릴 수 없습니다. 청구·상담·성적 기록이 있는 학생은 삭제되지 않으니 퇴원 처리하세요.`,
+    title: '퇴원 학생 삭제',
+    style: 'white-space: pre-line',
+    content: `${r.name}(${r.studentNo}) 학생을 삭제할까요?
+
+상담 기록·상담 요청, 청구·수납·환불, 출결·등하원, 반 배정·수강료, 성적·과제·포인트, 사진, 이 학생에게만 연결된 보호자 정보 등 학생의 모든 기록과 개인정보가 지워지며 되돌릴 수 없습니다. (문자 발송 이력은 건수만 남고 연락처·내용은 지워집니다)`,
     positiveText: '삭제',
     negativeText: '취소',
     onPositiveClick: async () => {
@@ -157,7 +160,9 @@ const columns: DataTableColumns<StudentRow> = [
     render: (r) =>
       h('div', { class: 'row-actions' }, [
         h(NButton, { quaternary: true, size: 'small', title: '수정', onClick: () => openEdit(r) }, { default: () => h(Pencil, { size: 15 }) }),
-        h(NButton, { quaternary: true, size: 'small', title: '삭제', onClick: () => confirmDelete(r) }, { default: () => h(Trash2, { size: 15 }) }),
+        r.status === 'WITHDRAWN'
+          ? h(NButton, { quaternary: true, size: 'small', type: 'error', title: '삭제 (퇴원 학생)', onClick: () => confirmDelete(r) }, { default: () => h(Trash2, { size: 15 }) })
+          : null,
       ]),
   },
 ]

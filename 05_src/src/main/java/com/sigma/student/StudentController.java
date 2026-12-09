@@ -32,7 +32,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import javax.sql.DataSource;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.transaction.annotation.Transactional;
@@ -52,7 +51,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <p>연락처는 암호화해 저장하고 응답에는 마스킹한 값만 준다. 등록·엑셀 일괄 등록·목록·상세·수정·삭제를 제공한다.
  *
- * <p>삭제는 잘못 등록한 학생을 지우는 용도다. 청구·출결·상담 등 기록이 생긴 학생은 지울 수 없고 퇴원 처리해야 한다.
+ * <p>삭제는 퇴원 처리된 학생만 가능하며, 상담·청구·출결 등 학생 관련 기록과 개인정보를 모두 지운다.
  *
  * <p>학생을 등록하면서 수강료를 함께 등록할 수 있다 (FR-AC-060). 반을 고른 항목은 반 배정(enrollment)과 학생 수강료를 함께 만들고, 반이 없는
  * 항목(특강·교재비 등)은 학생 수강료만 만든다. 수강료를 넘기면 BILLING_WRITE 권한도 필요하다.
@@ -688,67 +687,135 @@ class StudentController {
     return get(id);
   }
 
-  /** 학생 삭제. 출결(수업 출결·등하원) 기록은 함께 지운다. 청구·상담·성적 등 기록이 있으면 409 (퇴원 처리로 안내) */
+  /**
+   * 학생 삭제 — 퇴원(WITHDRAWN) 처리된 학생만 지울 수 있다. 재원·휴원 학생은 409.
+   *
+   * <p>학생과 관련된 기록과 개인정보를 모두 지운다: 상담(상담 기록·상담 요청·답변, 이 학생으로 전환된 신규 상담), 청구·수납·환불, 출결·등하원, 반
+   * 배정·수강료·할인, 성적·과제·학습·포인트, 사진·일정, 다른 학생과 연결되지 않은 보호자. 문자 발송 이력은 포인트 차감 근거라 행은 남기되 학생·보호자 연결과
+   * 연락처·발송 문구를 지운다.
+   */
   @DeleteMapping("/{id}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   @Transactional
   void delete(@PathVariable UUID id) {
     CurrentUser user = guard.write(Permission.STUDENT_WRITE);
-    String studentNo =
-        jdbc.sql("select student_no from student where id = ?")
+    record Target(String studentNo, String status) {}
+    Target target =
+        jdbc.sql("select student_no, status from student where id = ? for update")
             .param(id)
-            .query(String.class)
+            .query((rs, i) -> new Target(rs.getString(1), rs.getString(2)))
             .optional()
             .orElseThrow(() -> new BusinessException(ErrorCode.NOT_FOUND, "학생을 찾을 수 없습니다."));
-    boolean invoiced =
-        jdbc.sql("select exists (select 1 from invoice where student_id = ?)")
-            .param(id)
-            .query(Boolean.class)
-            .single();
-    if (invoiced) {
-      throw new BusinessException(ErrorCode.INVALID_STATE, "청구서가 있는 학생은 삭제할 수 없습니다. 퇴원 처리하세요.");
+    if (!"WITHDRAWN".equals(target.status())) {
+      throw new BusinessException(ErrorCode.INVALID_STATE, "퇴원 처리된 학생만 삭제할 수 있습니다. 먼저 퇴원 처리하세요.");
     }
-    List<UUID> guardianIds =
-        jdbc.sql("select guardian_id from student_guardian where student_id = ?")
+    // 이 학생에게만 연결된 보호자 (다른 학생과도 연결된 보호자는 남긴다)
+    UUID[] guardians =
+        jdbc.sql(
+                """
+                select sg.guardian_id from student_guardian sg
+                 where sg.student_id = ?
+                   and not exists (select 1 from student_guardian o
+                                    where o.guardian_id = sg.guardian_id and o.student_id <> sg.student_id)
+                """)
             .param(id)
             .query(UUID.class)
-            .list();
-    // 출결 기록(수업 출결·등하원)은 학생과 함께 지운다. 발송 이력(포인트 차감 근거)은 남기고 학생 연결만 끊는다
-    int attendance = jdbc.sql("delete from attendance where student_id = ?").param(id).update();
-    int checkins = jdbc.sql("delete from checkin_log where student_id = ?").param(id).update();
-    jdbc.sql("update message_recipient set student_id = null where student_id = ?")
-        .param(id)
-        .update();
-    try {
-      for (String table :
-          List.of(
-              "student_tuition_history",
-              "student_tuition",
-              "student_discount",
-              "enrollment",
-              "student_status_history",
-              "student_photo",
-              "student_guardian")) {
-        jdbc.sql("delete from " + table + " where student_id = ?").param(id).update();
-      }
-      jdbc.sql("delete from student where id = ?").param(id).update();
-    } catch (DataIntegrityViolationException ex) {
-      throw new BusinessException(
-          ErrorCode.INVALID_STATE, "상담·성적·과제·포인트 등 기록이 있는 학생은 삭제할 수 없습니다. 퇴원 처리하세요.");
+            .list()
+            .toArray(UUID[]::new);
+
+    // 문자 발송 이력: 행(포인트 차감 근거)은 남기고 개인정보만 지운다. 아직 안 나간 건은 실패로 돌린다
+    purge(
+        """
+        update message_recipient set status = 'FAILED', result_code = 'STUDENT_DELETED'
+         where status = 'PENDING' and (student_id = ? or guardian_id = any(?))
+        """,
+        id,
+        guardians);
+    int messages =
+        purge(
+            """
+            update message_recipient
+               set student_id = null, guardian_id = null, phone_enc = ?, phone_hash = null,
+                   rendered_content = '(삭제된 학생)', template_params = null
+             where student_id = ? or guardian_id = any(?)
+            """,
+            cipher.encrypt(""),
+            id,
+            guardians);
+
+    // 상담: 상담 기록, 상담 요청·답변, 이 학생으로 전환된 신규 상담(리드)과 그 기록
+    int consults =
+        purge(
+            """
+            delete from consultation_note
+             where student_id = ?
+                or lead_id in (select l.id from consultation_lead l where l.converted_student_id = ?)
+            """,
+            id,
+            id);
+    purge(
+        """
+        delete from consultation_request_reply
+         where request_id in (select r.id from consultation_request r where r.student_id = ? or r.guardian_id = any(?))
+        """,
+        id,
+        guardians);
+    consults +=
+        purge(
+            "delete from consultation_request where student_id = ? or guardian_id = any(?)",
+            id,
+            guardians);
+    consults += purge("delete from consultation_lead where converted_student_id = ?", id);
+
+    // 청구·수납·환불
+    purge(
+        """
+        delete from refund where payment_id in
+          (select p.id from tuition_payment p join invoice i on i.id = p.invoice_id where i.student_id = ?)
+        """,
+        id);
+    purge(
+        "delete from tuition_payment where invoice_id in (select id from invoice where student_id = ?)",
+        id);
+    purge(
+        "delete from invoice_item where invoice_id in (select id from invoice where student_id = ?)",
+        id);
+    // 다른 학생 청구서에 묶인 항목은 남기고 이 학생 수강료와의 연결만 끊는다
+    purge(
+        """
+        update invoice_item set student_tuition_id = null
+         where student_tuition_id in (select id from student_tuition where student_id = ?)
+        """,
+        id);
+    int invoices = purge("delete from invoice where student_id = ?", id);
+
+    // 학습·과제·성적·포인트
+    purge(
+        "delete from worksheet_answer where assignment_id in (select id from worksheet_assignment where student_id = ?)",
+        id);
+    int attendance = purge("delete from attendance where student_id = ?", id);
+    int checkins = purge("delete from checkin_log where student_id = ?", id);
+    for (String table :
+        List.of(
+            "worksheet_assignment",
+            "assignment_submission",
+            "exam_score",
+            "learning_report",
+            "clinic_booking",
+            "point_grant",
+            "point_event_student",
+            "student_tuition_history",
+            "student_tuition",
+            "student_discount",
+            "enrollment",
+            "student_status_history")) {
+      purge("delete from " + table + " where student_id = ?", id);
     }
-    // 다른 학생과 연결되지 않은 보호자 정보(개인정보)는 함께 지운다
-    if (!guardianIds.isEmpty()) {
-      jdbc.sql(
-              """
-              delete from guardian g
-               where g.id = any(?) and g.user_id is null
-                 and not exists (select 1 from student_guardian sg where sg.guardian_id = g.id)
-                 and not exists (select 1 from message_recipient mr where mr.guardian_id = g.id)
-                 and not exists (select 1 from consultation_request cr where cr.guardian_id = g.id)
-              """)
-          .param(guardianIds.toArray(UUID[]::new))
-          .update();
-    }
+    // 학생 본인 (사진·일정·보호자 연결·진도·단원 점수·학습 기록은 함께 지워진다)
+    purge("delete from student where id = ?", id);
+    // 이 학생에게만 연결된 보호자 개인정보
+    int guardianCount = purge("delete from guardian where id = any(?)", (Object) guardians);
+
     audit.record(
         ActorType.USER,
         user.userId(),
@@ -757,12 +824,17 @@ class StudentController {
         "STUDENT",
         id,
         Map.of(
-            "studentNo",
-            studentNo,
-            "attendance",
-            String.valueOf(attendance),
-            "checkins",
-            String.valueOf(checkins)));
+            "studentNo", target.studentNo(),
+            "consults", String.valueOf(consults),
+            "invoices", String.valueOf(invoices),
+            "attendance", String.valueOf(attendance),
+            "checkins", String.valueOf(checkins),
+            "guardians", String.valueOf(guardianCount),
+            "messagesScrubbed", String.valueOf(messages)));
+  }
+
+  private int purge(String sql, Object... params) {
+    return jdbc.sql(sql).params(params).update();
   }
 
   private void updatePrimaryGuardian(UUID tenantId, UUID studentId, UpdateGuardian g) {

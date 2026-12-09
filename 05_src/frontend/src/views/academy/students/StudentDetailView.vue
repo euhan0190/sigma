@@ -176,8 +176,11 @@ const accountGuardian = ref<{ id: string; name: string } | null>(null)
 const showEdit = ref(false)
 function confirmDelete() {
   dialog.warning({
-    title: '학생 삭제',
-    content: `${s.value!.name} 학생을 삭제할까요? 출결(수업 출결·등하원) 기록도 함께 지워지며 되돌릴 수 없습니다. 청구·상담·성적 기록이 있는 학생은 삭제되지 않으니 퇴원 처리하세요.`,
+    title: '퇴원 학생 삭제',
+    style: 'white-space: pre-line',
+    content: `${s.value!.name} 학생을 삭제할까요?
+
+상담 기록·상담 요청, 청구·수납·환불, 출결·등하원, 반 배정·수강료, 성적·과제·포인트, 사진, 이 학생에게만 연결된 보호자 정보 등 학생의 모든 기록과 개인정보가 지워지며 되돌릴 수 없습니다. (문자 발송 이력은 건수만 남고 연락처·내용은 지워집니다)`,
     positiveText: '삭제',
     negativeText: '취소',
     onPositiveClick: async () => {
@@ -291,7 +294,7 @@ function confirmDeleteNote(n: StudentDetail['consultNotes'][number]) {
           <NButton secondary @click="router.push('/messages/send')"><template #icon><Mail :size="16" /></template>메시지</NButton>
           <NButton secondary @click="showEdit = true"><template #icon><Pencil :size="16" /></template>수정</NButton>
           <NButton type="primary" ghost @click="openStatus">{{ s.status === 'ENROLLED' ? '휴원·퇴원 처리' : '상태 변경 (복원)' }}</NButton>
-          <NButton quaternary type="error" title="삭제" @click="confirmDelete"><template #icon><Trash2 :size="16" /></template></NButton>
+          <NButton v-if="s.status === 'WITHDRAWN'" quaternary type="error" title="삭제 (퇴원 학생만 가능)" @click="confirmDelete"><template #icon><Trash2 :size="16" /></template></NButton>
         </div>
       </div>
       <div class="kpi-row">
