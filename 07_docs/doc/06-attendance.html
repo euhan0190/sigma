@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출결 관리 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html">학생 관리</a>
+    <a href="04-consultation.html">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html" class="active" aria-current="page">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html">수납 관리</a>
+    <a href="09-communication.html">커뮤니케이션</a>
+    <a href="10-staff.html">강사·직원</a>
+    <a href="11-reports.html">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 학원 운영</div>
+      <h1>출결 관리</h1>
+      <p>수업별 출결 체크, 학생별·주간 출결 현황, 출결 등록 앱으로 받는 등하원과 보호자 알림을 다룹니다. 원장·실장·행정·강사가 씁니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol>
+<li><a href="#s1">출결 관리 한눈에 보기</a></li>
+<li><a href="#s2">출결 체크 — 수업별 출결 입력</a></li>
+<li><a href="#s6">출결현황(학생) — 학생 한 명의 기간별 수업·등하원</a></li>
+<li><a href="#s3">출결현황(주간) — 통계와 주의 학생</a></li>
+<li><a href="#s4">등하원 현황 — 날짜별 등원·하원</a></li>
+<li><a href="#s5">출결 등록 앱 (학원 입구 기기)</a></li>
+</ol></nav>
+    <section class="card" id="s1">
+      <h2>출결 관리 한눈에 보기</h2>
+<p>출결 관리는 수업 회차별 출결을 기록하고, 학원 입구의 <strong>출결 등록 앱</strong>으로 학생이 직접 등원·하원을 남기도록 하는 메뉴입니다. 결석이나 등하원은 보호자에게 자동으로 알릴 수 있습니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>메뉴</th><th>하는 일</th><th>쓸 수 있는 역할</th></tr>
+        <tr><td><span class="path">출결 관리 › 출결 체크</span></td><td>날짜·수업을 골라 학생별 출결(출석·지각·조퇴·결석·사유결석)을 입력하고 저장. ‘오늘 학습’ 탭에서 학생별 학습 내용도 기록</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span></td></tr>
+        <tr><td><span class="path">출결 관리 › 출결현황(학생)</span></td><td>학생 한 명을 골라 기간 동안 받은 수업 횟수, 기본 스케줄, 회차별 출결, 등하원 기록을 달력·리스트로 확인</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span></td></tr>
+        <tr><td><span class="path">출결 관리 › 출결현황(주간)</span></td><td>최근 30일·8주 출석률, 반별 주간 출석률, 출결 주의 학생</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span></td></tr>
+        <tr><td><span class="path">출결 관리 › 등하원 현황</span></td><td>출결 등록 앱에서 들어온 날짜별 등원·하원 기록, 직접 처리, 기록 삭제</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span></td></tr>
+        <tr><td>출결 등록 앱 (모바일·태블릿)</td><td>학원 입구 기기에서 학생이 번호를 눌러 등원·하원</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">등하원 키오스크</span></td></tr>
+      </table></div>
+      <div class="note"><strong>출결 상태</strong>출석 · 지각 · 조퇴 · 결석 · 사유결석 다섯 가지이며, 아직 입력하지 않은 학생은 <em>미체크</em>로 보입니다. 강사는 담당 반 학생만 볼 수 있습니다.</div>
+    </section>
+    <section class="card" id="s2">
+      <h2>출결 체크 — 수업별 출결 입력</h2>
+<p>수업 회차를 고르고 학생별 출결을 입력합니다. 많은 경우 <strong>수업 선택 → 미체크 전원 출석 → 저장</strong> 세 번이면 끝납니다.</p>
+      <p><span class="path">출결 관리 › 출결 체크</span></p>
+      <ol class="steps">
+        <li>위쪽 날짜에서 날짜를 고릅니다. 그날 수업이 왼쪽 목록에 나옵니다(수업이 없으면 “수업이 없는 날입니다”). 지금 진행 중인 수업에는 <strong>진행 중</strong> 표시가 붙습니다.</li>
+        <li>필요하면 위쪽 <strong>전체 / 본수업 / 클리닉</strong> 버튼(옆 숫자는 수업 수)으로 목록을 거릅니다. 본수업은 파란색, 클리닉은 빨간색 테두리로 구분됩니다.</li>
+        <li>왼쪽에서 수업을 누르면 오른쪽에 명단이 나옵니다. 명단은 그 수업 시간에 <a href="05-classes.html#s6">수업관리</a>에서 시간이 지정된 학생(반 수업이면 반 수강생)과, 이미 출결이 기록된 학생입니다.</li>
+        <li>대부분 출석했다면 <span class="btn">미체크 전원 출석</span>을 누르고, 지각·조퇴·결석인 학생만 바꿉니다.</li>
+        <li>필요하면 학생별 <strong>메모</strong>를 적습니다.</li>
+        <li><span class="btn">저장</span>을 누릅니다.</li>
+      </ol>
+      <div class="table-wrap"><table>
+        <tr><th>화면 요소</th><th>설명</th></tr>
+        <tr><td>출결 버튼</td><td>출석·지각·조퇴·결석·사유결석 중 하나를 고릅니다.</td></tr>
+        <tr><td>누적 출석률</td><td>학생별 지금까지의 출석률입니다.</td></tr>
+        <tr><td>메모</td><td>사유 등을 적어 둡니다.</td></tr>
+      </table></div>
+      <p>왼쪽 수업 목록에는 수업마다 시간·강사·강의실과 출결 입력 진행(출결 ○/○)이 막대로 보이고, 명단 위에는 상태별 인원과 <strong>미체크</strong> 인원이 표시됩니다. 저장할 변경이 없으면 <span class="btn">저장</span>은 눌리지 않습니다.</p>
+      <div class="note tip"><strong>결석은 보호자에게 자동 안내</strong>결석으로 저장하면 보호자에게 알림톡으로 알립니다. 저장 후 “결석 ○명의 보호자에게 알림톡을 보냈습니다”라고 표시됩니다. 알림 문구와 발송 방법은 <a href="12-settings.html#s2">학원 설정 › 알림 설정</a>에서 정합니다.</div>
+      <div class="note"><strong>등하원 기록과 연결</strong>출결 등록 앱으로 등원·하원하면 그날 수업 출결에 자동으로 반영됩니다(메모 ‘등하원 자동’). 출결 체크 화면에서 다시 고칠 수 있습니다.
+        <ul>
+          <li><b>등원</b>: 그날 아직 끝나지 않은 자기 수업(본수업·클리닉 모두)에 출석. 수업 시작 10분이 지나서 등원하면 지각</li>
+          <li><b>하원</b>: 아직 시작하지 않은 수업의 자동 출석은 지워지고, 진행 중인 수업을 끝나기 10분 전보다 일찍 나가면 조퇴</li>
+        </ul>
+      </div>
+      <div class="note tip"><strong>대시보드에서 바로 열기</strong> <a href="02-dashboard.html#s5">대시보드 › 시간대별 수업·출석 현황</a>에서 수업을 누르면 그 날짜·그 수업이 선택된 채로 이 화면이 열립니다.</div>
+      <h3>오늘 학습 탭 — 수업 기록</h3>
+      <p>수업을 고르면 명단 위에 <strong>출결</strong> / <strong>오늘 학습</strong> 탭이 있습니다. 오늘 학습 탭에서는 학생마다 진도표에서 그날 공부한 항목을 체크하고 문제집과 진행 상태(진행중·완료)를 고른 뒤 <span class="btn">저장</span>합니다. 같은 기능을 <span class="path">학습 관리 › 오늘 수업 기록</span> 메뉴로도 바로 열 수 있습니다(이 메뉴에는 클리닉을 빼고 본수업만 나옵니다). 자세한 사용법은 <a href="07-learning.html#s2">학습 관리 › 오늘 수업 기록</a>을 보세요.</p>
+      <div class="note">오늘 학습 탭은 학습 관리 데이터가 연결된 학원에서만 보입니다.</div>
+    </section>
+    <section class="card" id="s6">
+      <h2>출결현황(학생) — 학생 한 명의 기간별 수업·등하원</h2>
+<p><span class="path">출결 관리 › 출결현황(학생)</span>은 한 학생이 기간 동안 수업을 몇 회 받았는지, 기본 스케줄과 회차별 출결, 등하원 기록(수업 없는 날 포함)을 한 화면에서 보여 줍니다. 상담이나 수강료 확인 때 쓰기 좋습니다.</p>
+      <ol class="steps">
+        <li><strong>학생</strong> 칸에서 이름으로 검색해 학생을 고릅니다(재원생이 아닌 학생은 이름 옆에 상태가 함께 표시됩니다). 고르면 바로 조회됩니다.</li>
+        <li><strong>기간</strong>을 정합니다. <span class="btn">이번 달</span> <span class="btn">지난 달</span> <span class="btn">최근 30일</span>로 빠르게 고를 수 있고, 처음에는 이번 달 1일~오늘입니다.</li>
+        <li>기간을 직접 바꿨다면 <span class="btn">조회</span>를 누릅니다.</li>
+      </ol>
+      <div class="table-wrap"><table>
+        <tr><th>영역</th><th>설명</th></tr>
+        <tr><td>요약 카드</td><td><strong>받은 수업</strong>(출석·지각·조퇴 회차 / 예정 회차), <strong>출석률</strong>(출결을 체크한 회차 기준), <strong>결석</strong>(사유결석 포함), <strong>등원한 날</strong>(수업 없는 날 포함). 아래에 출석·지각·조퇴·결석·사유결석·미체크·예정·휴강 건수가 나옵니다.</td></tr>
+        <tr><td>일자별 출결 · 등하원 — 달력</td><td>날짜 칸마다 그날 수업과 출결 상태, 첫 등원·마지막 하원 시각이 보입니다. 수업 없이 등원한 날은 따로 색이 표시됩니다.</td></tr>
+        <tr><td>일자별 출결 · 등하원 — 리스트</td><td>날짜, 수업·출결(보강·추가 수업 표시, 메모), 등원, 하원, 등하원 기록(출결 앱·직접 처리 구분)을 표로 봅니다. <strong>전체 / 수업 있는 날 / 수업 없이 등원</strong>으로 거를 수 있습니다.</td></tr>
+        <tr><td>기본 스케줄</td><td>기간 중 적용된 수업시간: <a href="05-classes.html#s6">수업관리</a>에서 지정한 <b>본수업</b>·<b>클리닉</b>(클리닉은 빨간색) 시간과 적용 기간, 수강한 반과 수강 기간, 요일별 수업 시간·강의실. 기간 중에 수업시간이 바뀌었으면 바뀌기 전과 후가 따로 나옵니다.</td></tr>
+      </table></div>
+      <div class="note"><strong>참고</strong>한 번에 최대 1년까지 조회할 수 있습니다. 학생 이름을 누르면 학생 상세로 이동합니다.</div>
+    </section>
+    <section class="card" id="s3">
+      <h2>출결현황(주간) — 통계와 주의 학생</h2>
+<p><span class="path">출결 관리 › 출결현황(주간)</span> 화면은 최근 30일·8주 기준 출결 통계를 보여 줍니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>영역</th><th>설명</th></tr>
+        <tr><td>요약 카드</td><td>최근 30일 출석률, 지각·결석 건수, 결석 1회 이상인 <strong>주의 학생</strong> 수</td></tr>
+        <tr><td>반별 주간 출석률</td><td>반 × 주 히트맵입니다. 색이 진할수록 출석률이 높습니다. 수업이 없던 주는 “수업 없음”으로 보입니다.</td></tr>
+        <tr><td>출결 주의 학생</td><td>최근 30일 출석률이 낮은 순으로 학생을 보여 줍니다. <span class="btn">보호자에게 메시지 보내기</span>로 바로 안내 메시지를 보낼 수 있습니다.</td></tr>
+      </table></div>
+    </section>
+    <section class="card" id="s4">
+      <h2>등하원 현황 — 날짜별 등원·하원</h2>
+<p><span class="path">출결 관리 › 등하원 현황</span>은 출결 등록 앱에서 학생이 번호를 눌러 남긴 등원·하원 기록을 보여 줍니다. 처음에는 오늘이 열리고, 위쪽 날짜에서 지난 날짜를 골라 볼 수도 있습니다. 오늘 화면은 30초마다 새로 고쳐집니다(<span class="btn">새로 고침</span>으로 바로 갱신). 오늘 수업이 있는 학생의 등원·하원은 수업 출결(출석·지각·조퇴)에도 자동으로 반영됩니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>구분</th><th>설명</th></tr>
+        <tr><td>요약 카드</td><td>재원생, 등원(재원생 대비 비율), 학원에 있음, 하원 인원</td></tr>
+        <tr><td>학생 표</td><td>번호, 이름, 학년, 상태(학원에 있음·하원·미등원), 등원·하원 시간, 머문 시간. 위쪽 필터(<strong>전체 / 학원에 있음 / 하원 / 미등원</strong>)로 거르고, 이름·학생 번호로 검색합니다. 이름을 누르면 학생 상세로 갑니다.</td></tr>
+        <tr><td>직접 처리</td><td>학생이 앱을 쓰지 못했을 때 표의 <span class="btn">등원</span> <span class="btn">하원</span>으로 관리자가 대신 처리합니다. 오늘 날짜에서만 보입니다.</td></tr>
+        <tr><td>기록</td><td>오른쪽에 등원·하원 기록이 시간순으로 나옵니다. 처리 방법(출결 등록 앱·직접 처리), 처리한 사람, 보호자 알림 결과(알림 발송·발송 중·안 보냄·실패·꺼짐)와 사유가 함께 보입니다.</td></tr>
+        <tr><td>기록 삭제</td><td>기록 옆 휴지통으로 잘못 누른 기록을 지웁니다. <strong>이미 보낸 알림은 취소되지 않습니다.</strong></td></tr>
+      </table></div>
+      <p>보호자 알림은 등하원 알림 설정에 따라 <em>알림 사용 안 함 / 문자로 알림 / 카카오 알림톡으로 알림</em> 중 하나로 나갑니다. 현재 방법은 ‘기록’ 오른쪽 위에 표시되며, 누르면 <a href="12-settings.html#s2">학원 설정 › 알림 설정</a>의 <strong>등하원 알림</strong> 탭으로 이동해 발송 방법과 문구를 바꿀 수 있습니다.</p>
+      <div class="note warn"><strong>알림이 안 나갔다면</strong>연락처가 없거나 메시지 포인트가 부족하거나 발송 설정이 비어 있으면 알림이 나가지 않습니다. 이 경우 상단 알림(종)에 “오늘 등하원 알림 미발송 ○건”이 뜹니다.</div>
+    </section>
+    <section class="card" id="s5">
+      <h2>출결 등록 앱 (학원 입구 기기)</h2>
+<p>출결 등록 앱은 학원 입구에 둔 태블릿·휴대폰에서 학생이 자기 <strong>학생 번호</strong>를 눌러 등원·하원을 남기는 화면입니다. <span class="btn">출결 등록 앱 열기</span>(등하원 현황 화면) 또는 백오피스 사용자 메뉴의 <strong>출결 등록 (모바일)</strong>로 엽니다.</p>
+      <h3>처음 한 번 설정</h3>
+      <ol class="steps">
+        <li>기기에서 출결 등록 앱을 열고 <strong>원장·실장 계정</strong> 또는 <strong>등하원 키오스크</strong> 역할 계정으로 로그인합니다. <span class="role">원장</span><span class="role">실장</span><span class="role">등하원 키오스크</span></li>
+        <li>여러 학원에 소속된 계정이면 <strong>학원 선택</strong>에서 이 기기로 출결을 받을 학원을 고릅니다.</li>
+        <li>관리 메뉴에서 <strong>화면 꺼짐 방지</strong>를 켜고, <strong>홈 화면에 설치</strong>(아이폰은 공유 버튼 → 홈 화면에 추가)와 <strong>전체 화면</strong>을 쓰면 편합니다. 야간/주간 화면 색도 고를 수 있습니다.</li>
+      </ol>
+      <div class="note"><strong>로그인 유지</strong>한 번 로그인하면 기기에서 계속 유지됩니다(켜 둔 동안 10분마다 자동 갱신). 비밀번호는 기기에 저장하지 않고 아이디와 학원만 기억합니다. 관리 메뉴의 <span class="btn">백오피스로</span>를 누르면 학원 백오피스 화면으로 넘어갑니다.</div>
+      <h3>학생이 쓰는 방법</h3>
+      <ol class="steps">
+        <li>키패드로 자기 학생 번호를 누르고 <span class="btn">확인</span>을 누릅니다(PC·태블릿 키보드로도 입력 가능).</li>
+        <li>이름과 오늘 마지막 등원·하원 시각을 확인하고 <span class="btn">등원</span> 또는 <span class="btn">하원</span>을 누릅니다(지금 할 차례인 버튼이 강조됩니다). 본인이 아니면 ✕(취소)를 누릅니다. 그대로 두면 20초 뒤 처음 화면으로 돌아갑니다.</li>
+        <li>처리 결과(시각, 오늘 수업별 출결 반영 결과, 보호자 알림 여부)가 몇 초 동안 표시되고(“오늘도 화이팅!”, “조심히 들어가세요!”) 처음 화면으로 돌아갑니다.</li>
+      </ol>
+      <h3>하원 전 ‘오늘 학습’ 등록</h3>
+      <p>학생 확인 창에는 <strong>등원·하원</strong>과 <strong>오늘 학습</strong> 탭이 있습니다. 오늘 학습 탭에서 학생이 자기 학년 진도표(다른 진도표도 선택 가능)에서 오늘 공부한 항목을 체크하고, 항목마다 문제집과 진행 상태(진행중·완료)를 고릅니다. 전에 등록한 항목은 날짜와 함께 표시되고, ‘진행중’으로 남긴 항목은 오늘도 공부했으면 다시 체크합니다.</p>
+      <ul>
+        <li><span class="btn">저장</span>은 기록만 저장하고, <span class="btn">저장하고 하원</span>은 저장한 뒤 바로 하원 처리합니다.</li>
+        <li>진도표가 있는 학생이 오늘 학습을 저장하지 않고 <span class="btn">하원</span>을 누르면 “하원하기 전에 오늘 공부한 내용을 등록해 주세요.”가 나오며 오늘 학습 탭으로 넘어갑니다. 진도표가 없으면 그대로 하원됩니다. 이 규칙은 기본값(필수)이며, <a href="12-settings.html#s12">학원 설정 › 출결 설정</a>에서 <em>선택</em>(등록하지 않아도 하원)이나 <em>사용 안 함</em>(오늘 학습 탭 숨김)으로 바꿀 수 있습니다.</li>
+        <li>화면 왼쪽 위 로고 옆의 <b>Event</b> 버튼을 누르면 진행 중 이벤트의 기간과 포인트 랭킹(이름 가림)이 나옵니다. 이벤트관리에서 <em>출결화면에 이벤트 현황 표시</em>를 켠 이벤트가 있을 때만 버튼이 보입니다.</li>
+        <li>진행 중인 <a href="07-learning.html#s13">포인트 이벤트</a>가 <em>출결화면에 현재 포인트 표시</em>로 설정되어 있으면, 대상 학생이 하원할 때 처리 결과 화면에 현재 포인트와 다음 선물까지 남은 포인트가 나옵니다.</li>
+        <li>오늘 학습 탭을 쓰는 동안은 2분 동안 아무것도 누르지 않으면 처음 화면으로 돌아갑니다.</li>
+      </ul>
+      <p>여기서 남긴 기록은 출결 체크의 <a href="#s2">오늘 학습</a>과 같은 기록이며, <a href="07-learning.html#s2">학습 관리 › 오늘 수업 기록</a>에서 확인할 수 있습니다.</p>
+      <div class="note warn"><strong>로그아웃은 두 번 눌러야 합니다</strong>학생이 실수로 로그아웃하지 않도록 관리 메뉴의 로그아웃은 한 번 더 눌러야 실행됩니다. 같은 학생이 짧은 시간에 다시 누르면 “방금 처리된 기록이 있어 다시 기록하지 않았습니다”가 나옵니다.</div>
+    </section>
+    <div class="pager">
+      <a class="prev" href="05-classes.html"><small>이전</small>수업 관리</a>
+      <a class="next" href="07-learning.html"><small>다음</small>학습 관리</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-12-05 기준</footer>
+  </main>
+</div>
+</body>
+</html>

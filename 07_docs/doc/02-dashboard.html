@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대시보드 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html" class="active">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html">학생 관리</a>
+    <a href="04-consultation.html">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html">수납 관리</a>
+    <a href="09-communication.html">커뮤니케이션</a>
+    <a href="10-staff.html">강사·직원</a>
+    <a href="11-reports.html">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 시작</div>
+      <h1>대시보드</h1>
+      <p>로그인하면 처음 보이는 화면입니다(시작 화면을 바꾸지 않은 경우). 오늘 수업, 출결, 수납, 재원생 흐름과 확인할 일을 한눈에 봅니다. 원장·실장·행정·강사 모두 볼 수 있습니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol>
+      <li><a href="#s1">화면 구성</a></li>
+      <li><a href="#s2">바로가기</a></li>
+      <li><a href="#s3">핵심 지표 카드</a></li>
+      <li><a href="#s4">차트와 목록</a></li>
+      <li><a href="#s5">시간대별 수업·출석 현황</a></li>
+    </ol></nav>
+
+    <section class="card" id="s1">
+      <h2>화면 구성</h2>
+      <p><span class="path">화면 위쪽 로고 클릭</span></p>
+      <p>대시보드는 메뉴 목록에 따로 없고, 어느 화면에서든 위쪽 <b>로고</b>를 누르면 돌아옵니다.</p>
+      <p>위쪽에 시간대에 맞는 인사말(예: “좋은 아침이에요, 원장님”)과 오늘 날짜·시각, 그리고 <b>오늘 수업 진행</b> 막대(완료·진행 중·예정 수업 수)가 보입니다. 그 아래에 바로가기, 지표 카드, <a href="#s5">시간대별 수업·출석 현황</a>, 차트와 목록이 이어집니다.</p>
+      <div class="note"><strong>강사는</strong> 담당 반 기준의 정보만 보입니다. 수납 정보처럼 권한이 없는 내용은 보이지 않을 수 있습니다.</div>
+      <div class="note tip"><strong>시작 화면 바꾸기</strong> <a href="12-settings.html#s9">학원 설정 › UI 관리</a>의 <b>시작 화면</b>에서 로그인 직후 처음 열릴 화면(대시보드 또는 메뉴 화면)을 고를 수 있습니다. 대시보드가 아닌 화면을 고르면 로그인 직후 한 번만 그 화면으로 이동하고, 로고를 누르면 언제든 대시보드로 올 수 있습니다.</div>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>바로가기</h2>
+      <p>자주 쓰는 화면으로 바로 이동하는 버튼 묶음입니다. 기본값은 <b>학생 등록</b>, 출결 체크, 월 일괄 청구, 메시지 발송이며, 첫 번째 버튼은 강조되어 보입니다.</p>
+      <ol class="steps">
+        <li>바로가기 옆 톱니 아이콘(<b>바로가기 편집 (학원 설정)</b>)을 누르거나 <span class="path">학원 설정 › 학원 정보 › 대시보드 바로가기</span> 탭으로 갑니다.</li>
+        <li>오른쪽 <b>추가할 수 있는 바로가기</b>에서 메뉴나 작업(학생 등록, 출결 등록 앱)을 골라 추가합니다. 최대 12개까지 넣을 수 있습니다.</li>
+        <li><b>표시할 바로가기</b>에서 위로·아래로 버튼으로 순서를 바꾸거나 빼기로 뺍니다.</li>
+        <li><span class="btn">저장</span>을 누릅니다. <span class="btn">기본값으로 되돌리기</span>로 처음 상태로 돌릴 수 있습니다.</li>
+      </ol>
+      <div class="note"><strong>학원 전체에 적용</strong> 바로가기는 학원의 모든 직원에게 같게 보입니다. 모두 빼면 대시보드에 바로가기가 보이지 않습니다.</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>핵심 지표 카드</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>카드</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>재원생</td><td>현재 재원생 수와 지난달 대비 증감</td></tr>
+          <tr><td>오늘 출석률</td><td>오늘 시작된 수업 기준 출석률, 결석·미체크 인원</td></tr>
+          <tr><td>이번 달 수납률</td><td>이번 달 청구액 대비 수납액</td></tr>
+          <tr><td>미납 금액</td><td>미납 금액과 학생 수, 30일 이상 장기 미납 인원. <b>미납 관리</b>를 누르면 <a href="08-billing.html">수납 관리 › 월별 수납</a>의 미납 관리 탭으로 이동합니다.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>차트와 목록</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>영역</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>오늘 출결 현황</td><td>시작된 수업 기준 출석·지각·조퇴·결석·사유결석·미체크 비율</td></tr>
+          <tr><td>오늘의 수업</td><td>오늘 수업 목록과 출결 진행(예: 출결 8/10, 출결 완료). 강의실·강사 시간이 겹치면 <b>충돌</b> 표시. <b>시간표</b>로 이동 가능</td></tr>
+          <tr><td>재원생 변동</td><td>최근 6개월 신규 등록과 퇴원, 현재 재원생</td></tr>
+          <tr><td>반별 충원율</td><td>정원 대비 현재 수강생. 정원 마감·마감 임박 표시</td></tr>
+          <tr><td>다가오는 상담</td><td>예약된 상담. <b>상담 보드</b>로 이동해 <a href="04-consultation.html">상담·입학</a>을 엽니다.</td></tr>
+          <tr><td>최근 활동</td><td>수납, 학생 등록, 상담 문의 등록, 결석, 메시지 발송 같은 최근 일</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>시간대별 수업·출석 현황</h2>
+      <p>지표 카드 바로 아래, 화면 전체 폭으로 보입니다. 하루의 수업을 <b>시작 시각(정시) 기준</b>으로 14시·15시처럼 묶고, 수업마다 학생 이름을 출결 상태 색으로 보여 줍니다.</p>
+      <ul>
+        <li><b>수업 칸</b>: 시간(예: 15:00–16:00), 수업 이름(<b>본수업</b>·<b>클리닉</b> 또는 반 이름), 상태(예정·진행 중·완료), “출석 3/4 · 결석 1 · 미체크 1” 같은 요약, 그리고 학생 이름이 크게 나옵니다. 본수업은 <b>파란색</b>, 클리닉은 <b>빨간색</b> 영역으로 구분됩니다(시간표·출결 체크와 같은 색).</li>
+        <li><b>학생 이름 색</b>: 이름 앞 점의 색이 출결 상태입니다 — 출석·지각·조퇴·결석·사유결석, 회색은 미체크입니다. 이름에 마우스를 올리면 학년과 상태가 보입니다.</li>
+        <li><b>합계</b>: 위쪽에 그날의 출석·지각·조퇴·결석·사유결석·미체크 합계와 출석률(출결을 체크한 학생 기준)이 나옵니다. 시간대 옆 숫자(예: 9/10)는 그 시간대의 출석 인원/대상 인원입니다.</li>
+        <li><b>전체 / 본수업 / 클리닉</b> 버튼으로 보고 싶은 수업만 거릅니다.</li>
+        <li>오늘을 볼 때는 지금 시간대가 강조되고, 1분마다 자동으로 새로 고칩니다.</li>
+      </ul>
+      <h3>다른 날짜 보기</h3>
+      <p>오른쪽 위 <span class="btn">◀</span> <span class="btn">▶</span>로 전날·다음 날을, 날짜 칸을 눌러 원하는 날을 고릅니다. 제목 아래에 “(어제)”, “(내일)”, “(2일 전)”처럼 오늘과의 차이가 표시되고, <span class="btn">오늘</span>을 누르면 오늘로 돌아옵니다.</p>
+      <div class="note tip"><strong>수업을 누르면</strong> 그 날짜·그 수업이 선택된 <a href="06-attendance.html#s2">출결 관리 › 출결 체크</a> 화면이 열려 바로 출결을 고칠 수 있습니다.</div>
+      <div class="note"><strong>대상 학생</strong> 수업마다 그 시간에 수업이 지정된 재원생(<a href="05-classes.html#s6">수업관리</a>의 개인 수업시간 또는 반 배정)과, 출결이 기록된 학생이 나옵니다. 등원(출결 등록 앱)하면 자동으로 출석·지각이 기록됩니다.</div>
+    </section>
+
+    <div class="pager">
+      <a class="prev" href="01-getting-started.html"><small>이전</small>시작하기</a>
+      <a class="next" href="03-students.html"><small>다음</small>학생 관리</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-12-05 기준</footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+#!/bin/sh
+# $CATALINA_HOME/bin/setenv.sh — Sigma 운영 설정 예시
+# ⚠️ 이 파일에는 비밀 값이 들어갑니다. 권한을 600으로 두고(chmod 600), 저장소에 올리지 마세요.
+
+# --- JVM ---------------------------------------------------------------
+export JAVA_HOME=/usr/lib/jvm/temurin-25
+export CATALINA_OPTS="$CATALINA_OPTS -Xms512m -Xmx2g -Duser.timezone=UTC -Dfile.encoding=UTF-8"
+
+# --- DB ----------------------------------------------------------------
+export SIGMA_DB_URL="jdbc:postgresql://127.0.0.1:5432/sigma"
+export SIGMA_DB_MIGRATION_USER="sigma_owner"
+export SIGMA_DB_MIGRATION_PASSWORD="(02_db-init.sql의 owner_pw)"
+export SIGMA_DB_APP_USER="sigma_app"
+export SIGMA_DB_APP_PASSWORD="(app_pw)"
+export SIGMA_DB_PLATFORM_USER="sigma_platform"
+export SIGMA_DB_PLATFORM_PASSWORD="(platform_pw)"
+
+# --- 보안 키 (각각 새로 만든다: openssl rand -base64 32) -------------------
+# 키를 잃으면 로그인 토큰이 무효가 되고(JWT), 암호화된 연락처를 복호화할 수 없다(PII). 반드시 별도 보관.
+export SIGMA_JWT_SECRET="(openssl rand -base64 32)"
+export SIGMA_PII_KEY_V1="(openssl rand -base64 32)"
+export SIGMA_PII_KEY_VERSION="1"
+export SIGMA_PII_HASH_KEY="(openssl rand -base64 32)"
+
+# --- 서비스 주소·쿠키 ------------------------------------------------------
+export SIGMA_PUBLIC_BASE_URL="https://app.example.co.kr"
+export SIGMA_COOKIE_SECURE="true"
+
+# --- 메일 (가입 인증번호) ---------------------------------------------------
+export SPRING_MAIL_HOST="smtp.example.co.kr"
+export SPRING_MAIL_PORT="587"
+export SPRING_MAIL_USERNAME="no-reply@example.co.kr"
+export SPRING_MAIL_PASSWORD="(SMTP 비밀번호)"
+export SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH="true"
+export SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE="true"
+export SIGMA_MAIL_FROM="no-reply@example.co.kr"
+
+# --- 첫 기동 시에만: 최고 관리자 계정 (로그인 확인 후 이 두 줄을 지우고 재기동) -------
+export SIGMA_BOOTSTRAP_ADMIN_LOGIN_ID="admin"
+export SIGMA_BOOTSTRAP_ADMIN_PASSWORD="(8자 이상 강력한 비밀번호)"

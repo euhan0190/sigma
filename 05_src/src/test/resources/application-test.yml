@@ -1,0 +1,31 @@
+# 테스트 전용 키. DB 접속 정보는 IntegrationTestSupport가 Testcontainers 값으로 넣습니다.
+sigma:
+  security:
+    jwt:
+      secret: rSO3hlE3taBK3a4lA3Eg86MVY5p4yedw6UN2rAK3Ilo=
+    session:
+      cookie-secure: false
+  auth:
+    rate-limit-per-minute: 10000
+    # 다른 테스트가 운영자로 바로 로그인하도록 끈다. MfaIT가 켜서 검증한다
+    operator-mfa-required: false
+  bootstrap:
+    admin:
+      login-id: admin
+      password: test-admin-1234
+  messaging:
+    dispatcher:
+      enabled: false
+  # 자동 청구·정리 배치는 테스트가 직접 부른다
+  jobs:
+    enabled: false
+  datasource:
+    app:
+      maximum-pool-size: 4
+    platform:
+      maximum-pool-size: 2
+
+  crypto:
+    pii-keys:
+      "1": KlSfsLhemvVqfFOIG99RkuokvYPn1NCD8V5/j3LqkNs=
+    hash-key: +PiHVuvxN0GEk2y8sjAFdahexHuvS+WTYRgN+AN3aFI=

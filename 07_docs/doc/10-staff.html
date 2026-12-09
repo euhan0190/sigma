@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강사·직원 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html">학생 관리</a>
+    <a href="04-consultation.html">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html">수납 관리</a>
+    <a href="09-communication.html">커뮤니케이션</a>
+    <a href="10-staff.html" class="active">강사·직원</a>
+    <a href="11-reports.html">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 학원 운영</div>
+      <h1>강사·직원</h1>
+      <p>강사·실장·행정 직원의 계정을 만들고, 역할별로 쓸 수 있는 메뉴·기능(권한)을 정합니다. 주로 원장이 사용합니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol><li><a href="#s1">화면 구성</a></li><li><a href="#s2">직원 등록</a></li><li><a href="#s3">정보 수정 · 비활성화 · 삭제</a></li><li><a href="#s4">권한 설정</a></li></ol></nav>
+    <section class="card" id="s1">
+      <h2>화면 구성</h2>
+<p><span class="path">강사·직원 › 직원 목록</span> 화면에는 학원의 직원이 카드로 표시됩니다. 위쪽 설명에 사용 중인 직원 계정 수와 현재 요금제가 나옵니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>카드 항목</th><th>설명</th></tr>
+        <tr><td>이름 · 역할</td><td>원장, 실장, 행정, 강사 중 하나. 강사는 담당 과목도 함께 표시됩니다.</td></tr>
+        <tr><td>상태 표시</td><td><b>비활성</b>: 로그인할 수 없도록 중지된 계정입니다.</td></tr>
+        <tr><td>연락처 · 이메일 · 아이디</td><td>휴대폰(가림 표시), 이메일, 로그인 아이디</td></tr>
+        <tr><td>강사 통계</td><td>강사 카드에는 담당 학생 수, 담당 반 수, 주 시수가 표시됩니다.</td></tr>
+        <tr><td>입사일</td><td>강사가 아닌 직원은 입사일이 표시됩니다.</td></tr>
+        <tr><td>… (더보기)</td><td>정보 수정, 비활성화/다시 활성화, 삭제 메뉴</td></tr>
+      </table></div>
+      <p>쓸 수 있는 사람: 직원 목록 보기는 <span class="role">원장</span><span class="role">실장</span>, 직원 등록·수정·중지·삭제는 <span class="role">원장</span>만 할 수 있습니다.</p>
+    </section>
+    <section class="card" id="s2">
+      <h2>직원 등록</h2>
+<p>새 강사나 직원이 들어오면 계정을 만들어 줍니다. 등록하면 바로 로그인할 수 있는 <b>임시 비밀번호</b>가 만들어집니다.</p>
+      <ol class="steps">
+        <li><span class="path">강사·직원 › 직원 목록</span>에서 오른쪽 위 <span class="btn">직원 등록</span>을 누릅니다.</li>
+        <li>이름을 입력하고 역할(실장 / 행정 / 강사)을 고릅니다. 강사를 고르면 담당 과목도 선택합니다.</li>
+        <li>로그인 아이디(영문·숫자 4~30자)를 입력합니다. 휴대폰과 이메일은 선택입니다.</li>
+        <li><span class="btn">등록</span>을 누르면 아이디와 임시 비밀번호가 표시됩니다. <b>임시 비밀번호는 다시 볼 수 없으니</b> 이 화면에서 직원에게 전달하세요.</li>
+        <li>직원은 받은 아이디·임시 비밀번호로 로그인한 뒤 오른쪽 위 사용자 메뉴의 <span class="btn">비밀번호 변경</span>으로 자기 비밀번호를 정합니다. (<a href="01-getting-started.html">시작하기</a> 참고)</li>
+      </ol>
+      <div class="note warn"><strong>요금제 직원 한도</strong>요금제마다 쓸 수 있는 직원 계정 수(원장 포함)가 정해져 있습니다. 한도를 넘으면 등록되지 않으니 <a href="12-settings.html#s6">구독·결제</a>에서 요금제를 확인하세요.</div>
+    </section>
+    <section class="card" id="s3">
+      <h2>정보 수정 · 비활성화 · 삭제</h2>
+<h3>정보 수정</h3>
+      <p>카드의 <span class="btn">…</span> › <span class="btn">정보 수정</span>에서 이름, 역할, 담당 과목, 휴대폰, 이메일을 고칩니다. 휴대폰은 바꿀 때만 새 번호를 입력하세요(비워 두면 그대로 유지). 로그인 아이디는 바꿀 수 없습니다.</p>
+      <ul>
+        <li><b>원장</b> 카드는 원장 본인만 수정할 수 있고, 원장 역할은 바꿀 수 없습니다.</li>
+        <li><b>본인 역할</b>은 스스로 바꿀 수 없습니다.</li>
+      </ul>
+      <h3>비활성화 / 다시 활성화</h3>
+      <p>퇴사했거나 잠시 쓰지 않는 직원은 <span class="btn">비활성화</span>합니다. 비활성 직원은 학원에 로그인할 수 없고, 수업·출결·상담 같은 기록은 그대로 남습니다. 다시 쓰려면 <span class="btn">다시 활성화</span>를 누릅니다. 원장 계정과 본인 계정은 비활성화할 수 없습니다.</p>
+      <h3>삭제</h3>
+      <p>잘못 등록한 직원은 <span class="btn">삭제</span>할 수 있습니다. 되돌릴 수 없습니다.</p>
+      <div class="note"><strong>삭제가 안 될 때</strong>담당 반, 수업, 출결, 상담 기록, 과제, 공지, 메시지 발송, 수납 등 기록이 있는 직원은 삭제되지 않습니다. 이때는 비활성화하세요. 다른 학원에서 쓰지 않는 계정이면 삭제와 함께 로그인도 막힙니다.</div>
+    </section>
+    <section class="card" id="s4">
+      <h2>권한 설정</h2>
+<p><span class="path">강사·직원 › 권한 설정</span>(또는 직원 목록의 <span class="btn">권한 설정</span>)에서 역할별로 메뉴·기능 권한을 켜고 끕니다. 쓸 수 있는 사람: <span class="role">원장</span></p>
+      <h3>표 읽는 법</h3>
+      <ul>
+        <li><b>세로줄</b>은 역할(원장 · 실장 · 행정 · 강사)이고, 역할 이름 아래에 볼 수 있는 데이터 범위가 표시됩니다.</li>
+        <li><b>가로줄</b>은 권한입니다. 권한은 <b>왼쪽 메뉴와 같은 순서·이름·아이콘</b>으로 묶여 있습니다. 맨 앞은 대시보드이고, 그다음 학생 관리, 상담·입학, 수업 관리, 출결 관리, 학습 관리, 수납 관리, 커뮤니케이션, 강사·직원, 통계·리포트, AI 에이전트, 학원 설정 순입니다. <a href="12-settings.html#s9">UI 관리</a>에서 메뉴 순서나 이름을 바꾸면 이 표도 같이 바뀌고, 숨긴 메뉴도 권한은 정할 수 있도록 표에 그대로 나옵니다.</li>
+        <li>각 권한 옆에는 권한 코드와 함께 <b>그 권한으로 열리는 화면</b>이 적혀 있습니다(예: 출결 조회 → 출결현황(학생)·출결현황(주간)·등하원 현황, 출결 입력 → 출결 체크).</li>
+      </ul>
+      <ol class="steps">
+        <li>바꾸고 싶은 칸의 체크를 켜거나 끕니다.</li>
+        <li>바로 저장되고, 그 역할의 직원에게 곧바로(늦어도 1분 안에) 적용됩니다. 변경 내용은 감사 로그에 남습니다.</li>
+      </ol>
+      <div class="table-wrap"><table>
+        <tr><th>역할</th><th>볼 수 있는 데이터 범위</th></tr>
+        <tr><td>원장</td><td>전체 (모든 권한, 바꿀 수 없음)</td></tr>
+        <tr><td>실장</td><td>전체</td></tr>
+        <tr><td>행정</td><td>지점</td></tr>
+        <tr><td>강사</td><td>담당 반</td></tr>
+      </table></div>
+      <div class="note"><strong>AI 에이전트 권한</strong>AI 에이전트 묶음의 <b>AI 에이전트 사용</b>은 통계·리포트의 <b>운영 통계</b>와 같은 권한이라 한쪽을 바꾸면 다른 쪽도 같이 바뀝니다. 메뉴는 학원이 자체 AI 키를 등록했을 때만 보입니다(<a href="11-reports.html#s6">AI 에이전트</a> 참고).</div>
+      <div class="note"><strong>자물쇠 표시</strong>상담, 학습, 근무·급여처럼 요금제에 포함되지 않은 기능의 권한은 흐리게 자물쇠와 함께 표시되고 바꿀 수 없습니다. 요금제를 올리면 사용할 수 있습니다.</div>
+      <p>역할별 기본 권한 전체는 <a href="15-faq.html#s1">역할별 권한 표</a>를 참고하세요.</p>
+    </section>
+    <div class="pager">
+      <a class="prev" href="09-communication.html"><small>이전</small>커뮤니케이션</a>
+      <a class="next" href="11-reports.html"><small>다음</small>통계·리포트</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-10-28 기준</footer>
+  </main>
+</div>
+</body>
+</html>

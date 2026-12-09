@@ -1,0 +1,4 @@
+extends:
+  - recommended
+rules:
+  no-server-example.com: off   # localhost 서버는 로컬 개발용으로 의도한 것

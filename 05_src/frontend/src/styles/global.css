@@ -1,0 +1,322 @@
+/* =====================================================================
+   디자인 토큰. 다크가 기본이고 라이트는 data-theme="light"로 전환한다.
+   차트 색은 theme/palette.ts (검증된 범주형 팔레트)에서 가져온다.
+   ===================================================================== */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b1020;
+  --surface: #121a2e;
+  --surface-2: #18223a;
+  --surface-glass: rgba(18, 26, 46, 0.72);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-1: #eef1f8;
+  --text-2: #b6bdd0;
+  --text-3: #7f88a3;
+  --grid: #222c45;
+  --brand: #7c74ff;
+  --brand-2: #22d3ee;
+  --brand-grad: linear-gradient(135deg, #8b7cff 0%, #5b8cff 50%, #22d3ee 100%);
+  --glow: 0 0 0 1px rgba(124, 116, 255, 0.25), 0 10px 40px -10px rgba(124, 116, 255, 0.45);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.7);
+  --good: #0ca30c;
+  --warning: #fab219;
+  --serious: #ec835a;
+  --critical: #d03b3b;
+  --good-text: #3ccf6a;
+  --critical-text: #ff7a7f;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page: #f3f5fb;
+  --surface: #ffffff;
+  --surface-2: #f6f7fb;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --text-1: #0f172a;
+  --text-2: #475069;
+  --text-3: #7c849b;
+  --grid: #e7eaf2;
+  --brand: #5b52e6;
+  --brand-2: #0891b2;
+  --brand-grad: linear-gradient(135deg, #6d5dfc 0%, #4f7bff 50%, #06b6d4 100%);
+  --glow: 0 0 0 1px rgba(91, 82, 230, 0.18), 0 10px 30px -12px rgba(91, 82, 230, 0.35);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -20px rgba(15, 23, 42, 0.25);
+  --good-text: #067a06;
+  --critical-text: #c62a2f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--page);
+  color: var(--text-1);
+  font-family:
+    'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic',
+    sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 장식용 배경 광원 — 데이터 의미 없음 */
+.app-aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.app-aurora::before,
+.app-aurora::after {
+  content: '';
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+}
+.app-aurora::before {
+  background: #6d5dfc;
+  top: -30vmax;
+  right: -15vmax;
+}
+.app-aurora::after {
+  background: #06b6d4;
+  bottom: -35vmax;
+  left: -20vmax;
+  opacity: 0.12;
+}
+:root[data-theme='light'] .app-aurora::before {
+  opacity: 0.1;
+}
+:root[data-theme='light'] .app-aurora::after {
+  opacity: 0.07;
+}
+
+/* 카드 */
+.card {
+  position: relative;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  min-width: 0;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+}
+.card-sub {
+  font-size: 12.5px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* 페이지 */
+.page {
+  position: relative;
+  z-index: 1;
+  padding: 24px 28px 48px;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+.grid {
+  display: grid;
+  gap: 18px;
+}
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.span-2 {
+  grid-column: span 2;
+}
+@media (max-width: 1280px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .page {
+    padding: 16px 16px 40px;
+  }
+  .grid-4,
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .span-2 {
+    grid-column: auto;
+  }
+}
+
+.muted {
+  color: var(--text-3);
+}
+.text-2 {
+  color: var(--text-2);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.grad-text {
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 리스트 행 */
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.list-row:last-child {
+  border-bottom: none;
+}
+
+/* 상태 점 */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
+.pulse {
+  position: relative;
+}
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: pulse 1.6s ease-out infinite;
+}
+@keyframes pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* 학원 설정 > UI 관리 (stores/ui.ts가 <html data-ui="academy" data-density data-motion>을 정한다) */
+:root[data-ui='academy'] .shell-content {
+  font-size: var(--ui-font, 14px);
+}
+:root[data-ui='academy'][data-density='compact'] .card {
+  padding: 14px;
+}
+:root[data-ui='academy'][data-density='compact'] .page-header {
+  margin-bottom: 12px;
+}
+:root[data-ui='academy'][data-density='compact'] .grid {
+  gap: 12px;
+}
+:root[data-ui='academy'][data-motion='off'] *,
+:root[data-ui='academy'][data-motion='off'] *::before,
+:root[data-ui='academy'][data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ApexCharts 툴팁·범례를 토큰에 맞춤 */
+.apexcharts-tooltip {
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 10px !important;
+}
+.apexcharts-legend-text {
+  color: var(--text-2) !important;
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커뮤니케이션 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html">학생 관리</a>
+    <a href="04-consultation.html">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html">수납 관리</a>
+    <a href="09-communication.html" class="active" aria-current="page">커뮤니케이션</a>
+    <a href="10-staff.html">강사·직원</a>
+    <a href="11-reports.html">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 학원 운영</div>
+      <h1>커뮤니케이션</h1>
+      <p>문자·카카오 알림톡 발송과 이력, 포털 공지사항, 학부모 요청사항 답변(요청/상담이력)을 다룹니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol>
+<li><a href="#s1">커뮤니케이션 한눈에 보기</a></li>
+<li><a href="#s2">문자·알림톡 발송</a></li>
+<li><a href="#s3">발송 이력</a></li>
+<li><a href="#s4">공지사항</a></li>
+<li><a href="#s5">요청/상담이력 — 학부모 요청에 답변하기</a></li>
+</ol></nav>
+    <section class="card" id="s1">
+      <h2>커뮤니케이션 한눈에 보기</h2>
+<p>보호자에게 문자·카카오 알림톡을 보내고, 학부모 포털에 공지를 올리고, 학부모가 포털에서 보낸 요청에 답변하는 메뉴입니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>메뉴</th><th>하는 일</th><th>쓸 수 있는 역할</th></tr>
+        <tr><td><span class="path">커뮤니케이션 › 문자·알림톡 발송</span></td><td>문자 작성, 알림톡 템플릿 관리, 대상 선택, 즉시·예약 발송</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span></td></tr>
+        <tr><td><span class="path">커뮤니케이션 › 발송 이력</span></td><td>발송 결과, 보낸 내용, 예약 취소, 잔여 포인트·단가</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span></td></tr>
+        <tr><td><span class="path">커뮤니케이션 › 공지사항</span></td><td>학부모·학생 포털 공지 작성·수정·삭제</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span></td></tr>
+        <tr><td><span class="path">커뮤니케이션 › 요청/상담이력</span></td><td>학부모 요청사항(상담 요청·문의 등)에 학생별 답변</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span></td></tr>
+      </table></div>
+      <div class="note"><strong>메시지 포인트</strong>
+        <ul>
+          <li>문자·알림톡은 보낼 때마다 포인트가 차감됩니다. 1건당 포인트는 운영사가 정한 단가(알림톡·SMS·LMS별)로 차감되며, 발송 이력 화면에 현재 단가가 표시됩니다.</li>
+          <li>포인트는 운영사가 충전합니다. 부족하면 운영사에 충전을 요청하세요.</li>
+          <li>실패한 발송과 취소한 예약 발송은 <strong>발송 당시 적용된 단가</strong>로 포인트를 돌려받습니다.</li>
+          <li>문자를 <strong>학원 휴대폰(Sigma 문자 앱)</strong>으로 보내도록 설정하면 문자는 포인트가 차감되지 않습니다. 설정은 <a href="12-settings.html#s2"><span class="path">학원 설정 › 알림 설정</span></a>의 <em>휴대폰 문자</em> 탭에서 합니다. 알림톡은 이 설정과 관계없이 카카오로 나가고 포인트가 차감됩니다.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="card" id="s2">
+      <h2>문자·알림톡 발송</h2>
+<p><span class="path">커뮤니케이션 › 문자·알림톡 발송</span>에서 보호자에게 문자 또는 카카오 알림톡을 보냅니다. 먼저 <strong>발송 방식</strong>을 <em>문자</em> 또는 <em>카카오 알림톡</em> 중에서 고릅니다.</p>
+      <h3>문자</h3>
+      <ul>
+        <li>내용을 직접 씁니다. 90byte(한글 45자)를 넘으면 장문(LMS)으로 나가며, 입력란 옆에 byte 수와 SMS/LMS가 표시됩니다. 최대 2,000byte(한글 약 1,000자)까지 보낼 수 있습니다.</li>
+        <li>정보성 안내만 보내세요. 광고성 문자는 보낼 수 없습니다.</li>
+        <li><code>#{학생명}</code>, <code>#{학원명}</code>은 받는 사람마다 자동으로 채워집니다. 다른 <code>#{변수}</code>를 쓰면 아래 <strong>변수 값 (모든 수신자 공통)</strong>에 값을 입력합니다.</li>
+        <li>안내 문구에 발송 경로가 표시됩니다. <em>학원 휴대폰</em>으로 보내면 포인트가 차감되지 않고, <em>문자 대행사</em>로 보내면 포인트가 차감됩니다. 학원 휴대폰으로 보내려면 안내의 <em>알림 설정 &gt; 휴대폰 문자</em> 링크에서 설정합니다.</li>
+      </ul>
+      <h3>카카오 알림톡</h3>
+      <p>알림톡은 <strong>카카오 심사를 통과한 템플릿 본문 그대로만</strong> 보낼 수 있고 광고성 내용은 보낼 수 없습니다. 실패하면 문자로 대체 발송됩니다(운영사 설정). 템플릿을 고르면 오른쪽에 미리보기가 나옵니다.</p>
+      <ol class="steps">
+        <li>처음에는 <span class="btn">템플릿 등록</span>을 누릅니다. 등록된 템플릿이 없으면 “등록된 템플릿이 없습니다. 대행사에서 승인받은 템플릿을 등록하세요.”가 표시됩니다.</li>
+        <li><strong>이름 (학원 내부용)</strong>(예: 결석 안내), <strong>템플릿 코드 (대행사 콘솔의 코드)</strong>, <strong>본문</strong>을 입력합니다. 본문은 승인받은 내용과 <em>글자 하나까지</em> 같아야 합니다.</li>
+        <li>변수는 <code>#{변수명}</code> 형식입니다. <code>#{학생명}</code>, <code>#{학원명}</code>은 받는 사람마다 자동으로 채워지고, 나머지 변수는 보낼 때 <strong>변수 값 (모든 수신자 공통)</strong>에 입력합니다.</li>
+      </ol>
+      <p>선택한 템플릿은 옆의 <span class="btn">수정</span>·<span class="btn">삭제</span>로, 전체 목록은 <span class="btn">템플릿 관리</span>에서 선택·수정·삭제하거나 <span class="btn">새 템플릿</span>으로 추가합니다.</p>
+      <div class="note warn"><strong>삭제 제한</strong>발송 이력이 있는 템플릿은 삭제할 수 없습니다. 템플릿을 수정하면 대행사 콘솔의 승인 본문도 같은지 확인하세요.</div>
+      <h3>보내기</h3>
+      <ol class="steps">
+        <li><strong>받는 사람</strong>: <em>전체 재원생 보호자</em> / <em>학생 선택</em>(이름 검색) / <em>번호 직접 입력</em>(줄바꿈·쉼표로 여러 명) 중 고릅니다.</li>
+        <li>필요하면 <strong>발송 제목 (관리용, 선택)</strong>과 <strong>예약 발송</strong> 시각을 정합니다.</li>
+        <li>오른쪽에서 받는 사람 수, 제외 인원(연락처 없음·수신 거부), 차감 포인트(학원 휴대폰 문자면 0P), 잔여 포인트를 확인하고 <span class="btn">발송하기</span>(또는 <span class="btn">예약 등록</span>)를 누릅니다. 발송 이력 화면으로 이동하며, 몇 초 안에 결과가 반영됩니다.</li>
+      </ol>
+      <div class="note warn"><strong>보낼 수 없을 때</strong>
+        <ul>
+          <li>“포인트가 부족합니다. 운영사에 충전을 요청하세요.” — 차감 포인트가 잔여 포인트보다 많으면 발송 버튼이 막힙니다.</li>
+          <li>“학원 카카오톡 채널이 연결되지 않았고 공용 알림톡 사용이 허용되지 않았습니다. 운영사에 문의하세요.” — 학원 자체 카카오톡 채널이 없고 운영사가 공용 알림톡 사용을 허용하지 않은 경우입니다. 이때 알림톡은 보낼 수 없지만 문자는 보낼 수 있습니다.</li>
+        </ul>
+      </div>
+      <p>등하원·수납 안내처럼 <strong>자동으로 나가는 알림 문구</strong>는 여기서가 아니라 <a href="12-settings.html#s2"><span class="path">학원 설정 › 알림 설정</span></a>의 <em>등하원 알림</em>·<em>수납 알림</em> 탭에서 따로 설정합니다(템플릿 관리 창 아래에도 링크가 있습니다).</p>
+    </section>
+    <section class="card" id="s3">
+      <h2>발송 이력</h2>
+<p><span class="path">커뮤니케이션 › 발송 이력</span>에서 직접 보낸 메시지와 자동 발송(등하원·수납 알림 등)의 요청과 대행사 접수 결과를 봅니다. 위쪽에 <strong>잔여 포인트</strong>와 <strong>현재 1건 단가</strong>(알림톡·SMS·LMS 각각 ○P)가 표시됩니다. 처리 중인 발송이 있으면 5초마다 자동으로 새로 고쳐지고, <span class="btn">새로고침</span>으로 직접 고칠 수도 있습니다. <span class="btn">새 메시지</span>로 발송 화면으로 갑니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>열</th><th>설명</th></tr>
+        <tr><td>요청일시 · 제목·내용 · 요청자</td><td>언제 누가 무엇을 보냈는지 (대상과 내용 일부 표시)</td></tr>
+        <tr><td>방식</td><td>알림톡 · SMS · LMS</td></tr>
+        <tr><td>결과</td><td>접수·실패 건수(예약이면 예약 시각·인원). <em>접수</em>는 대행사가 받은 건수이며 실제 도달 여부는 대행사 콘솔에서 확인합니다. 오류가 있으면 사유가 함께 나옵니다.</td></tr>
+        <tr><td>포인트</td><td>차감된 포인트</td></tr>
+        <tr><td>상태</td><td>대기 · 발송 중 · 완료 · 일부 실패 · 실패 · 취소</td></tr>
+      </table></div>
+      <ul>
+        <li>제목을 누르면 상세 창이 열립니다. 방식(문자는 <em>학원 휴대폰</em> / <em>문자 대행사</em> 구분), 구분(<em>직접 발송</em> / <em>자동 발송 · 등원 알림</em> 등), 대상, 요청·예약·완료 시각, 템플릿 코드와 <strong>보낸 내용</strong>을 봅니다.</li>
+        <li>상세 창의 <strong>수신자</strong> 표에서 학생·번호·결과(접수·도달·실패·대기)·발송 시각·결과 코드를 봅니다. 알림톡이 문자로 대체되었으면 <em>문자 대체</em> 표시가 붙고, 행을 펼치면 그 사람에게 실제로 나간 내용(변수가 채워진 문구)을 봅니다.</li>
+        <li><strong>예약</strong> 발송은 보내기 전에 <span class="btn">취소</span>할 수 있고, 취소하면 포인트를 돌려받습니다.</li>
+        <li>실패한 건수만큼 발송 당시 단가로 포인트가 돌아옵니다. 최근 7일 안에 실패한 발송이 있으면 상단 알림(종)에 “메시지 발송 실패 ○건”이 뜹니다.</li>
+      </ul>
+    </section>
+    <section class="card" id="s4">
+      <h2>공지사항</h2>
+<p><span class="path">커뮤니케이션 › 공지사항</span>의 공지는 학부모·학생 포털의 <em>소통</em> 탭과 알림에 보입니다.</p>
+      <ol class="steps">
+        <li><span class="btn">공지 작성</span>을 누릅니다.</li>
+        <li><strong>제목</strong>과 <strong>내용</strong>을 입력합니다.</li>
+        <li>대상: 전체 또는 <strong>반 지정</strong>(특정 반 학생의 보호자에게만). 반 지정이면 반을 하나 이상 고릅니다.</li>
+        <li>중요하면 <strong>상단 고정</strong>을 켜고 <span class="btn">게시</span>합니다.</li>
+      </ol>
+      <p>공지를 눌러 <strong>공지 수정</strong>하거나 삭제합니다. 최근 14일 안의 공지는 학부모 앱 상단 알림에도 표시됩니다.</p>
+    </section>
+    <section class="card" id="s5">
+      <h2>요청/상담이력 — 학부모 요청에 답변하기</h2>
+<p><span class="path">커뮤니케이션 › 요청/상담이력</span>은 학부모가 포털 <em>소통</em> 탭에서 보낸 요청사항(상담 요청·문의·결석/조퇴·기타)을 모아 보고 학생별로 답변하는 화면입니다. 메뉴 옆 빨간 숫자는 <strong>답변 대기</strong> 건수입니다.</p>
+      <h3>요청이 들어오면</h3>
+      <ul>
+        <li>상단 알림(종)에 “○○○ 학부모 상담 요청”(또는 요청사항) 알림이 뜹니다. 알림을 누르면 해당 요청이 바로 열립니다.</li>
+        <li>메뉴의 답변 대기 숫자가 올라갑니다.</li>
+      </ul>
+      <h3>답변하기</h3>
+      <ol class="steps">
+        <li>상태 탭(<strong>답변 대기 / 답변함 / 완료 / 전체</strong>)과 학생 이름 검색으로 요청을 찾습니다. 목록에는 학생·학년·보호자·유형·내용·경과 시간·답변 수가 나옵니다.</li>
+        <li>요청을 누르면 오른쪽에 대화 창이 열립니다. 학부모 글과 선생님 답변이 대화 형식으로 보이고, 상담 요청이면 <strong>희망 일시</strong>도 표시됩니다. <em>학생 상세</em> 링크로 학생 정보를 바로 볼 수 있습니다.</li>
+        <li>답변을 입력(최대 2,000자)하고 <span class="btn">답변 등록</span>을 누릅니다. 답변은 학부모 포털의 요청 이력(상담 이력)과 학부모 앱 알림에 바로 보입니다. 상태는 <em>답변함</em>으로 바뀝니다.</li>
+        <li>상담이 끝났으면 <span class="btn">완료 처리</span>를 누릅니다. 다시 이어가야 하면 <span class="btn">다시 열기</span>를 누릅니다.</li>
+      </ol>
+      <div class="table-wrap"><table>
+        <tr><th>상태</th><th>뜻</th></tr>
+        <tr><td>답변 대기</td><td>새 요청이거나, 답변 뒤 학부모가 추가 글을 남긴 요청</td></tr>
+        <tr><td>답변함</td><td>선생님이 답변한 요청</td></tr>
+        <tr><td>완료</td><td>완료 처리한 요청</td></tr>
+        <tr><td>취소</td><td>학부모가 답변 전에 취소한 요청 (“학부모가 취소한 요청입니다”)</td></tr>
+      </table></div>
+      <div class="note"><strong>학생 상세에서도 보기</strong>학생 상세의 상담 기록 탭 아래 <em>학부모 요청사항</em>에서 그 학생의 요청과 답변을 볼 수 있고, <span class="btn">요청/상담이력에서 답변하기</span>로 이 화면으로 이동합니다. 답변하려면 상담 작성 권한이 있어야 합니다.</div>
+    </section>
+    <div class="pager">
+      <a class="prev" href="08-billing.html"><small>이전</small>수납 관리</a>
+      <a class="next" href="10-staff.html"><small>다음</small>강사·직원</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-10-28 기준</footer>
+  </main>
+</div>
+</body>
+</html>

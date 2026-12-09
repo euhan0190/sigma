@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상담·입학 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html">학생 관리</a>
+    <a href="04-consultation.html" class="active">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html">수납 관리</a>
+    <a href="09-communication.html">커뮤니케이션</a>
+    <a href="10-staff.html">강사·직원</a>
+    <a href="11-reports.html">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 학원 운영</div>
+      <h1>상담·입학</h1>
+      <p>신규 상담 문의를 받아 상담 예약·상담 완료를 거쳐 학생 등록까지 단계별로 관리합니다. 원장·실장·행정·강사가 쓸 수 있습니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol>
+      <li><a href="#s1">화면 구성과 단계</a></li>
+      <li><a href="#s2">신규 문의 등록</a></li>
+      <li><a href="#s3">단계 옮기기</a></li>
+      <li><a href="#s4">학생 등록(등록 전환)</a></li>
+      <li><a href="#s5">문의 삭제와 목록에서 빼기</a></li>
+      <li><a href="#s6">퍼널과 오늘 상담 일정</a></li>
+    </ol></nav>
+
+    <section class="card" id="s1">
+      <h2>화면 구성과 단계</h2>
+      <p><span class="path">상담·입학</span> (화면 제목: 상담·입학 관리)</p>
+      <p>위쪽에 <b>입학 전환 퍼널</b>과 <b>오늘 상담 일정</b>, 아래에 단계별 칸(보드)이 있습니다. 문의 하나가 카드 하나입니다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>단계</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td>신규 문의</td><td>문의가 들어왔고 아직 상담 일정이 없음</td></tr>
+          <tr><td>상담 예약</td><td>상담 일시를 잡음 (카드에 날짜·시각 표시)</td></tr>
+          <tr><td>상담 완료</td><td>상담을 마침</td></tr>
+          <tr><td>등록 전환</td><td>학생으로 등록함 (학생 관리와 연결)</td></tr>
+          <tr><td>미등록</td><td>등록하지 않기로 함</td></tr>
+        </tbody>
+      </table></div>
+      <p>카드에는 학생 이름, 학년·학교, 관심 과목, 유입 경로, 상담 일시, 연락처(가림)와 단계 선택 상자가 보입니다.</p>
+      <div class="note"><strong>요금제</strong> 상담 문의 등록·변경은 요금제에 상담 기능이 포함된 학원에서 쓸 수 있습니다.</div>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>신규 문의 등록</h2>
+      <ol class="steps">
+        <li>오른쪽 위 <span class="btn">신규 문의</span>를 누릅니다.</li>
+        <li><b>학생 이름</b>과 <b>연락처</b>(필수), 학년, 보호자 이름, 학교, 관심 과목, 유입 경로(지인 소개, 네이버 블로그, 맘카페, 인스타그램 등)를 입력합니다.</li>
+        <li>상담 일정이 정해졌다면 <b>상담 예약 일시 (선택)</b>를 고릅니다. 일시를 넣으면 <b>상담 예약</b> 단계로, 없으면 <b>신규 문의</b> 단계로 들어갑니다.</li>
+        <li>필요하면 메모를 적고 <span class="btn">등록</span>을 누릅니다.</li>
+      </ol>
+      <div class="note tip"><strong>선택 항목</strong> 관심 과목·유입 경로 목록은 <a href="12-settings.html">학원 설정 › 공통코드</a>에서 학원에 맞게 바꿀 수 있습니다.</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>단계 옮기기</h2>
+      <ul>
+        <li><b>끌어서 옮기기</b>: 카드를 원하는 단계 칸으로 끌어다 놓습니다.</li>
+        <li><b>단계 선택</b>: 카드 아래 단계 상자에서 단계를 고릅니다(키보드·모바일에서 편리).</li>
+      </ul>
+      <p><b>등록 전환</b> 단계로 옮기면 바로 학생 등록 창이 열립니다. <a href="#s4">아래 참고</a>.</p>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>학생 등록(등록 전환)</h2>
+      <ol class="steps">
+        <li>카드를 <b>등록 전환</b>으로 옮기거나, 등록 전환 칸의 카드에서 <span class="btn">학생 등록</span>을 누릅니다.</li>
+        <li><b>상담 문의 → 학생 등록</b> 창이 열리고 이름·학년·학교·보호자 이름, 관심 과목·유입 경로·메모가 채워져 있습니다. 보호자 연락처를 비우면 상담 문의 번호를 씁니다.</li>
+        <li>반·수강료 등을 확인하고 <span class="btn">등록</span>을 누르면 학생이 만들어지고 문의가 <b>등록 전환</b>으로 바뀌며 학생과 연결됩니다. 이어서 학생 관리 화면으로 이동합니다.</li>
+      </ol>
+      <p>등록 전환된 카드에는 <span class="btn">학생 보기</span>가 생겨 학생 상세로 바로 갈 수 있습니다. 같은 문의로 학생을 두 번 등록할 수는 없습니다. 자세한 등록 항목은 <a href="03-students.html#s3">학생 등록</a>을 참고하세요.</p>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>문의 삭제와 목록에서 빼기</h2>
+      <p>카드에 마우스를 올리면 오른쪽 위에 휴지통 아이콘이 보입니다(모바일에서는 항상 보임). 카드 상태에 따라 동작이 다릅니다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>카드</th><th>휴지통을 누르면</th></tr></thead>
+        <tbody>
+          <tr><td>등록 전환되지 않은 문의</td><td>문의와 그 문의의 상담 기록을 <b>삭제</b>합니다. 되돌릴 수 없습니다.</td></tr>
+          <tr><td>등록 전환된 문의 (학생 등록 완료)</td><td><b>상담 목록에서만 뺍니다.</b> 학생은 학생 관리에서 그대로 조회되고, 상담 기록과 전환 이력도 남습니다.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><strong>등록한 학생은 지워지지 않습니다</strong> 상담 보드를 정리해도 학생 정보는 영향을 받지 않습니다. 학생을 지우려면 <a href="03-students.html#s11">학생 관리</a>에서 따로 처리합니다.</div>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>퍼널과 오늘 상담 일정</h2>
+      <ul>
+        <li><b>입학 전환 퍼널</b>: 문의 → 상담 예약 → 상담 완료 → 등록 단계별 인원과 <b>문의 대비 등록 전환율</b>을 보여 줍니다.</li>
+        <li><b>오늘 상담 일정</b>: 오늘 예약된 상담을 시각순으로 보여 줍니다(학생·학년·관심 과목, 보호자·연락처). 없으면 “오늘 예약된 상담이 없습니다.”</li>
+        <li>대시보드의 <b>다가오는 상담</b>에서도 예약된 상담을 볼 수 있습니다.</li>
+      </ul>
+      <p>재원생과의 상담 기록은 <a href="03-students.html#s6">학생 상세 › 상담 기록</a>에, 학부모가 포털로 보낸 상담 요청은 <a href="09-communication.html">커뮤니케이션 › 요청/상담이력</a>에 남습니다.</p>
+    </section>
+
+    <div class="pager">
+      <a class="prev" href="03-students.html"><small>이전</small>학생 관리</a>
+      <a class="next" href="05-classes.html"><small>다음</small>수업 관리</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-10-28 기준</footer>
+  </main>
+</div>
+</body>
+</html>

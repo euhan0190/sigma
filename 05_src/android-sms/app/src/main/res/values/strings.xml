@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sigma 문자·출결</string>
+    <string name="default_server">https://edu.ptec.kr</string>
+</resources>

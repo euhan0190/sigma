@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생 관리 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html" class="active">학생 관리</a>
+    <a href="04-consultation.html">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html">수납 관리</a>
+    <a href="09-communication.html">커뮤니케이션</a>
+    <a href="10-staff.html">강사·직원</a>
+    <a href="11-reports.html">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 학원 운영</div>
+      <h1>학생 관리</h1>
+      <p>재원·휴원·퇴원 학생을 검색하고 등록·수정합니다. 학생 상세에서 출결·성적·수강료·상담 기록과 보호자(학부모 포털)를 관리합니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol>
+      <li><a href="#s1">학생 목록과 검색</a></li>
+      <li><a href="#s2">누가 쓸 수 있나요</a></li>
+      <li><a href="#s3">학생 등록</a></li>
+      <li><a href="#s4">엑셀 업로드·다운로드</a></li>
+      <li><a href="#s5">학생 상세 화면</a></li>
+      <li><a href="#s6">상담 기록 추가·삭제</a></li>
+      <li><a href="#s7">학생 정보 수정·연락처 보기</a></li>
+      <li><a href="#s8">휴원·퇴원·복원</a></li>
+      <li><a href="#s9">학부모 포털 초대 (문자·메일)</a></li>
+      <li><a href="#s10">보호자 포털 계정 (아이디·비밀번호)</a></li>
+      <li><a href="#s11">학생 삭제</a></li>
+      <li><a href="#s12">학습·진도 리포트</a></li>
+    </ol></nav>
+
+    <section class="card" id="s1">
+      <h2>학생 목록과 검색</h2>
+      <p><span class="path">학생 관리</span></p>
+      <ul>
+        <li>위쪽 상태 버튼(<b>재원 / 휴원 / 퇴원 / 전체</b>)과 인원수로 목록을 거릅니다. 처음에는 재원생이 보입니다.</li>
+        <li>검색창에 <b>이름·학생 번호·학교·연락처 뒤 4자리</b>를 입력하고 Enter를 누릅니다. <b>학년</b>으로도 거를 수 있습니다.</li>
+        <li>목록에는 번호, 이름, 학년, 학교, 수강 반, 월 수강료(없으면 “미등록”), 보호자, 출석률, 미납, 상태, 등록일이 보입니다. 이름을 누르면 <a href="#s5">학생 상세</a>로 이동합니다.</li>
+        <li>왼쪽 체크박스로 여러 명을 고르면 <span class="btn">선택 N명 메시지</span>로 메시지 발송 화면으로 이동합니다.</li>
+        <li>각 행 끝의 <span class="btn">수정</span>으로 정보 수정 창을 바로 엽니다.</li>
+      </ul>
+      <div class="note tip"><strong>빠른 검색</strong> 어느 화면에서든 위쪽 가운데 검색창에 이름이나 연락처 뒤 4자리를 넣고 Enter를 누르면 이 목록으로 와서 검색됩니다.</div>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>누가 쓸 수 있나요</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>작업</th><th>역할</th></tr></thead>
+        <tbody>
+          <tr><td>목록·상세 보기</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span> (강사는 담당 반 학생)</td></tr>
+          <tr><td>등록·수정·휴원/퇴원·삭제·포털 초대·보호자 비밀번호 변경</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span></td></tr>
+          <tr><td>학생 상세·수정 창에서 연락처 원문 보기</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span></td></tr>
+          <tr><td>상담 기록 추가·삭제</td><td><span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>학생 등록</h2>
+      <ol class="steps">
+        <li>목록 오른쪽 위 <span class="btn">학생 등록</span>을 누릅니다. (대시보드의 <b>학생 등록</b> 바로가기도 같은 창을 엽니다.)</li>
+        <li><b>이름</b>(필수), 성별, 학년, 학교, 생년월일, 학생 연락처(선택), 이메일(선택 · 안내 메일을 받을 주소)을 입력합니다.</li>
+        <li><b>보호자</b>: 보호자 이름, 관계(어머니·아버지·조부모·기타), <b>보호자 연락처</b>(필수 · 청구서·알림 수신)를 입력합니다. 형제·자매는 같은 보호자 번호를 쓰면 한 보호자로 연결됩니다.</li>
+        <li><b>수강 반·수강료</b>: <b>반 추가</b>에서 반을 고르면 반의 기본 수강료로 시작합니다. 반 없이 특강·교재비 등을 넣으려면 <span class="btn">반 없이 추가</span>를 누르고 항목명을 적습니다. 학생마다 <b>개별 할인</b>을 넣을 수 있으며, 할인하면 <b>할인 사유</b>가 필수입니다.</li>
+        <li>필요하면 <b>메모</b>를 적고 <span class="btn">등록</span>을 누릅니다. 학생 번호가 자동으로 붙습니다.</li>
+      </ol>
+      <div class="note warn"><strong>수강료 없이 등록하면</strong> 월 일괄 청구에서 빠집니다. 나중에 학생 수정이나 <a href="08-billing.html">수강료 관리</a>에서 추가할 수 있습니다. 개별 할인은 수강료보다 클 수 없습니다.</div>
+      <div class="note"><strong>상담 문의에서 등록</strong> 상담·입학 화면에서 등록 전환하면 이 창이 <b>상담 문의 → 학생 등록</b> 제목으로 열리고 문의 내용이 미리 채워집니다. <a href="04-consultation.html#s4">상담·입학</a> 참고.</div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>엑셀 업로드·다운로드</h2>
+      <h3>엑셀 업로드 (여러 학생 한 번에 등록)</h3>
+      <ol class="steps">
+        <li><span class="btn">엑셀 업로드</span>를 누릅니다.</li>
+        <li><b>1. 샘플 양식 내려받기</b>: <span class="btn">샘플 양식 다운로드 (.xlsx)</span>로 머리글과 예시가 든 양식을 받습니다. ‘작성 안내’ 시트에 열별 작성 방법이 있습니다.</li>
+        <li><b>2. 학생 정보 작성</b>: 한 행에 학생 한 명씩 적습니다. 열은 학생 이름(필수), 학년, 학교, 성별(남/여), 학생 연락처, 학생 이메일, 보호자 이름, 보호자 연락처, 관계(비우면 어머니), 메모입니다. 보호자 이름을 적으면 보호자 연락처도 필수입니다.</li>
+        <li><b>3. 파일 올리기</b>: <span class="btn">파일 선택</span>으로 .xlsx 또는 .csv 파일을 고릅니다.</li>
+        <li>미리보기 표에서 행마다 <b>정상</b> 또는 오류 사유를 확인하고 <span class="btn">학생 등록</span>을 누릅니다. 오류가 있는 행은 등록하지 않으므로, 엑셀에서 고쳐 다시 올리거나 정상인 학생만 먼저 등록할 수 있습니다.</li>
+      </ol>
+      <div class="note"><strong>주의 사항</strong>
+        첫 행(머리글)은 지우거나 이름을 바꾸지 마세요(열 순서는 바꿔도 됨). 학생 이름이 ‘(예시)’로 시작하는 행은 등록되지 않습니다. 한 번에 500명까지 올릴 수 있고, 이름과 보호자 연락처가 같은 학생이 이미 있으면 중복으로 거부합니다. 반 배정과 수강료는 등록 후 학생 상세에서 정합니다.</div>
+      <h3>엑셀 다운로드</h3>
+      <p><span class="btn">엑셀 다운로드</span>를 누르면 지금 목록(필터 적용)을 <code>학생목록_날짜.csv</code> 파일로 내려받습니다. 내려받은 기록은 감사 로그에 남습니다.</p>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>학생 상세 화면</h2>
+      <p><span class="path">학생 관리 › 학생 이름 클릭</span></p>
+      <p>위쪽에 이름·상태(재원/휴원/퇴원)·학교·학년·학생 번호·등록일·연락처와 버튼(<span class="btn">메시지</span> <span class="btn">수정</span> <span class="btn">휴원·퇴원 처리</span> 삭제)이 있고, 수강 반 수·누적 출석률·미납 금액·최근 시험 점수가 요약됩니다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>탭 / 영역</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>출결 탭</td><td>최근 8주 요일별 출결 색상표(출석·지각/조퇴·사유결석·결석·수업 없음)와 최근 출결 목록</td></tr>
+          <tr><td>시험 성적 탭</td><td>시험별 내 점수와 반 평균 그래프. 기록이 없으면 “시험 기록이 없습니다”</td></tr>
+          <tr><td>학습·진도 탭</td><td>이 학생의 학습 리포트(진도 현황, 학습 기록, 문제집별 학습, 단원평가). <a href="#s12">아래 참고</a></td></tr>
+          <tr><td>수강료·수납 탭</td><td><b>수강료</b>(이번 달 수강료, 개별 할인, 월 청구 기준액, <span class="btn">수강료 추가</span>·수정·청구 종료·삭제, 변경 이력)와 <b>청구 내역</b></td></tr>
+          <tr><td>상담 기록 탭</td><td>상담 기록 목록(상담자·방식·일시·내용), <span class="btn">상담 기록 추가</span>, 기록별 삭제. 아래에 <b>학부모 요청사항 N건</b>(학부모가 포털에서 보낸 요청과 답변. 없으면 “학부모가 보낸 요청사항이 없습니다”)</td></tr>
+          <tr><td>오른쪽: 수강 중인 반</td><td>반 이름·담당 강사·월 수강료. 화살표로 반 관리로 이동. <b>수강 중인 반이 없으면 이 영역은 보이지 않습니다.</b></td></tr>
+          <tr><td>오른쪽: 수업시간</td><td><a href="05-classes.html#s6">수업관리</a>에서 지정한 수업시간. 적용 시작일 기준 기간(예: 2026.12.01 ~ 적용 중, 앞으로 바뀔 기간은 ‘예정’)마다 <b>본수업</b>(파란색)과 <b>클리닉</b>(빨간색) 요일·시간이 나오고, 반에 배정됐으면 반 시간표도 함께 보입니다. 지난 기간은 <b>이력 N건</b>을 눌러 펼쳐 봅니다. <b>수업관리</b>를 누르면 수업관리 화면으로 이동합니다.</td></tr>
+          <tr><td>오른쪽: 보호자</td><td>보호자 이름·관계·연락처, 기본 수신·포털 가입 표시, <span class="btn">포털 초대</span> 또는 <span class="btn">계정</span>, 형제·자매 링크</td></tr>
+          <tr><td>오른쪽: 메모·상태 변경 이력</td><td>학생 메모와 휴원·퇴원·복원 기록</td></tr>
+        </tbody>
+      </table></div>
+      <p>수강료를 바꾸면 다음 청구부터 적용되고, 이미 발행된 청구서는 바뀌지 않습니다. 형제·장기 수강 같은 자동 할인은 청구할 때 추가로 적용됩니다.</p>
+      <p>학부모 요청사항에 답하려면 <span class="btn">요청/상담이력에서 답변하기</span>를 누릅니다(<a href="09-communication.html">커뮤니케이션 › 요청/상담이력</a>).</p>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>상담 기록 추가·삭제</h2>
+      <p>재원생과 상담한 내용을 남깁니다. <span class="role">원장</span><span class="role">실장</span><span class="role">행정</span><span class="role">강사</span></p>
+      <ol class="steps">
+        <li>학생 상세의 <b>상담 기록</b> 탭에서 <span class="btn">상담 기록 추가</span>를 누릅니다.</li>
+        <li>상담 방식(방문·전화·메시지·온라인)과 상담 일시를 고르고, 상담 내용(최대 4000자)을 적습니다. 미래 일시는 고를 수 없습니다.</li>
+        <li><span class="btn">등록</span>을 누릅니다. 상담자는 로그인한 사람으로 기록됩니다.</li>
+      </ol>
+      <p>잘못 남긴 기록은 기록 옆 휴지통 아이콘을 눌러 삭제합니다. 삭제는 되돌릴 수 없습니다.</p>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>학생 정보 수정·연락처 보기</h2>
+      <ul>
+        <li><span class="btn">수정</span>: 등록 창과 같은 항목을 고칩니다. 연락처 원문을 볼 수 있는 역할이면 학생·보호자 연락처가 원문으로 채워져 있어 바로 고칠 수 있습니다. 그렇지 않으면 <b>바꿀 때만 입력</b>합니다(비워 두면 그대로). 학생 연락처를 지우려면 <b>학생 연락처 삭제</b>를 누릅니다.</li>
+        <li><b>연락처 보기</b>: 원장·실장·행정은 학생 상세에서 학생·보호자 연락처가 가림 없이 원문으로 보입니다(별도 버튼 없음). 원문을 불러온 기록은 감사 로그에 남습니다. 다른 역할에게는 가림 표시로 보입니다.</li>
+        <li><span class="btn">메시지</span>: 문자·알림톡 발송 화면으로 이동합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>휴원·퇴원·복원</h2>
+      <ol class="steps">
+        <li>학생 상세의 <span class="btn">휴원·퇴원 처리</span>(휴원·퇴원생은 <span class="btn">상태 변경 (복원)</span>)을 누릅니다.</li>
+        <li>바꿀 상태(휴원 / 퇴원 / 복원 (재원))와 적용일을 고릅니다.</li>
+        <li>휴원·퇴원은 <b>사유</b>(예: 이사, 타 학원 이동)가 필수입니다. 복원은 메모가 선택입니다. <span class="btn">저장</span>을 누릅니다.</li>
+      </ol>
+      <div class="table-wrap"><table>
+        <thead><tr><th>처리</th><th>자동으로 바뀌는 것</th></tr></thead>
+        <tbody>
+          <tr><td>휴원·퇴원</td><td>적용일로 반 배정이 끝나고, 학생 수강료는 그 달까지만 청구되어 다음 달부터 월 일괄 청구에서 빠집니다. 끝난 반 배정·수강료 건수가 안내됩니다.</td></tr>
+          <tr><td>복원 (재원)</td><td>재원생 한도를 다시 확인합니다. 반 배정과 수강료는 자동으로 되살아나지 않으니 학생 수정에서 다시 등록하세요.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>학부모 포털 초대 (문자·메일)</h2>
+      <p>보호자가 학부모 포털(앱)을 쓰도록 가입 링크와 초대 코드를 만들어 보냅니다. 버튼을 눌러도 바로 발송되지 않고, 팝업에서 보낼 방법을 고릅니다.</p>
+      <ol class="steps">
+        <li>학생 상세 오른쪽 <b>보호자</b>에서 <span class="btn">포털 초대</span>를 누릅니다(아직 가입하지 않은 보호자만 보임).</li>
+        <li>팝업에 <b>초대 코드</b>(8자리, 예: K7QM-3XPA)와 <b>초대 링크</b>가 만들어집니다. 링크는 72시간 동안 쓸 수 있습니다. 이 상태에서는 아직 아무것도 보내지 않았습니다.</li>
+        <li>보낼 방법을 고릅니다.
+          <ul>
+            <li><b>문자</b>: 보호자 휴대폰(가림 표시)으로 <span class="btn">문자 보내기</span>. 메시지 포인트가 차감됩니다(1건당 포인트는 운영사가 정한 단가(알림톡·SMS·LMS별)로 차감).</li>
+            <li><b>메일</b>: 보호자 메일 주소를 입력하고 <span class="btn">메일 보내기</span>. 학생 이메일이 있으면 미리 채워져 있습니다.</li>
+            <li>보내지 않고 링크 옆 복사 버튼으로 복사해 직접 전달해도 됩니다.</li>
+          </ul>
+        </li>
+        <li>보낸 뒤 버튼이 <b>다시 보내기</b>로 바뀝니다. 문자와 메일을 모두 보낼 수도 있습니다.</li>
+      </ol>
+      <div class="note"><strong>보호자 쪽 가입 방법</strong> 링크를 열거나 로그인 화면의 <b>학부모 가입</b>에서 초대 코드를 입력한 뒤, 휴대폰 뒤 4자리를 확인하고 아이디를 만들면 됩니다. 다시 초대하면 이전 링크는 쓸 수 없게 됩니다. 이미 가입한 보호자는 초대할 수 없습니다.</div>
+      <div class="note warn"><strong>보내지 못했을 때</strong> 포인트 부족, 학원 메일 계정 미설정 등으로 보내지 못하면 사유가 안내됩니다. 링크를 복사해 직접 전달하세요.</div>
+    </section>
+
+    <section class="card" id="s10">
+      <h2>보호자 포털 계정 (아이디·비밀번호)</h2>
+      <p>학부모가 포털 아이디나 비밀번호를 잊었을 때 학원에서 확인·변경해 줍니다.</p>
+      <ol class="steps">
+        <li>학생 상세 <b>보호자</b>에서 “포털 가입” 표시 옆 <span class="btn">계정</span>을 누릅니다.</li>
+        <li><b>아이디</b>, 이메일, 가입일, 최근 로그인, 잠김 여부를 확인합니다.</li>
+        <li>비밀번호를 바꾸려면 방법을 고릅니다.
+          <ul>
+            <li><b>임시 비밀번호 만들기</b>: 10자리 임시 비밀번호를 만들어 한 번만 보여 줍니다. 복사해 보호자에게 전달하고, 로그인 후 직접 바꾸도록 안내하세요.</li>
+            <li><b>직접 입력</b>: 8~64자, 영문과 숫자를 모두 포함해 입력합니다.</li>
+          </ul>
+        </li>
+        <li><span class="btn">비밀번호 변경</span>을 누릅니다.</li>
+      </ol>
+      <div class="note"><strong>변경하면</strong> 보호자의 기존 로그인이 모두 해제되고, 로그인 실패로 잠긴 계정도 풀립니다. 변경 기록은 감사 로그에 남습니다. 임시 비밀번호는 창을 닫으면 다시 볼 수 없습니다.</div>
+      <div class="note warn"><strong>바꿀 수 없는 계정</strong> 같은 계정이 어느 학원에서든 원장·실장·행정·강사이거나 운영자로도 쓰이면 여기서 바꿀 수 없습니다(본인이 로그인 후 직접 변경). 간편 로그인(소셜) 전용 계정도 비밀번호가 없어 바꿀 수 없습니다. 창에 사유가 표시됩니다.</div>
+    </section>
+
+    <section class="card" id="s11">
+      <h2>학생 삭제</h2>
+      <p>잘못 등록한 학생만 삭제합니다. 학생 상세의 휴지통 아이콘이나 목록에서 삭제할 수 있습니다.</p>
+      <div class="note danger"><strong>삭제 대신 퇴원</strong> 삭제하면 반 배정·수강료도 함께 지워지며 되돌릴 수 없습니다. 청구·출결·상담·성적·발송 등 기록이 있는 학생은 삭제되지 않으니 <a href="#s8">퇴원 처리</a>하세요.</div>
+    </section>
+
+    <section class="card" id="s12">
+      <h2>학습·진도 리포트</h2>
+      <p><span class="path">학생 관리 › 학생 이름 클릭 › 학습·진도 탭</span></p>
+      <p>학생 한 명의 진도와 학습 기록을 기간별로 모아 봅니다. 같은 리포트는 <a href="07-learning.html#s11">학습 관리 › 학생별 학습 현황</a>에서 학생을 골라 볼 수도 있습니다. (학습 관리 기능을 쓰는 학원에서 보입니다.)</p>
+      <ol class="steps">
+        <li>기간을 고르거나 <b>이번 달</b>·<b>지난달</b>·<b>최근 3개월</b>을 누릅니다.</li>
+        <li>요약 카드(학습한 날, 완료한 항목, 출석, 사용한 문제집)와 <b>진도 현황</b>, <b>학습 기록</b>, <b>문제집별 학습</b>, <b>단원평가</b>를 확인합니다.</li>
+        <li><span class="btn">인쇄</span>로 출력하거나, <span class="btn">보호자에게 보내기</span>를 눌러 자동으로 채워진 문구를 확인·수정한 뒤 <span class="btn">보내기</span>를 누릅니다. 보호자에게 문자로 발송되며 메시지 포인트가 차감됩니다(1건당 포인트는 운영사가 정한 단가(알림톡·SMS·LMS별)로 차감).</li>
+      </ol>
+      <div class="note tip"><strong>학습 기록이 없을 때</strong> “이 기간에 학습 기록이 없습니다. 출결 체크 &gt; 오늘 학습에서 기록하세요.”가 표시됩니다. 진도표가 없으면 <a href="07-learning.html#s12">진도표 설정</a>에서 만듭니다.</div>
+    </section>
+
+    <div class="pager">
+      <a class="prev" href="02-dashboard.html"><small>이전</small>대시보드</a>
+      <a class="next" href="04-consultation.html"><small>다음</small>상담·입학</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-12-05 기준</footer>
+  </main>
+</div>
+</body>
+</html>

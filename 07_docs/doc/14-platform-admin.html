@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영 콘솔 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html">학생 관리</a>
+    <a href="04-consultation.html">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html">수납 관리</a>
+    <a href="09-communication.html">커뮤니케이션</a>
+    <a href="10-staff.html">강사·직원</a>
+    <a href="11-reports.html">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html" class="active">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 학부모·운영사</div>
+      <h1>운영 콘솔</h1>
+      <p>Sigma 운영사 관리자가 가입 학원, 요금제, 외부 서비스 연동, 메시지 포인트, 공용 AI 키, 학원별 AI 사용량·과금, 고객 문의를 관리하는 화면입니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol><li><a href="#s1">들어가기</a></li><li><a href="#s2">운영 현황</a></li><li><a href="#s3">학원(테넌트)</a></li><li><a href="#s4">요금제</a></li><li><a href="#s5">연동 설정</a></li><li><a href="#s8">메시지 포인트</a></li><li><a href="#s6">공용 AI 키</a></li><li><a href="#s7">AI 사용량·과금</a></li><li><a href="#s9">고객 문의</a></li></ol></nav>
+    <section class="card" id="s1">
+      <h2>들어가기</h2>
+<p>운영사 관리자 계정으로 로그인하면 접속할 곳 목록에 <b>Sigma 플랫폼 운영 콘솔</b>이 나옵니다. 이것을 고르면 운영 콘솔이 열립니다. 학원 원장·직원 계정에는 보이지 않습니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>메뉴</th><th>내용</th><th>쓸 수 있는 사람</th></tr>
+        <tr><td>운영 현황</td><td>구독 사업 지표</td><td>운영자</td></tr>
+        <tr><td>학원(테넌트)</td><td>가입 학원 목록, 상태 변경</td><td>운영자</td></tr>
+        <tr><td>요금제</td><td>요금제별 가격, 기능·한도</td><td>운영자</td></tr>
+        <tr><td>연동 설정</td><td>간편 로그인, 메시지 발송, 학원별 카카오톡 채널, 메일 발송</td><td><span class="role">최고 관리자</span></td></tr>
+        <tr><td>메시지 포인트</td><td>1건당 차감 포인트, 학원별 포인트 충전·차감·내역, 공용 알림톡 허용</td><td>운영자 (단가 변경·충전·차감은 <span class="role">최고 관리자</span>·<span class="role">재무</span>)</td></tr>
+        <tr><td>공용 AI 키</td><td>운영사 공용 AI(LLM) 키</td><td><span class="role">최고 관리자</span></td></tr>
+        <tr><td>AI 사용량·과금</td><td>학원별 AI 사용량, 한도, 초과 과금</td><td><span class="role">최고 관리자</span></td></tr>
+        <tr><td>고객 문의</td><td>홈페이지 실시간 채팅, 메일 문의, 문의게시판</td><td>운영자</td></tr>
+      </table></div>
+    </section>
+    <section class="card" id="s2">
+      <h2>운영 현황</h2>
+<p><span class="path">운영 현황</span>에서 MRR(월 반복 매출, 체험 제외), ARR, 가입 학원 수, 월 이탈률을 보고, MRR 추이·신규·이탈 MRR(최근 12개월), 요금제별 학원, 상태별 학원, 최근 가입 학원을 확인합니다.</p>
+    </section>
+    <section class="card" id="s3">
+      <h2>학원(테넌트)</h2>
+<p><span class="path">학원(테넌트)</span> 목록에는 학원·원장·지역, 요금제, 학생 수, MRR, 가입일, 최근 접속, 상태가 나옵니다. 학원명·원장으로 검색하고 상태·요금제로 거를 수 있습니다.</p>
+      <p><span class="btn">학원 개설</span>을 누르면 본인 인증 없이 원장 계정과 학원을 바로 만듭니다(오프라인 계약·이전 고객용). 학원 이름, 원장 이름, 원장 아이디(영문·숫자 4~30자), 비밀번호(영문+숫자 8자 이상)는 필수이고 주소, 사업자등록번호, 이메일, 휴대폰은 선택입니다. 기본 지점·역할·공통코드와 <b>14일 체험 구독</b>이 함께 생깁니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>상태</th><th>뜻</th></tr>
+        <tr><td>체험</td><td>가입 후 체험 기간</td></tr>
+        <tr><td>이용 중</td><td>정상 구독</td></tr>
+        <tr><td>결제 실패</td><td>구독료 결제가 실패한 상태</td></tr>
+        <tr><td>정지</td><td>운영사가 이용을 막은 상태</td></tr>
+        <tr><td>해지</td><td>구독을 끝낸 학원</td></tr>
+      </table></div>
+      <p>행 끝의 메뉴에서 <b>이용 중 / 정지 / 해지(으)로 변경</b>을 고르면 확인 창이 뜨고, 변경 내용이 감사 로그에 기록됩니다.</p>
+    </section>
+    <section class="card" id="s4">
+      <h2>요금제</h2>
+<p><span class="path">요금제</span>에서 BASIC · STANDARD · PREMIUM 요금제의 월 요금을 바꿉니다. 바꾼 요금은 새로 구독하는 학원부터 적용되고 <b>기존 구독자 가격은 유지</b>됩니다. 카드에는 구독 학원 수, 연 요금, 기능·한도(재원생 수, 직원 수 등)가 표시됩니다.</p>
+      <p>AI 사용 한도는 이 화면이 아니라 <a href="#s7">AI 사용량·과금</a>의 요금제별 기본값에서 정합니다.</p>
+    </section>
+    <section class="card" id="s5">
+      <h2>연동 설정</h2>
+<p><span class="path">연동 설정</span>은 외부 서비스 키를 관리합니다. 키·비밀 값은 저장 후에는 다시 볼 수 없습니다(끝 4자리만 표시). 아래쪽에 <b>최근 변경 이력</b>이 남습니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>탭</th><th>내용</th></tr>
+        <tr><td>간편 로그인</td><td>카카오·네이버·Google 로그인 키. <b>간편 로그인 사용</b>을 끄면 로그인 화면에서 소셜 로그인 버튼이 사라집니다.</td></tr>
+        <tr><td>메시지 발송</td><td>알림톡·문자 대행사 키, 문자 발신번호, 공용 카카오톡 채널, 알림톡 실패 시 문자 대체 발송. 아래 <b>메시지 발송 탭</b>을 보세요.</td></tr>
+        <tr><td>학원별 카카오톡 채널</td><td>학원마다 자기 카카오톡 채널 연결 상태(연결됨 / 심사 중 / 미등록)와 메시지 포인트 잔액, 발송 방식(학원 채널 / 공용 채널 / 문자 대체)을 봅니다. <span class="btn">설정</span>에서 채널 ID, 발신 프로필 키, 상태, <b>채널이 없을 때 공용 채널로 발송</b>을 정하고, <span class="btn">포인트</span>로 포인트를 충전합니다(음수를 넣으면 차감).</td></tr>
+        <tr><td>메일 발송</td><td>공용 메일 계정(가입 인증번호, 문의 알림 등)과 학원별 메일 계정(포털 초대 메일 등). Gmail은 2단계 인증을 켜고 앱 비밀번호(16자)를 넣어야 합니다. <span class="btn">테스트 발송</span>으로 실제 메일 1건을 보냅니다.</td></tr>
+      </table></div>
+      <h3>메시지 발송 탭</h3>
+      <p><b>대행사</b>에서 NHN Cloud, 솔라피(SOLAPI), 알리고 중 하나를 고릅니다. 고른 대행사에 따라 입력 칸이 바뀝니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>대행사</th><th>넣을 값</th><th>문자(SMS·LMS)</th></tr>
+        <tr><td>NHN Cloud</td><td>API Key / App Key, API Secret, 문자 발신번호, 공용 채널 발신 프로필 키(senderKey). <b>발송 결과 웹훅 URL</b>을 복사해 NHN Cloud 콘솔에 등록합니다.</td><td>Notification › SMS 상품의 <b>SMS 앱키</b>·<b>SMS Secret Key</b>를 따로 넣습니다.</td></tr>
+        <tr><td>솔라피</td><td>API Key, API Secret, 문자 발신번호, 공용 채널 발신 프로필 키. 웹훅 URL을 솔라피 콘솔에 등록합니다.</td><td>위의 API Key·Secret으로 함께 보냅니다.</td></tr>
+        <tr><td>알리고</td><td><b>알리고 아이디 (userid)</b>, <b>알리고 API Key (발급키)</b>, 문자 발신번호(<b>필수</b>), <b>발신 프로필 키 (알리고 카카오채널 senderkey)</b></td><td>위의 아이디·API Key로 함께 보냅니다.</td></tr>
+      </table></div>
+      <ol class="steps">
+        <li>알리고 사이트 › 문자보내기 › API 신청에서 API Key를 발급받고, <b>발송 서버 IP <code>138.2.114.80</code></b>(Sigma 서버의 공인 IP)를 알리고에 등록해야 합니다.</li>
+        <li>알림톡은 알리고에 등록·승인된 <b>템플릿 코드</b>로 보냅니다. 본문과 버튼은 발송할 때 알리고 템플릿을 조회해 그대로 맞춥니다.</li>
+        <li>대행사 키를 넣고 <span class="btn">메시지 발송 설정 저장</span>을 누릅니다.</li>
+        <li><span class="btn">문자 테스트</span>로 실제 문자 1건을, <b>연결 테스트</b>의 <span class="btn">테스트 발송</span>으로 공용 채널 알림톡 1건(카카오 심사를 통과한 템플릿 코드 입력)을 보내 확인합니다. 키를 바꿨다면 먼저 저장하세요.</li>
+      </ol>
+      <p><b>공용 카카오톡 채널</b>은 자기 채널이 없는 학원의 알림톡이 나가는 채널입니다. <b>알림톡 실패 시 문자로 대체 발송</b>을 켜면 실패한 알림톡을 문자로 다시 보냅니다. 학원별로 공용 채널을 쓰게 할지는 <a href="#s8">메시지 포인트</a>의 <b>공용 알림톡 허용</b>(학원별 카카오톡 채널 탭의 같은 설정)으로 정합니다.</p>
+    </section>
+    <section class="card" id="s8">
+      <h2>메시지 포인트</h2>
+<p><span class="path">메시지 포인트</span>에서 학원별 메시지 포인트를 충전·차감하고, 1건당 차감 포인트와 공용 알림톡 채널 사용 여부를 정합니다. 학원이 알림톡·문자를 보낼 때 <b>운영자가 정한 1건당 포인트</b>만큼 잔액에서 차감됩니다.</p>
+      <h3>1건당 차감 포인트 (기본)</h3>
+      <p>알림톡, SMS(90byte 이하), LMS(장문)별로 0~1,000P를 넣고 <span class="btn">저장</span>합니다. 학원별 단가를 정하지 않은 학원의 다음 발송부터 적용됩니다.</p>
+      <ul>
+        <li>알림톡이 실패해 문자로 대신 보내도 <b>알림톡 단가</b>로 차감합니다.</li>
+        <li>발송에 실패한 건은 <b>발송 당시 단가</b>로 자동 환원됩니다(내역에 "환원"으로 표시).</li>
+        <li>학원 휴대폰(Sigma 문자 앱)으로 보내는 문자는 차감하지 않습니다.</li>
+      </ul>
+      <h3>학원 목록</h3>
+      <p>위쪽 숫자 카드에 전체 잔액, 이번 달 사용, 이번 달 충전, 잔액 100P 미만 학원 수가 나옵니다. 표에는 학원마다 잔액, 이번 달 사용·충전, 1건 단가(알림톡·SMS·LMS, <b>*</b> 표시는 학원별 단가), 알림톡 발송(학원 채널 / 공용 채널 / 알림톡 불가), 공용 알림톡 허용, 최근 사용이 표시됩니다. 학원 이름으로 검색하고 <b>전체 / 잔액 부족 / 공용 알림톡 차단 / 학원별 단가</b>로 거를 수 있습니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>버튼·항목</th><th>하는 일</th></tr>
+        <tr><td>공용 알림톡 허용 (스위치)</td><td>학원 카카오톡 채널이 연결되지 않았을 때 운영사 공용 채널로 알림톡을 보낼지 정합니다. <b>끄면 학원 채널이 연결될 때까지 알림톡을 보낼 수 없습니다</b>(문자는 보낼 수 있음). 학원 채널이 연결된 학원은 학원 채널로 보냅니다.</td></tr>
+        <tr><td><span class="btn">충전·차감</span></td><td><b>충전 (+)</b> 또는 <b>차감 (−)</b>을 고르고 포인트와 메모(내역에 표시, 예: "10월 충전 (입금 확인)")를 넣습니다. 잔액보다 많이 차감할 수 없습니다.</td></tr>
+        <tr><td><span class="btn">단가</span></td><td>그 학원의 메시지 설정 창이 열립니다. <b>운영사 공용 알림톡 채널 사용</b>과 <b>1건당 차감 포인트</b>(기본 단가 사용 / 학원별 단가)를 정하고 <span class="btn">저장</span>합니다. 다음 발송부터 적용됩니다.</td></tr>
+        <tr><td><span class="btn">내역</span></td><td>최근 100건의 포인트 내역(일시, 구분, 포인트, 잔액, 내용)을 봅니다. 구분은 충전, 지급, 사용, 차감, 환원, 소멸입니다.</td></tr>
+      </table></div>
+      <div class="note"><strong>권한</strong>기본 단가·학원별 단가 변경과 충전·차감은 <span class="role">최고 관리자</span>·<span class="role">재무</span> 담당자만 할 수 있습니다. 모든 변경은 감사 로그에 기록됩니다.</div>
+    </section>
+    <section class="card" id="s6">
+      <h2>공용 AI 키</h2>
+<p><span class="path">공용 AI 키</span>는 학원이 <a href="12-settings.html#s3">학원 설정 › AI 연동</a>에서 자기 키를 등록하지 않았을 때 쓰는 <b>운영사 키</b>입니다. 공용 키로 쓴 사용량에만 학원별 한도·과금이 적용됩니다.</p>
+      <ol class="steps">
+        <li>공급자 카드(Claude(Anthropic), OpenAI, Google Gemini, DeepSeek)에서 <b>사용</b>을 켜고 API 키를 넣습니다. 모델은 비우면 기본값(Claude <code>claude-opus-5-5</code>, OpenAI <code>gpt-4.1</code>, Gemini <code>gemini-2.5-flash</code>, DeepSeek <code>deepseek-chat</code>)을 씁니다.</li>
+        <li><span class="btn">저장</span> → <span class="btn">연결 테스트</span>로 상태가 <b>연결됨</b>인지 확인합니다.</li>
+        <li>공용으로 쓸 공급자 하나에서 <b>"학원 키가 없는 학원에 이 공급자를 공용으로 사용"</b>을 선택합니다. 공용 AI를 멈추려면 <span class="btn">공용 AI 키 끄기</span>를 누릅니다.</li>
+      </ol>
+      <p>위쪽 숫자 카드에 현재 공용 키 공급자, 이번 달 호출 수(실패 수), 입력·출력 토큰이 나옵니다. <b>최근 호출</b> 표에는 학원, 공급자, 모델, 용도, 성공 여부, 토큰과 함께 <b>학원 키 / 공용 키</b> 구분이 표시됩니다. 학원 키 호출은 기록만 남깁니다.</p>
+      <div class="note"><strong>DeepSeek</strong>이미지 분석을 지원하지 않습니다. 학원이 이미지 파일로 문제를 만들면 실패하니, 공용 공급자로는 PDF·이미지를 지원하는 Claude·OpenAI·Gemini를 권장합니다.</div>
+    </section>
+    <section class="card" id="s7">
+      <h2>AI 사용량·과금</h2>
+<p><span class="path">AI 사용량·과금</span>에서 학원별 월 AI 사용량(토큰)과 한도, 초과 과금을 관리합니다. 월은 매달 1일(한국 시간)에 초기화됩니다. <b>사용·초과·청구는 운영사 공용 키 호출만 셉니다.</b> 학원 키를 쓰는 학원은 학원이 공급자에 직접 내므로 과금에서 빠지고, 참고용으로만 표시됩니다.</p>
+      <h3>요금제별 기본값 탭</h3>
+      <p>요금제마다 다음을 정하고 <span class="btn">저장</span>합니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>항목</th><th>설명</th></tr>
+        <tr><td>AI 사용 / AI 끔</td><td>그 요금제 학원이 공용 AI를 쓸 수 있는지</td></tr>
+        <tr><td>월 포함 토큰 (천 단위)</td><td>매달 기본으로 포함되는 양. 비우면 무제한</td></tr>
+        <tr><td>포함량을 넘으면</td><td><b>차단</b>(다음 달까지 멈춤) 또는 <b>초과 과금</b></td></tr>
+        <tr><td>초과 단가 (원 / 1K 토큰)</td><td>초과 과금일 때 천 토큰당 금액</td></tr>
+        <tr><td>초과 상한</td><td>초과 과금일 때 더 쓸 수 있는 최대량. 상한에 닿으면 멈춤. 비우면 상한 없음</td></tr>
+      </table></div>
+      <div class="table-wrap"><table>
+        <tr><th>처음 기본값</th><th>월 포함</th><th>넘으면</th><th>초과 단가</th><th>초과 상한</th></tr>
+        <tr><td>BASIC</td><td>200K 토큰</td><td>차단</td><td>-</td><td>-</td></tr>
+        <tr><td>STANDARD</td><td>1,000K 토큰</td><td>초과 과금</td><td>30원 / 1K</td><td>2,000K 토큰</td></tr>
+        <tr><td>PREMIUM</td><td>5,000K 토큰</td><td>초과 과금</td><td>20원 / 1K</td><td>없음</td></tr>
+      </table></div>
+      <div class="note warn"><strong>단가 정할 때</strong>문제 생성은 AI가 쓰는 글(출력)이 대부분이라 실제 원가가 생각보다 높을 수 있습니다. 공용 AI 키 화면의 실제 사용량을 보고 원가보다 높게 단가를 정하세요.</div>
+      <h3>학원별 사용량 탭</h3>
+      <ol class="steps">
+        <li>위쪽에서 월을 고릅니다. 합계(AI 호출, 사용 토큰, 초과 청구 예정 금액)가 표시됩니다.</li>
+        <li>표에서 학원마다 요금제, 호출 수, 사용/포함, 사용률, 정책, 초과, <b>청구 예정</b>, 상태, 학원 키 사용(참고)을 봅니다. 학원 검색과 상태 필터를 쓸 수 있습니다.</li>
+        <li>학원 이름 옆에 <b>예외</b>(학원별 예외 설정 있음), <b>학원 키</b>(학원 키 사용) 표시가 붙습니다.</li>
+      </ol>
+      <div class="table-wrap"><table>
+        <tr><th>상태</th><th>뜻</th></tr>
+        <tr><td>정상</td><td>포함량 80% 미만</td></tr>
+        <tr><td>80% 넘음</td><td>포함량의 80% 이상 사용</td></tr>
+        <tr><td>포함량 소진</td><td>포함량을 다 씀(초과 과금 중)</td></tr>
+        <tr><td>차단 중</td><td>한도·상한에 닿아 공용 AI를 쓸 수 없음</td></tr>
+        <tr><td>AI 꺼짐</td><td>요금제나 예외 설정에서 AI를 끔</td></tr>
+      </table></div>
+      <p><b>청구 예정 금액</b> = 초과 토큰 ÷ 1,000 × 단가(상한까지)를 올림한 값입니다. <b>구독 청구서에 자동으로 더하지 않으니</b> 정산할 때 참고하세요.</p>
+      <h3>학원별 예외 설정</h3>
+      <p>표의 행을 누르면 그 학원만 다르게 정하는 <b>AI 예외 설정</b> 창이 열립니다. AI 사용, 월 포함 토큰, 포함량을 넘으면, 초과 단가, 초과 상한을 넣고 메모(예: "11월 프로모션으로 한도 2배")를 남긴 뒤 <span class="btn">저장</span>합니다. 비워 둔 항목은 요금제 값을 씁니다. <span class="btn">예외 지우기</span>로 요금제 값으로 되돌립니다.</p>
+    </section>
+    <section class="card" id="s9">
+      <h2>고객 문의</h2>
+<p><span class="path">고객 문의</span>에서 메인 홈페이지로 들어온 실시간 채팅, 메일 문의, 문의게시판 글을 확인하고 답변합니다. 위쪽 숫자 카드에 진행 중 채팅, 안 읽은 채팅, 새 메일 문의, 답변 대기 게시글 수가 나옵니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>탭</th><th>내용</th></tr>
+        <tr><td>실시간 채팅</td><td>왼쪽 목록(진행 중 / 종료 / 전체)에서 채팅을 고르면 대화가 열리고 3초마다 새 메시지를 가져옵니다. 답변을 입력하고 <span class="btn">보내기</span>(Enter, 줄바꿈은 Shift+Enter)를 누릅니다. <span class="btn">상담 종료</span>를 누르면 방문자는 더 이상 메시지를 보낼 수 없습니다.</td></tr>
+        <tr><td>메일 문의</td><td>새 문의 / 처리 완료 / 전체로 거릅니다. 행을 누르면 유형, 이름, 메일, 연락처, 학원, 문의 내용이 보입니다. 답변은 메일 프로그램에서 문의자에게 직접 보내고, <b>처리 메모</b>(운영자만 봄)를 남긴 뒤 <span class="btn">처리 완료</span>로 바꿉니다. <span class="btn">다시 새 문의로</span>로 되돌릴 수 있습니다.</td></tr>
+        <tr><td>문의게시판</td><td>답변 대기 / 답변 완료 / 전체로 거릅니다. 글을 열어 답변을 쓰고 <span class="btn">답변 등록</span>(이미 있으면 <span class="btn">답변 수정</span>)을 누릅니다. 답변은 게시판에 공개되며 비밀글이면 작성자만 봅니다. 작성자가 메일을 남겼으면 답변 알림 메일이 갑니다. 광고·개인정보 노출 글은 <b>게시판에서 숨기기</b>로 숨기거나 <span class="btn">삭제</span>합니다(삭제는 되돌릴 수 없음).</td></tr>
+        <tr><td>설정</td><td><b>문의 수신 메일 주소</b>(새 메일 문의·게시글·채팅 알림, 비우면 보내지 않음), <b>채팅 안내 문구</b>, <b>상담원 부재 안내</b>(상담원이 없을 때 자동으로 보내는 메시지)를 정하고 <span class="btn">저장</span>합니다.</td></tr>
+      </table></div>
+      <div class="note tip"><strong>상담 가능 표시</strong>최근 5분 안에 고객 문의 화면을 연 운영자가 있으면 홈페이지 채팅에 '상담 가능'으로 표시됩니다. 알림 메일은 <a href="#s5">연동 설정</a> › 메일 발송이 켜져 있어야 나갑니다.</div>
+    </section>
+    <div class="pager">
+      <a class="prev" href="13-parent-portal.html"><small>이전</small>학부모 포털</a>
+      <a class="next" href="15-faq.html"><small>다음</small>자주 묻는 질문·용어</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-10-28 기준</footer>
+  </main>
+</div>
+</body>
+</html>

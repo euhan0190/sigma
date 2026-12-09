@@ -1,0 +1,28 @@
+# 로컬 개발 전용 (docker compose 환경). 운영에서 절대 사용하지 않는 키입니다.
+spring:
+  mail:
+    # docker compose의 Mailpit (http://localhost:8025 에서 메일 확인)
+    host: ${SIGMA_MAIL_HOST:localhost}
+    port: 1025
+
+sigma:
+  public-base-url: http://localhost:5173
+  security:
+    jwt:
+      secret: yVPux+0tJ6BYT3PtLWI/JwOlPHJX4PJVdT/APCT7at4=
+    session:
+      cookie-secure: false
+  auth:
+    log-verification-codes: true
+    # 테스트용 통과 인증번호 (가입 1단계에서 메일 확인 없이 다음 단계로). 운영 설정에는 넣지 않는다
+    test-verification-code: "000000"
+  bootstrap:
+    admin:
+      login-id: admin
+      password: admin123!
+    demo:
+      enabled: true
+  crypto:
+    pii-keys:
+      "1": KTyKjRnBA+yN/HLVA+mTMbXt5C6fldy+SzPscjLkB4c=
+    hash-key: 74kZQIVRTVSiybNsFXVd4Kv7jS4u3ipWAiupJK/3AUY=

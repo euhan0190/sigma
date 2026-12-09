@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: sigma
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      # AI 학습지: 학습 자료(PDF·이미지) 1개 10MB, 포털 제출 사진 최대 5장
+      max-file-size: 10MB
+      max-request-size: 60MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    # 마이그레이션은 테이블 소유자 계정으로 실행 (앱 계정과 분리)
+    url: ${sigma.datasource.url}
+    user: ${SIGMA_DB_MIGRATION_USER:sigma_owner}
+    password: ${SIGMA_DB_MIGRATION_PASSWORD:sigma_owner}
+    placeholder-replacement: false
+
+sigma:
+  datasource:
+    url: ${SIGMA_DB_URL:jdbc:postgresql://localhost:5432/sigma}
+    app:
+      # RLS 적용 계정 — 학원·포털 API
+      username: ${SIGMA_DB_APP_USER:sigma_app}
+      password: ${SIGMA_DB_APP_PASSWORD:sigma_app}
+      maximum-pool-size: 20
+    platform:
+      # RLS 우회 계정 — 운영 콘솔·배치·로그인 흐름
+      username: ${SIGMA_DB_PLATFORM_USER:sigma_platform}
+      password: ${SIGMA_DB_PLATFORM_PASSWORD:sigma_platform}
+      maximum-pool-size: 5
+  # 화면·콜백 주소의 기준 (Redirect URI, 웹훅 URL 안내에 사용)
+  public-base-url: ${SIGMA_PUBLIC_BASE_URL:http://localhost:8080}
+  security:
+    jwt:
+      # Base64, 32바이트 이상. 운영은 비밀 관리 서비스에서 주입
+      secret: ${SIGMA_JWT_SECRET}
+    session:
+      cookie-secure: ${SIGMA_COOKIE_SECURE:true}
+  auth:
+    mail-from: ${SIGMA_MAIL_FROM:no-reply@sigma.example}
+    log-verification-codes: false
+  bootstrap:
+    # 운영자가 한 명도 없을 때만 이 값으로 최고 관리자를 만든다. 첫 로그인 후 비밀번호를 바꾸고 설정을 지운다
+    admin:
+      login-id: ${SIGMA_BOOTSTRAP_ADMIN_LOGIN_ID:}
+      password: ${SIGMA_BOOTSTRAP_ADMIN_PASSWORD:}
+    demo:
+      enabled: false
+  messaging:
+    dispatcher:
+      enabled: true
+      interval-ms: 5000
+  crypto:
+    current-key-version: ${SIGMA_PII_KEY_VERSION:1}
+    pii-keys:
+      "1": ${SIGMA_PII_KEY_V1}
+    hash-key: ${SIGMA_PII_HASH_KEY}
+
+server:
+  # 로드밸런서·프록시 뒤에서 실제 접속 IP와 https 여부를 인식
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

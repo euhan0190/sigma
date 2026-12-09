@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통계·리포트 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html">학생 관리</a>
+    <a href="04-consultation.html">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html">수납 관리</a>
+    <a href="09-communication.html">커뮤니케이션</a>
+    <a href="10-staff.html">강사·직원</a>
+    <a href="11-reports.html" class="active">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 학원 운영</div>
+      <h1>통계·리포트</h1>
+      <p>매출, 학생, 운영 지표를 그래프와 표로 한눈에 보고, 학생별 학습 리포트를 만들어 보호자에게 보냅니다. 학원이 자체 AI 키를 등록했다면 <b>AI 에이전트</b>에게 학원 데이터를 물어보고 통계 요약·학생 리포트를 받을 수도 있습니다. 원장·실장·행정 직원이 사용합니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol><li><a href="#s1">화면 구성</a></li><li><a href="#s2">매출 탭</a></li><li><a href="#s3">학생 탭</a></li><li><a href="#s5">학생 학습 탭 (학생별 학습 리포트)</a></li><li><a href="#s4">운영 탭</a></li><li><a href="#s6">AI 에이전트</a></li></ol></nav>
+    <section class="card" id="s1">
+      <h2>화면 구성</h2>
+<p><span class="path">통계·리포트</span> 화면은 <b>매출</b>, <b>학생</b>, <b>학생 학습</b>, <b>운영</b> 네 개의 탭으로 되어 있습니다. 쓸 수 있는 사람: <span class="role">원장</span><span class="role">실장</span><span class="role">행정</span> (운영 통계 권한)</p>
+      <div class="note tip"><strong>표로 보기</strong>모든 그래프 오른쪽 위의 버튼을 누르면 같은 내용을 표로 볼 수 있습니다. 다시 누르면 그래프로 돌아갑니다. 숫자를 정확히 확인하거나 옮겨 적을 때 편리합니다.</div>
+    </section>
+    <section class="card" id="s2">
+      <h2>매출 탭</h2>
+<div class="table-wrap"><table>
+        <tr><th>항목</th><th>설명</th></tr>
+        <tr><td>이번 달 청구</td><td>이번 달에 발행한 청구서 금액 합계</td></tr>
+        <tr><td>이번 달 수납</td><td>이번 달에 받은 금액 합계와 수납률</td></tr>
+        <tr><td>미수금</td><td>이번 달 청구액 중 아직 받지 못한 금액</td></tr>
+        <tr><td>할인 총액</td><td>형제·장기 수강 등으로 할인한 금액 합계</td></tr>
+        <tr><td>월별 청구·수납액</td><td>최근 몇 달의 청구액과 수납액 비교 그래프</td></tr>
+        <tr><td>월별 수납률</td><td>달마다 청구 대비 수납 비율. 이번 달은 아직 진행 중인 값입니다.</td></tr>
+        <tr><td>이번 달 결제 수단별 수납액</td><td>카드, 계좌이체, 현금 등 수단별 금액</td></tr>
+      </table></div>
+    </section>
+    <section class="card" id="s3">
+      <h2>학생 탭</h2>
+<div class="table-wrap"><table>
+        <tr><th>항목</th><th>설명</th></tr>
+        <tr><td>재원생</td><td>지금 다니는 학생 수</td></tr>
+        <tr><td>2과목 이상 수강</td><td>두 반 이상 다니는 학생 수</td></tr>
+        <tr><td>6개월 신규 / 6개월 퇴원</td><td>최근 6개월 동안 새로 등록한 학생과 퇴원한 학생 수</td></tr>
+        <tr><td>학년별 재원생</td><td>학년마다 재원생 수</td></tr>
+        <tr><td>재원생 추이</td><td>달마다 재원생 수 변화</td></tr>
+        <tr><td>퇴원 사유</td><td>퇴원 처리할 때 입력한 사유별 인원</td></tr>
+      </table></div>
+    </section>
+    <section class="card" id="s5">
+      <h2>학생 학습 탭 (학생별 학습 리포트)</h2>
+<p>학생 한 명의 진도, 기간 내 학습 기록, 출결, 단원평가를 한 장의 리포트로 봅니다. 상담이나 학부모 안내에 쓰도록 인쇄하거나 보호자에게 문자로 보낼 수 있습니다. 같은 리포트를 <a href="07-learning.html#s11">학습 관리</a>의 학생별 학습 현황에서도 열 수 있습니다.</p>
+      <ol class="steps">
+        <li>위쪽에서 <b>학생</b>을 고르고 기간을 정합니다. <span class="btn">이번 달</span> <span class="btn">지난달</span> <span class="btn">최근 3개월</span>으로 빠르게 고를 수 있습니다.</li>
+        <li>리포트를 확인합니다.
+          <ul>
+            <li><b>요약</b>: 학습한 날(기록 건수), 완료한 항목(진행중 수), 출석(결석 수), 사용한 문제집 수</li>
+            <li><b>진도 현황</b>: 진도표별·대단원별 완료/진행중 막대와 단원평가 점수(재시는 따로 표시). 기간과 관계없이 지금까지 기준입니다.</li>
+            <li><b>학습 기록</b>: 날짜별로 묶은 기록(완료·진행중, 내용, 과정·단원·문제집)</li>
+            <li><b>문제집별 학습</b>, <b>단원평가</b> 점수</li>
+          </ul>
+        </li>
+        <li><span class="btn">인쇄</span>로 종이·PDF로 뽑거나, <span class="btn">보호자에게 보내기</span>를 누릅니다. 요약 문구가 만들어지면 고친 뒤 <span class="btn">보내기</span>를 누르면 대표 보호자에게 문자(길면 LMS)로 나갑니다. <code>#{학원명}</code>은 학원 이름으로 바뀝니다.</li>
+      </ol>
+      <div class="note"><strong>기록이 비어 있으면</strong>"이 기간에 학습 기록이 없습니다"가 나오면 출결 체크의 오늘 학습에서 기록을 남겨야 합니다. 보호자 문자는 1건마다 운영사가 정한 단가만큼 메시지 포인트가 차감됩니다.</div>
+    </section>
+    <section class="card" id="s4">
+      <h2>운영 탭</h2>
+<div class="table-wrap"><table>
+        <tr><th>항목</th><th>설명</th></tr>
+        <tr><td>반별 충원율</td><td>반마다 정원 대비 수강생 비율과 출석률</td></tr>
+        <tr><td>강사별 담당 학생</td><td>강사마다 담당 학생 수와 반 수</td></tr>
+        <tr><td>유입 경로별 상담·등록</td><td>상담 문의가 어디서 왔는지(지인 소개, 블로그 등)와 그중 등록으로 이어진 수. <a href="04-consultation.html">상담·입학</a>에서 입력한 유입 경로를 기준으로 합니다.</td></tr>
+      </table></div>
+      <div class="note"><strong>숫자가 이상해 보이면</strong>통계는 학생 관리, 수납 관리, 상담·입학에 입력된 데이터로 계산됩니다. 퇴원 사유나 유입 경로를 비워 두면 그 항목이 집계되지 않습니다.</div>
+    </section>
+    <section class="card" id="s6">
+      <h2>AI 에이전트</h2>
+<p>왼쪽 메뉴의 <span class="path">AI 에이전트</span>는 학원 데이터를 직접 조회해 통계를 요약하고 학생별 리포트를 써 주는 대화 화면입니다. 쓸 수 있는 사람: <span class="role">원장</span><span class="role">실장</span><span class="role">행정</span> (운영 통계 권한. <a href="10-staff.html#s4">권한 설정</a>에서는 AI 에이전트 묶음의 "AI 에이전트 사용"으로 보이며, 운영 통계와 같이 바뀝니다)</p>
+      <div class="note warn"><strong>메뉴가 보이지 않으면</strong>AI 에이전트는 <b>학원이 직접 등록한 AI 키</b>로만 동작합니다. <a href="12-settings.html#s3">학원 설정 › 학원 정보 › AI 연동</a>에서 학원 API 키를 등록하고 공급자 카드의 <b>"AI 문제 생성에 이 공급자(학원 키) 사용"</b>을 선택해야 메뉴가 나타납니다. 운영사 공용 AI로는 쓸 수 없고, 운영 통계 권한이 없는 직원에게도 메뉴가 보이지 않습니다. 주소로 직접 들어오면 안내와 함께 <span class="btn">AI 연동 설정으로 가기</span>가 표시됩니다. AI 사용료는 학원이 AI 공급자에게 직접 냅니다.</div>
+      <h3>화면 구성</h3>
+      <ul>
+        <li><b>빠른 질문</b>: 자주 쓰는 질문 버튼입니다(기본: 이번 달 운영 요약, 최근 6개월 추이, 반별 현황 비교, 관리 필요 학생, 미납 현황). 버튼에 마우스를 올리면 보낼 질문이 보이고, 누르면 바로 보냅니다. 학원 설정 권한이 있으면 옆의 <span class="btn">관리</span>로 <a href="12-settings.html#s10">학원 설정 › 학원 정보 › AI 에이전트</a> 탭을 열어 버튼을 바꿀 수 있습니다.</li>
+        <li><b>학생 리포트</b>: 재원생을 고르고 기간(처음에는 지난달 1일~오늘)을 정한 뒤 <span class="btn">리포트 작성</span>을 누르면 그 학생의 학부모용 학습 리포트를 써 줍니다. 리포트의 구성·문체는 학원 설정의 <a href="12-settings.html#s10">학생 리포트 작성 지침</a>을 따릅니다.</li>
+        <li><b>대화</b>: 아래 입력칸에 질문을 쓰고 <span class="btn">보내기</span>(또는 Ctrl+Enter)를 누릅니다. 예: "중2 학생들 이번 달 출석률은?", "김민준 학생 최근 3개월 성적 추이를 정리해 줘". 이어서 물어보면 앞의 대화를 이어 갑니다. <span class="btn">새 대화</span>로 지웁니다.</li>
+      </ul>
+      <h3>답변 읽기</h3>
+      <ul>
+        <li>답을 만드는 동안 "데이터를 찾아보는 중… (최대 1~2분)"이 표시됩니다.</li>
+        <li>답 위에는 AI가 조회한 항목이 표시됩니다: 학원 현황, 월별 추이, 반별 현황, 학생 찾기, 학생 리포트, 출결 주의 학생, 학습 주의 학생, 미납 현황.</li>
+        <li>답은 제목·목록·표로 정리되어 나오며, <span class="btn">복사</span>로 옮겨 쓸 수 있습니다. 사용한 토큰 수도 함께 표시됩니다.</li>
+      </ul>
+      <div class="note"><strong>볼 수 있는 데이터는 내 권한만큼</strong>AI는 질문한 직원의 권한 안에서만 조회합니다. 학생 조회 권한이 없으면 학생 찾기·학생 리포트를, 출결 조회 권한이 없으면 출결 주의 학생을, 과제·성적 조회 권한이 없으면 학습 주의 학생을, 청구·수납 조회 권한이 없으면 미납 현황을 쓰지 못합니다. 매출 숫자는 매출 통계 또는 청구·수납 조회 권한이 있을 때만 포함됩니다.</div>
+      <div class="note warn"><strong>검토 후 사용하세요</strong>AI 답은 틀릴 수 있으니 보호자에게 보내기 전에 꼭 확인하세요. 대화는 서버에 저장되지 않아, 화면을 나가거나 새로고침하면 사라집니다. 필요한 답은 복사해 두세요.</div>
+    </section>
+    <div class="pager">
+      <a class="prev" href="10-staff.html"><small>이전</small>강사·직원</a>
+      <a class="next" href="12-settings.html"><small>다음</small>학원 설정</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-10-28 기준</footer>
+  </main>
+</div>
+</body>
+</html>

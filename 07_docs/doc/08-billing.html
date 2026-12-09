@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수납 관리 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html">학생 관리</a>
+    <a href="04-consultation.html">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html" class="active" aria-current="page">수납 관리</a>
+    <a href="09-communication.html">커뮤니케이션</a>
+    <a href="10-staff.html">강사·직원</a>
+    <a href="11-reports.html">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 학원 운영</div>
+      <h1>수납 관리</h1>
+      <p>학생별 수강료 등록부터 월 일괄 청구·개별 청구, 결제 안내, 월별 수납(납부완료 처리), 미납 독촉, 수납 내역까지 다룹니다. 원장·실장·행정이 씁니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol>
+<li><a href="#s1">수납 관리 한눈에 보기</a></li>
+<li><a href="#s2">수강료 관리</a></li>
+<li><a href="#s3">월 일괄 청구</a></li>
+<li><a href="#s7">개별 청구</a></li>
+<li><a href="#s4">청구서</a></li>
+<li><a href="#s8">월별 수납</a></li>
+<li><a href="#s5">월별 수납 — 미납 관리 탭</a></li>
+<li><a href="#s6">월별 수납 — 수납 내역 탭</a></li>
+</ol></nav>
+    <section class="card" id="s1">
+      <h2>수납 관리 한눈에 보기</h2>
+<p>학생별 수강료를 등록해 두면 매달 <strong>월 일괄 청구</strong>(또는 학생을 골라 <strong>개별 청구</strong>)로 청구서를 만들고, 결제 안내·미납 독촉을 보내고, 현금·계좌 수납을 기록합니다. <strong>월별 수납</strong>에서는 청구서를 따로 만들지 않아도 학생별로 받은 금액을 입력해 바로 납부완료 처리할 수 있습니다. 학부모는 포털에서 온라인으로 결제할 수 있습니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>메뉴</th><th>하는 일</th></tr>
+        <tr><td><span class="path">수납 관리 › 월별 수납</span></td><td><em>월별 수납</em> 탭: 월을 골라 학생별 수강료를 확인하고 납부완료 처리·취소, 현금영수증 발행 여부 체크<br><em>미납 관리</em> 탭: 납부기한이 지난 청구 확인, 미납 안내(독촉) 발송<br><em>수납 내역</em> 탭: 온라인 결제와 현금·계좌 수납 내역, 일별 수납액, 결제 수단 비중</td></tr>
+        <tr><td><span class="path">수납 관리 › 청구서</span></td><td>월별 청구서, 결제 안내 발송, 오프라인 수납 등록, 청구 취소</td></tr>
+        <tr><td><span class="path">수납 관리 › 월 일괄 청구</span></td><td>재원생 전체 수강료 청구서를 한 번에 발행</td></tr>
+        <tr><td><span class="path">수납 관리 › 개별 청구</span></td><td>청구월의 재원생 목록에서 학생을 골라 청구서 발행</td></tr>
+        <tr><td><span class="path">수납 관리 › 수강료 관리</span></td><td>학생별 수강료, 반 기본 수강료, 할인 정책</td></tr>
+      </table></div>
+      <p>쓸 수 있는 역할: <span class="role">원장</span><span class="role">실장</span><span class="role">행정</span>. 강사에게는 수납 권한이 없습니다.</p>
+      <div class="note"><strong>순서</strong>① 수강료 관리에서 학생별 수강료 등록 → ② 월 일괄 청구(또는 개별 청구)로 청구서 발행 → ③ 청구서에서 결제 안내 → ④ 월별 수납·청구서에서 수납 등록 / 온라인 결제 → ⑤ 월별 수납의 미납 관리 탭에서 독촉</div>
+      <div class="note tip"><strong>예전 메뉴</strong>‘미납 관리’와 ‘수납 내역’은 따로 된 메뉴가 아니라 <span class="path">수납 관리 › 월별 수납</span> 화면의 탭이 되었습니다. 예전 주소(<code>/billing/overdue</code>, <code>/billing/payments</code>)로 들어오면 해당 탭이 바로 열립니다.</div>
+      <p>결제 안내·미납 안내의 발송 방법(문자/카카오 알림톡)과 문구는 <a href="12-settings.html#s2"><span class="path">학원 설정 › 알림 설정</span></a>의 <em>수납 알림</em> 탭에서 정합니다. 보낼 때마다 메시지 포인트가 차감됩니다(<a href="09-communication.html#s1">메시지 포인트</a> 참고).</p>
+    </section>
+    <section class="card" id="s2">
+      <h2>수강료 관리</h2>
+<p><span class="path">수납 관리 › 수강료 관리</span>에서 학생마다 수강료·개별 할인·청구 기간을 등록합니다. <strong>월 일괄 청구와 개별 청구는 학생별 수강료를 기준으로 만들어집니다.</strong> 탭은 <em>학생별 수강료 · 반 기본 수강료 · 할인 정책</em>입니다.</p>
+      <h3>학생별 수강료</h3>
+      <ul>
+        <li>위쪽 카드에 재원생 월 수강료, 개별 할인, 월 청구 기준액(자동 할인 적용 전), 확인 필요 인원이 나옵니다.</li>
+        <li>표에 학생, 수강 반, 항목, 수강료, 개별 할인, 월 청구 기준액, 상태(반 기본 / 개별 설정 / 미등록 반 / 수강료 없음)가 나옵니다. 이름·학생 번호, 학년으로 찾고, <em>개별 설정·확인 필요만</em>으로 걸러 봅니다.</li>
+        <li><strong>수강료 없음·미등록 반</strong>(확인 필요) 학생은 청구에서 빠지니 먼저 등록하세요. 상단 알림에도 수강료 미등록 재원생 알림이 뜹니다.</li>
+        <li>학생을 누르면(또는 <a href="03-students.html">학생 상세</a>의 수강료·수납 탭) 수강료 항목을 관리합니다.</li>
+      </ul>
+      <ol class="steps">
+        <li><span class="btn">수강료 추가</span>를 누릅니다.</li>
+        <li><strong>반 (선택)</strong>을 고르면 항목명·금액이 반 기본 수강료로 채워집니다. 반 없이도 입력할 수 있습니다(예: 주말 특강, 교재비).</li>
+        <li><strong>항목명 (청구서에 표시)</strong>, <strong>월 수강료</strong>, <strong>개별 할인</strong>(<em>할인 정책에서 선택</em>으로 임의 할인 정책을 고르면 할인액·사유가 채워짐), <strong>청구 시작 월</strong>·<strong>청구 종료 월</strong>(비우면 계속), 메모를 입력하고 <span class="btn">저장</span>합니다.</li>
+      </ol>
+      <ul>
+        <li>금액을 바꾸면 <strong>다음 청구부터</strong> 적용되고 이미 발행된 청구서는 바뀌지 않습니다. 변경 내역은 <span class="btn">변경 이력 보기</span>에서 봅니다.</li>
+        <li><strong>청구 종료</strong>: 선택한 월까지만 청구하고 그 뒤로는 청구에서 빠집니다.</li>
+        <li>학생을 휴원·퇴원 처리하면 수강료도 그 달까지만 청구되도록 자동으로 끝납니다.</li>
+      </ul>
+      <h3>반 기본 수강료</h3>
+      <p>반별 청구 방식, 기본 수강료, 수강료 등록 학생 수, 기본값과 다른 학생 수가 나옵니다. 반에 학생을 배정하면 이 금액으로 학생 수강료가 만들어집니다. <span class="btn">변경</span>에서 기본 수강료를 바꿀 때 <em>기본값을 그대로 쓰는 학생 수강료도 함께 변경</em>을 고르면 기존 학생도 함께 바뀝니다(학생별로 따로 정한 금액은 그대로). 고르지 않으면 이후 새로 배정하는 학생부터 적용됩니다.</p>
+      <h3>할인 정책</h3>
+      <ul>
+        <li><span class="btn">할인 정책 추가</span>로 이름, 종류, 할인 방식(정액 원 / 정률 %), 할인율·금액을 정합니다.</li>
+        <li><strong>자동 할인</strong>(형제 할인, 장기 수강, 다과목 수강)은 켜 두면 청구 때 조건에 맞는 학생에게 학생 수강료(개별 할인 반영 후)에 추가로 적용되며 항목 금액을 넘지 않습니다. 켜고 끄면 다음 월 일괄 청구부터 반영되고, 이미 발행된 청구서는 그대로입니다.</li>
+        <li><strong>임의 할인</strong>은 자동 적용되지 않고, 학생 수강료에서 개별 할인을 정할 때 <em>할인 정책에서 선택</em>으로 고릅니다.</li>
+        <li>정책을 삭제해도 이미 발행된 청구서의 할인은 그대로 남습니다.</li>
+      </ul>
+    </section>
+    <section class="card" id="s3">
+      <h2>월 일괄 청구</h2>
+<p><span class="path">수납 관리 › 월 일괄 청구</span>는 재원생 전체의 수강료 청구서를 한 번에 만듭니다. <strong>청구 조건 → 미리보기 → 완료</strong> 3단계입니다.</p>
+      <ol class="steps">
+        <li><strong>청구 조건</strong>: 청구월과 납부기한(기본: 그 달 10일)을 정합니다. <em>발행 즉시 보호자에게 결제 안내 발송 (메시지 포인트 차감)</em>을 켜면 발행과 동시에 수납 알림 설정의 방법·문구로 안내가 나갑니다(<span class="btn">메시지 내용 설정</span>으로 문구 확인).</li>
+        <li><span class="btn">미리보기</span>: 청구 대상, 수강료 합계, 할인, 청구 총액과 학생별 청구 항목·결과(청구 예정 / 이미 청구됨 / 수강료 없음)를 확인합니다.</li>
+        <li><span class="btn">○건 청구서 발행</span>을 누르면 완료 화면에 발행·건너뜀 건수와 청구 총액이 나옵니다. <span class="btn">청구서 보기</span>로 이동합니다.</li>
+      </ol>
+      <div class="note tip"><strong>중복 청구 걱정 없음</strong>같은 달에 이미 청구된 학생은 건너뜁니다. 다시 실행해도 중복 청구되지 않으며, 모두 청구된 달이면 “이미 모두 청구된 달입니다”라고 표시됩니다. 휴원·퇴원생과 수강료가 없는 학생은 빠집니다.</div>
+    </section>
+    <section class="card" id="s7">
+      <h2>개별 청구</h2>
+<p><span class="path">수납 관리 › 개별 청구</span>는 청구월의 재원생 목록에서 <strong>학생을 골라</strong> 수강료 청구서를 발행합니다. 월 중간에 등록한 학생이나 일괄 청구 뒤 수강료를 등록한 학생에게 씁니다. 금액 계산과 중복 방지는 월 일괄 청구와 같습니다. <span class="path">수납 관리 › 청구서</span>의 <span class="btn">개별 청구</span> 버튼으로도 들어옵니다.</p>
+      <ul>
+        <li>위쪽에서 청구월(이번 달·다음 달)을 고르고 학생 이름으로 찾습니다. 옆에 재원생·미청구·청구됨·수강료 없음 인원이 나옵니다.</li>
+        <li>표: 학생, 청구 항목, 수강료, 할인, 청구액, 상태(<em>미청구 / 청구됨 / 수강료 없음</em>).</li>
+        <li><strong>납부기한</strong>은 기본으로 그 달 10일(이미 지났으면 오늘부터 7일 뒤)입니다.</li>
+      </ul>
+      <ol class="steps">
+        <li>필요하면 납부기한을 바꾸고 <em>발행 즉시 보호자에게 결제 안내 발송 (메시지 포인트 차감)</em>을 켜거나 끕니다(기본 켜짐).</li>
+        <li>미청구 학생 행의 <span class="btn">청구</span>를 누르거나, 여러 명을 선택하고 <span class="btn">선택 청구 (○명 · 금액)</span>을 누릅니다.</li>
+        <li>확인 창에서 대상·금액·납부기한을 확인하고 <span class="btn">발행</span>을 누릅니다.</li>
+      </ol>
+      <ul>
+        <li>이미 청구됐거나 수강료가 없는 학생은 선택할 수 없고, 발행 때도 건너뜁니다.</li>
+        <li><strong>수강료 없음</strong> 학생은 행의 <span class="btn">수강료 등록</span>으로 학생 상세로 이동해 먼저 수강료를 등록합니다.</li>
+      </ul>
+    </section>
+    <section class="card" id="s4">
+      <h2>청구서</h2>
+<p><span class="path">수납 관리 › 청구서</span>에서 월별 청구서와 납부 상태를 봅니다. 위쪽에서 월·상태를 고르고 학생 이름·청구 번호로 검색합니다. 요약 카드에 청구액, 수납액, 미수금, 수납률이 나옵니다. 오른쪽 위 <span class="btn">개별 청구</span>·<span class="btn">월 일괄 청구</span>로 바로 이동할 수 있습니다.</p>
+      <p>표에는 청구 번호, 학생, 내용(항목), 청구액(할인), 납부액, 납부기한, <strong>발송</strong>(최근 발송 시각 또는 미발송), 상태가 나옵니다.</p>
+      <div class="table-wrap"><table>
+        <tr><th>상태</th><th>뜻</th></tr>
+        <tr><td>완납</td><td>모두 납부</td></tr>
+        <tr><td>부분납</td><td>일부만 납부</td></tr>
+        <tr><td>미납</td><td>납부하지 않음 (기한이 지나면 “○일 경과”)</td></tr>
+        <tr><td>취소 / 환불</td><td>청구를 취소했거나 환불함</td></tr>
+      </table></div>
+      <h3>결제 안내 발송</h3>
+      <ol class="steps">
+        <li>청구서를 선택하고 <span class="btn">결제 안내 발송 (○)</span>을 누릅니다.</li>
+        <li><em>청구서·결제 안내 발송</em> 확인 창에서 발송 방법(카카오 알림톡 / 문자 SMS·LMS), 받는 사람별로 실제 나갈 메시지, 발송·제외 건수와 제외 사유, 차감 포인트와 잔액을 확인합니다. 문구는 <span class="btn">메시지 내용 설정</span>(<span class="path">학원 설정 › 알림 설정</span>의 수납 알림 탭)에서 바꿉니다.</li>
+        <li><span class="btn">○건 발송</span>을 누릅니다. 포인트가 부족하면 일부가 발송되지 않을 수 있습니다(“○건 중 ○건을 보냈습니다”).</li>
+      </ol>
+      <div class="note"><strong>결제선생 연동</strong><span class="path">학원 설정 › 학원 정보</span>의 <em>결제선생</em> 탭에서 연동을 켜면 결제 안내가 결제선생 모바일 청구서(카카오 알림톡)로 나가고, 학원 메시지 포인트 대신 결제선생 쌤포인트가 차감됩니다. 보호자가 결제하면 수납이 자동으로 기록됩니다. 청구서의 발송 칸과 수납 창에 결제선생 상태(결제 대기·결제 완료·결제 취소·파기)가 나오고, <span class="btn">결제 상태 확인</span>으로 새로 확인합니다. 자세한 설정은 <a href="12-settings.html#s8">학원 설정 › 학원 정보 › 결제선생</a>을 보세요.</div>
+      <h3>오프라인 수납 등록 (현금·계좌)</h3>
+      <ol class="steps">
+        <li>미납·부분납 청구서 행의 <span class="btn">수납</span>을 누릅니다.</li>
+        <li><em>수납 등록</em> 창에 남은 금액이 미리 채워집니다. 결제 수단(계좌이체·현금·카드), 금액, 수납일을 확인하고 <span class="btn">수납 등록</span>을 누릅니다. 일부만 받으면 부분납이 됩니다.</li>
+      </ol>
+      <p>잘못 만든 청구는 같은 창의 <span class="btn">청구 취소</span>로 취소합니다. 결제선생으로 보낸 결제 대기 청구서는 현장 수납·청구 취소 시 자동으로 파기됩니다.</p>
+    </section>
+    <section class="card" id="s8">
+      <h2>월별 수납</h2>
+<p><span class="path">수납 관리 › 월별 수납</span>은 <em>월별 수납 · 미납 관리 · 수납 내역</em> 세 탭으로 되어 있습니다. 첫 탭 <strong>월별 수납</strong>에서는 월을 고르면 학생별로 그 달에 받아야 할 수강료가 나오고, 받은 금액을 확인·조정해 <strong>납부완료</strong> 처리합니다. 현장에서 현금·계좌로 받은 수강료를 한 화면에서 빠르게 정리할 때 씁니다.</p>
+      <ul>
+        <li>위쪽에서 월을 고르고, <em>미납 ○ / 납부완료 ○ / 전체</em>로 걸러 봅니다(처음에는 미납만 보임. 수강료 없는 학생은 전체에서만 보입니다). 이름·번호로 찾습니다.</li>
+        <li>오른쪽 위 <strong>결제 수단</strong>(현금·계좌이체·카드·간편결제·가상계좌, 기본 현금)은 이후 납부완료 처리에 쓰입니다.</li>
+        <li>요약 카드: 수강료 합계, 납부액, 수납 조정(감액), 남은 금액, 현금영수증 발행(금액·인원).</li>
+        <li>표: 번호, 이름, 학년, 수강 항목, 수강료, 납부금액, 현금영수증, 상태(<em>미납 / 일부 납부 / 납부완료 / 수강료 없음</em>), 납부일.</li>
+        <li>재원생과, 그 달 청구서가 있는 학생이 나옵니다. 그 달 청구서(월 일괄 청구·개별 청구로 만든 수강료 청구서)가 있으면 그 금액이, 아직 없으면 학생별 수강료로 계산한 금액이 나옵니다.</li>
+      </ul>
+      <h3>납부완료 처리</h3>
+      <ol class="steps">
+        <li>필요하면 위쪽 <strong>결제 수단</strong>을 바꿉니다.</li>
+        <li>학생 행의 <strong>납부금액</strong>을 확인합니다. 남은 수강료가 미리 채워져 있으며, 실제로 받은 금액으로 고칠 수 있습니다(남은 금액보다 많이 입력할 수는 없습니다).</li>
+        <li>현금영수증을 발행했으면 <strong>현금영수증</strong>을 체크합니다.</li>
+        <li><span class="btn">납부완료</span>를 누르고 확인 창에서 학생·금액·결제 수단을 확인한 뒤 <span class="btn">납부완료</span>를 누릅니다.</li>
+      </ol>
+      <ul>
+        <li>납부금액이 남은 수강료보다 적으면 차액은 <strong>수납 조정</strong>으로 감액되고 완납으로 처리됩니다(납부금액 옆에 “조정 -○원”으로 표시). 일부만 받고 나머지를 나중에 받을 청구서라면 <a href="#s4">청구서</a>의 <span class="btn">수납</span>으로 부분납을 등록하세요.</li>
+        <li>그 달 청구서가 아직 없으면 학생별 수강료로 그 달 청구서를 만든 뒤 바로 수납합니다(청구서 발행 권한도 필요). 수강료가 없는 학생은 처리할 수 없으니 <a href="#s2">수강료 관리</a>에서 먼저 등록하세요.</li>
+        <li>결제선생으로 보낸 결제 대기 청구서는 여기서 납부완료하면 자동으로 파기됩니다(이중 결제 방지).</li>
+        <li>청구서 화면에서 부분납한 학생은 상태가 “일부 ○원”으로 보이고, 남은 금액으로 다시 납부완료할 수 있습니다.</li>
+      </ul>
+      <h3>납부완료 취소</h3>
+      <p>잘못 처리했으면 납부완료 학생 행의 <span class="btn">납부완료 취소</span>를 누릅니다. 현장 수납과 수납 조정이 취소되고 미납으로 돌아가니, 금액을 다시 입력해 납부완료하세요. 온라인 결제나 환불 내역이 있는 청구서는 여기서 취소할 수 없고 <a href="#s4">청구서</a> 화면에서 처리합니다.</p>
+      <h3>현금영수증</h3>
+      <p>현금영수증 칸은 발행했는지를 기록·집계하는 체크입니다(이 화면에서 현금영수증이 발급되지는 않습니다). 납부완료 전에는 체크해 두면 납부완료할 때 함께 저장되고, 납부완료(또는 일부 납부)된 학생은 체크를 바꾸면 바로 저장됩니다. 합계는 요약 카드와 <a href="#s6">수납 내역</a> 탭에 나옵니다.</p>
+      <div class="note"><strong>권한</strong>월별 수납 탭은 수납 등록 권한이 있어야 보입니다. 권한이 없으면 이 화면은 미납 관리 탭부터 열립니다. 주소에 <code>?tab=overdue</code>(미납 관리), <code>?tab=payments</code>(수납 내역)를 붙이면 해당 탭이 바로 열립니다.</div>
+    </section>
+    <section class="card" id="s5">
+      <h2>월별 수납 — 미납 관리 탭</h2>
+<p><span class="path">수납 관리 › 월별 수납</span>의 <em>미납 관리</em> 탭은 미납 청구를 학생별로 모아 보여 주고 보호자에게 미납 안내를 보냅니다. 납부기한이 지난 청구가 있으면 상단 알림(종)에 “미납 학생 ○명”이 뜨고, 누르면 이 탭으로 옵니다.</p>
+      <ul>
+        <li>요약: 총 미수금, 미납 인원, 장기(30일+) 미납 인원, 연체 기간별 미수금 막대(기한 전 · 1~6일 · 7~29일 · 30일 이상).</li>
+        <li>표: 학생, 수강 반, 보호자, 미납액, 건수, 연체(○일 경과 / ○일 · 장기 / 기한 전), 최근 독촉. 학생 이름을 누르면 학생 상세로 이동합니다.</li>
+      </ul>
+      <ol class="steps">
+        <li>학생을 선택하고 <span class="btn">선택 ○명 독촉</span>을 누르거나, <span class="btn">기한 지난 전원에게 독촉</span>을 누릅니다.</li>
+        <li><em>미납 안내 발송</em> 확인 창에서 받는 사람별 메시지·차감 포인트를 확인하고 <span class="btn">○건 발송</span>을 누릅니다. 문구는 수납 알림 탭의 <em>미납 안내</em>에서 바꿉니다.</li>
+      </ol>
+      <div class="note warn"><strong>자동 미납 안내</strong><a href="12-settings.html#s2"><span class="path">학원 설정 › 알림 설정</span></a>의 <em>수납 알림</em> 탭 아래 <strong>자동 처리</strong>에서 <strong>자동 미납 안내</strong>를 켜면, 납부기한이 정한 일수(1~60일)만큼 지나도록 미납인 학생의 보호자에게 오전 10시에 미납 안내를 보내고, 완납할 때까지 정한 간격(1~30일)마다 다시 보냅니다. 기본은 꺼져 있고, 1건마다 메시지 포인트가 차감됩니다. 설정한 뒤 <span class="btn">자동 처리 저장</span>을 누르세요.</div>
+    </section>
+    <section class="card" id="s6">
+      <h2>월별 수납 — 수납 내역 탭</h2>
+<p><span class="path">수납 관리 › 월별 수납</span>의 <em>수납 내역</em> 탭은 월별 온라인 결제와 현금·계좌 수납 내역입니다. 오른쪽 위에서 월을 고릅니다.</p>
+      <ul>
+        <li>위쪽: <strong>일별 수납액</strong> 그래프(합계·건수·현금영수증 금액과 건수), <strong>결제 수단</strong> 비중(카드·간편결제·가상계좌·계좌이체·현금).</li>
+        <li>표: 결제일시, 학생, 청구(제목·청구 번호), 수단, 구분(온라인/오프라인), 금액, 현금영수증(발행).</li>
+      </ul>
+    </section>
+    <div class="pager">
+      <a class="prev" href="07-learning.html"><small>이전</small>학습 관리</a>
+      <a class="next" href="09-communication.html"><small>다음</small>커뮤니케이션</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-12-05 기준</footer>
+  </main>
+</div>
+</body>
+</html>

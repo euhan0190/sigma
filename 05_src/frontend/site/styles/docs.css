@@ -1,0 +1,295 @@
+/*
+ * 사용자 문서 본문(07_docs/doc/*.html 의 <main class="doc"> 안쪽)을 홈페이지 안에서 보여 줄 때의 모양.
+ * 원본 sigma-doc.css 의 클래스를 .doc-content 아래로 옮겨 사이트 디자인·다크 모드에 맞췄다.
+ */
+.doc-content {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--text);
+}
+.doc-content a {
+  color: var(--brand);
+  font-weight: 600;
+}
+.doc-content a:hover {
+  text-decoration: underline;
+}
+
+/* 머리말 */
+.doc-content .doc-header {
+  padding: 30px 32px;
+  margin-bottom: 22px;
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(420px 200px at 95% 0%, rgba(255, 255, 255, 0.22), transparent 60%),
+    var(--grad);
+  box-shadow: var(--shadow);
+}
+.doc-content .doc-header .crumb {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.doc-content .doc-header .crumb a {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.doc-content .doc-header h1 {
+  margin: 8px 0 6px;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 900;
+}
+.doc-content .doc-header p {
+  margin: 0;
+  opacity: 0.92;
+}
+
+/* 이 문서의 내용 */
+.doc-content .toc {
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.doc-content .toc strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.doc-content .toc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 28px;
+}
+.doc-content .toc li {
+  break-inside: avoid;
+  margin: 3px 0;
+}
+
+/* 본문 카드 */
+.doc-content section.card {
+  padding: 26px 30px;
+  margin-bottom: 18px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.doc-content section.card > h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+.doc-content section.card h3 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+.doc-content section.card h3:first-of-type {
+  margin-top: 10px;
+}
+.doc-content p {
+  margin: 8px 0;
+}
+.doc-content ul,
+.doc-content ol {
+  padding-left: 22px;
+}
+.doc-content li {
+  margin: 4px 0;
+}
+
+/* 메뉴 경로 · 버튼 이름 (사이트의 .btn 큰 버튼 모양을 덮어쓴다) */
+.doc-content .path {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.doc-content .btn {
+  display: inline;
+  height: auto;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: inherit;
+  white-space: nowrap;
+  cursor: default;
+  transition: none;
+}
+.doc-content .btn:hover {
+  transform: none;
+}
+.doc-content kbd,
+.doc-content code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+}
+
+/* 단계 */
+.doc-content ol.steps {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0;
+}
+.doc-content ol.steps > li {
+  position: relative;
+  padding: 8px 0 8px 42px;
+  counter-increment: step;
+}
+.doc-content ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--grad);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* 안내 상자 */
+.doc-content .note {
+  padding: 14px 18px;
+  margin: 14px 0;
+  border-radius: 14px;
+  border-left: 4px solid var(--brand);
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+}
+.doc-content .note strong:first-child {
+  display: block;
+  margin-bottom: 2px;
+}
+.doc-content .note.tip {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 11%, transparent);
+}
+.doc-content .note.warn {
+  border-color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 13%, transparent);
+}
+.doc-content .note.danger {
+  border-color: var(--pink);
+  background: color-mix(in srgb, var(--pink) 11%, transparent);
+}
+
+/* 표 */
+.doc-content .table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.doc-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.doc-content th,
+.doc-content td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.doc-content tr:last-child td {
+  border-bottom: 0;
+}
+.doc-content th {
+  background: var(--surface-2);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* 역할 배지 */
+.doc-content .role {
+  display: inline-block;
+  padding: 0 9px;
+  margin-right: 4px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+/* 이전·다음 */
+.doc-content .pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+.doc-content .pager a {
+  flex: 1;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.doc-content .pager a:hover {
+  border-color: var(--brand);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.doc-content .pager .next {
+  text-align: right;
+}
+.doc-content .pager small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.doc-content footer.doc-foot {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .doc-content .doc-header {
+    padding: 22px 20px;
+  }
+  .doc-content .toc ol {
+    columns: 1;
+  }
+  .doc-content section.card {
+    padding: 20px 18px;
+  }
+  .doc-content .pager {
+    flex-direction: column;
+  }
+  .doc-content .pager .next {
+    text-align: left;
+  }
+}

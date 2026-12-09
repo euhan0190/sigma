@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자주 묻는 질문·용어 · Sigma 사용자 문서</title>
+<link rel="stylesheet" href="assets/sigma-doc.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="../sigma_doc.html"><span class="mark">Σ</span> Sigma 사용자 문서 <small>학원관리</small></a>
+  <span class="spacer"></span>
+  <a class="home" href="../sigma_doc.html">← 문서 홈</a>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="문서 목록">
+    <h4>시작</h4>
+    <a href="01-getting-started.html">시작하기</a>
+    <a href="02-dashboard.html">대시보드</a>
+    <h4>학원 운영</h4>
+    <a href="03-students.html">학생 관리</a>
+    <a href="04-consultation.html">상담·입학</a>
+    <a href="05-classes.html">수업 관리</a>
+    <a href="06-attendance.html">출결 관리</a>
+    <a href="07-learning.html">학습 관리</a>
+    <a href="08-billing.html">수납 관리</a>
+    <a href="09-communication.html">커뮤니케이션</a>
+    <a href="10-staff.html">강사·직원</a>
+    <a href="11-reports.html">통계·리포트</a>
+    <a href="12-settings.html">학원 설정</a>
+    <h4>학부모·운영사</h4>
+    <a href="13-parent-portal.html">학부모 포털</a>
+    <a href="14-platform-admin.html">운영 콘솔</a>
+    <h4>참고</h4>
+    <a href="15-faq.html" class="active">자주 묻는 질문·용어</a>
+  </nav>
+  <main class="doc">
+    <div class="doc-header">
+      <div class="crumb"><a href="../sigma_doc.html">문서 홈</a> › 참고</div>
+      <h1>자주 묻는 질문·용어</h1>
+      <p>역할별 기본 권한, 자주 묻는 질문, Sigma에서 쓰는 용어를 모았습니다.</p>
+    </div>
+    <nav class="toc"><strong>이 문서의 내용</strong><ol><li><a href="#s1">역할별 기본 권한</a></li><li><a href="#s2">자주 묻는 질문</a></li><li><a href="#s3">용어</a></li></ol></nav>
+    <section class="card" id="s1">
+      <h2>역할별 기본 권한</h2>
+<p>학원을 만들면 아래 역할이 자동으로 생깁니다. 원장은 <a href="10-staff.html#s4">권한 설정</a>에서 실장·행정·강사의 권한을 바꿀 수 있습니다(원장 권한은 바꿀 수 없음). 아래 표는 <b>처음 기본값</b>이며, 권한 설정 화면과 같이 왼쪽 메뉴 순서로 묶고 괄호 안에 그 권한으로 열리는 화면을 적었습니다. ●: 가능, –: 불가</p>
+      <div class="table-wrap"><table>
+        <tr><th>분류</th><th>권한</th><th>원장</th><th>실장</th><th>행정</th><th>강사</th><th>학부모</th><th>학생</th></tr>
+        <tr><td>대시보드</td><td>대시보드 조회 <span class="muted">(대시보드·바로가기·알림)</span></td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>학생 관리</td><td>학생 조회</td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>학생 관리</td><td>학생 등록·수정 (보호자 포털 비밀번호 변경 포함)</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>학생 관리</td><td>개인정보 원문 조회</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>학생 관리</td><td>엑셀 다운로드</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>상담·입학</td><td>상담 조회 <span class="muted">(상담·입학, 커뮤니케이션 › 요청/상담이력)</span></td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>상담·입학</td><td>상담 등록·전환 · 요청사항 답변</td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>수업 관리</td><td>반·시간표 조회 <span class="muted">(반 관리·시간표·학원 일정)</span></td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>수업 관리</td><td>반·시간표 관리 <span class="muted">(반·시간표·학원 일정 등록·수정)</span></td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>수업 관리</td><td>휴강·보강</td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>출결 관리</td><td>출결 조회 <span class="muted">(출결현황(학생)·출결현황(주간)·등하원 현황)</span></td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>출결 관리</td><td>출결 입력 <span class="muted">(출결 체크)</span></td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>학습 관리</td><td>과제·성적 조회 <span class="muted">(학생별 학습 현황 외 학습 관리 전체 조회)</span></td><td>●</td><td>●</td><td>–</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>학습 관리</td><td>과제·성적 입력 <span class="muted">(오늘 수업 기록·과제·학습지·제출·채점·평가·성적·진도표 설정)</span></td><td>●</td><td>●</td><td>–</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>수납 관리</td><td>청구·수납 조회 <span class="muted">(청구서·월별 수납의 미납 관리·수납 내역 탭)</span></td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>수납 관리</td><td>청구서 발행 <span class="muted">(월 일괄 청구·개별 청구·수강료 관리)</span></td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>수납 관리</td><td>수납 등록·취소</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>수납 관리</td><td>환불 확정</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>커뮤니케이션</td><td>문자·알림톡 발송 <span class="muted">(문자·알림톡 발송)</span></td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>커뮤니케이션</td><td>발송 이력 <span class="muted">(발송 이력·공지사항 조회)</span></td><td>●</td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td></tr>
+        <tr><td>커뮤니케이션</td><td>공지 작성 <span class="muted">(공지사항)</span></td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>강사·직원</td><td>직원 조회 <span class="muted">(직원 목록)</span></td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>강사·직원</td><td>직원 초대 (등록·수정·중지·삭제)</td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>강사·직원</td><td>권한 설정 <span class="muted">(권한 설정)</span></td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>강사·직원</td><td>근무·급여</td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>통계·리포트</td><td>매출 통계</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>통계·리포트</td><td>운영 통계 <span class="muted">(통계·리포트)</span></td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>AI 에이전트</td><td>AI 에이전트 사용 <span class="muted">(운영 통계 권한과 같이 바뀜 · 학원 AI 키를 쓸 때만 메뉴 표시)</span></td><td>●</td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>학원 설정</td><td>학원 설정 <span class="muted">(학원 정보(AI 연동 포함)·알림 설정·UI 관리·공통코드)</span></td><td>●</td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>학원 설정</td><td>구독·결제 <span class="muted">(구독·결제)</span></td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>학원 설정</td><td>지점 관리</td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>학원 설정</td><td>데이터 내보내기</td><td>●</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>학부모 포털</td><td>학부모 포털 보기</td><td>–</td><td>–</td><td>–</td><td>–</td><td>●</td><td>●</td></tr>
+        <tr><td>학부모 포털</td><td>포털 결제</td><td>–</td><td>–</td><td>–</td><td>–</td><td>●</td><td>–</td></tr>
+        <tr><td>학부모 포털</td><td>요청사항 보내기 · 학습지 제출</td><td>–</td><td>–</td><td>–</td><td>–</td><td>●</td><td>●</td></tr>
+      </table></div>
+      <div class="table-wrap"><table>
+        <tr><th>역할</th><th>볼 수 있는 데이터 범위</th></tr>
+        <tr><td>원장 · 실장</td><td>학원 전체</td></tr>
+        <tr><td>행정</td><td>지점</td></tr>
+        <tr><td>강사</td><td>담당 반</td></tr>
+        <tr><td>학부모 · 학생</td><td>본인과 자녀 정보만</td></tr>
+      </table></div>
+      <div class="note"><strong>참고</strong>상담·학습·근무·급여·지점 관리는 요금제에 포함돼 있어야 쓸 수 있습니다. 학원 직원은 학생 조회 권한이 있으면 학부모 포털을 학생별로 <b>읽기 전용 미리보기</b>할 수 있습니다. 이 밖에 출결 등록 앱 전용 계정(등하원 키오스크)이 있으며, 출결 등록만 할 수 있습니다. 원장·실장 계정으로도 출결 등록 앱에 로그인할 수 있습니다.</div>
+    </section>
+    <section class="card" id="s2">
+      <h2>자주 묻는 질문</h2>
+<h3>비밀번호를 잊었어요.</h3>
+      <p><b>직원</b>: 원장에게 요청하세요. <b>원장</b>: 운영사에 문의하세요. <b>학부모</b>: 학원에 요청하면 학원이 학생 상세 › 보호자 <span class="btn">계정</span>에서 임시 비밀번호를 만들어 줍니다(<a href="03-students.html">학생 관리</a>). 로그인한 뒤에는 누구나 오른쪽 위 메뉴(학부모는 머리글)의 <span class="btn">비밀번호 변경</span>으로 직접 바꿀 수 있습니다.</p>
+      <h3>로그인이 잠겼어요.</h3>
+      <p>비밀번호를 5번 틀리면 15분 동안 잠깁니다. 시간이 지나면 다시 로그인할 수 있습니다. 학부모 계정은 학원에서 비밀번호를 바꿔 주면 바로 풀립니다.</p>
+      <h3>학부모가 포털에 가입하지 못해요.</h3>
+      <p>초대는 72시간 동안만 유효하고, 다시 초대하면 이전 링크·코드는 쓸 수 없습니다. 본인 확인은 학원에 등록된 <b>기본 보호자 휴대폰 뒤 4자리</b>로 하므로 번호가 맞는지 확인하고, 필요하면 새로 초대하세요(<a href="13-parent-portal.html#s1">가입하기</a>).</p>
+      <h3>학부모 계정 비밀번호를 학원에서 바꿀 수 없다고 나와요.</h3>
+      <p>그 아이디가 어느 학원에서든 원장·실장·강사·직원이거나 운영자로도 쓰이는 계정이면 학원에서 바꿀 수 없습니다(다른 학원 계정을 보호하기 위해서입니다). 본인이 로그인해 직접 바꾸도록 안내하세요. 간편 로그인 전용 계정도 비밀번호가 없어 바꿀 수 없습니다.</p>
+      <h3>AI 문제 생성 버튼이 막혀 있어요.</h3>
+      <p><a href="12-settings.html#s3">학원 설정 › AI 연동</a>에서 학원 API 키를 등록하거나, "학원 키가 없을 때 운영사 공용 AI 사용"을 켜세요. 공용 AI는 요금제의 월 한도를 다 쓰면 다음 달 1일까지 멈출 수 있습니다.</p>
+      <h3>AI 에이전트 메뉴가 보이지 않아요.</h3>
+      <p>AI 에이전트는 학원이 직접 등록한 AI 키로만 동작합니다. <a href="12-settings.html#s3">학원 설정 › 학원 정보 › AI 연동</a>에서 학원 API 키를 등록하고 <b>AI 문제 생성에 이 공급자(학원 키) 사용</b>으로 고르면 메뉴가 나타납니다. 운영사 공용 AI만 쓰는 학원에서는 보이지 않으며, 운영 통계 권한이 없는 직원에게도 보이지 않습니다(<a href="11-reports.html#s6">AI 에이전트</a>).</p>
+      <h3>메뉴 순서나 이름을 바꾸고 싶어요.</h3>
+      <p><a href="12-settings.html#s9">학원 설정 › UI 관리</a>에서 메뉴 순서·이름·표시 여부와 메뉴 배치, 화면 색 등을 학원 전체에 맞게 바꿀 수 있습니다. 권한이 없는 메뉴는 이 설정과 관계없이 보이지 않습니다.</p>
+      <h3>AI 사용료는 누가 내나요?</h3>
+      <p>학원 키로 쓰면 학원이 AI 공급자에게 직접 냅니다. 운영사 공용 AI로 쓰면 요금제에 포함된 양까지는 추가 비용이 없고, 넘으면 요금제에 따라 차단되거나 초과 요금이 정산됩니다(<a href="14-platform-admin.html#s7">AI 사용량·과금</a>).</p>
+      <h3>문자·알림톡이 안 가요.</h3>
+      <p>메시지 포인트가 부족하거나 보호자 연락처가 없을 때, 알림톡 템플릿 코드·본문이 승인된 것과 다를 때 발송되지 않습니다. 학원 전용 카카오 채널이 없는데 운영사가 이 학원의 <b>공용 알림톡 허용</b>을 꺼 두었다면 알림톡은 보낼 수 없고 문자(SMS)만 보낼 수 있습니다. 상단 알림(종)과 <a href="09-communication.html">발송 이력</a>에서 실패 사유를 확인하세요. 포인트는 운영사에서 충전합니다.</p>
+      <h3>메시지 1건에 포인트가 얼마나 들어가나요?</h3>
+      <p>1건당 포인트는 운영사가 정한 단가(알림톡·SMS·LMS별)로 차감되며, 학원마다 단가가 다를 수 있습니다. 현재 단가는 <a href="09-communication.html#s3">커뮤니케이션 › 발송 이력</a> 화면에 표시됩니다. 발송에 실패한 건은 보낼 때의 단가로 포인트가 돌려지고, <b>학원 휴대폰(Sigma 문자 앱)</b>으로 보낸 문자는 포인트가 들지 않습니다(<a href="12-settings.html#s11">학원 설정 › 알림 설정 › 휴대폰 문자</a> 탭).</p>
+      <h3>학생을 삭제할 수 없어요.</h3>
+      <p>청구서, 출결, 상담, 성적, 발송 기록이 있는 학생은 삭제되지 않습니다. 그만둔 학생은 <b>퇴원 처리</b>하세요. 퇴원하면 반 배정과 수강료가 끝나 다음 달 일괄 청구에서 빠지고, 기록은 남습니다.</p>
+      <h3>상담·입학에서 등록 전환한 문의를 지우면 학생도 지워지나요?</h3>
+      <p>아닙니다. 등록 전환된 문의는 상담 목록에서만 사라지고, 학생은 학생 관리에서 그대로 조회됩니다(<a href="04-consultation.html">상담·입학</a>).</p>
+      <h3>학부모 요청사항은 어디서 답하나요?</h3>
+      <p><a href="09-communication.html">커뮤니케이션 › 요청/상담이력</a>에서 답합니다. 새 요청이 오면 상단 알림(종)과 메뉴 옆 숫자로 알려 줍니다. 답하면 학부모 포털에 알림이 가고 상담 이력으로 남습니다.</p>
+      <h3>화면이 어둡거나 너무 밝아요.</h3>
+      <p>오른쪽 위 달/해 아이콘으로 다크 모드를 켜고 끕니다. 학부모 포털과 출결 등록 앱은 각 화면에서 따로 설정합니다.</p>
+    </section>
+    <section class="card" id="s3">
+      <h2>용어</h2>
+<div class="table-wrap"><table>
+        <tr><th>용어</th><th>뜻</th></tr>
+        <tr><td>재원생</td><td>지금 학원에 다니는 학생(상태: 재원). 휴원·퇴원 학생은 제외</td></tr>
+        <tr><td>휴원 / 퇴원 / 복원</td><td>잠시 쉬기 / 그만두기 / 다시 재원으로 되돌리기. 휴원·퇴원하면 그 날짜로 반 배정과 수강료가 끝납니다.</td></tr>
+        <tr><td>기본 보호자</td><td>알림을 받는 대표 보호자. 학부모 포털 가입 시 본인 확인에도 쓰입니다.</td></tr>
+        <tr><td>학부모 포털</td><td>보호자·학생이 쓰는 화면(앱). 학원이 초대해야 가입할 수 있습니다.</td></tr>
+        <tr><td>초대 링크 / 초대 코드</td><td>포털 가입용 1회용 링크와 8자리 코드(72시간 유효)</td></tr>
+        <tr><td>상담 문의(리드)</td><td>아직 등록하지 않은 예비 학생의 문의. 상담·입학 화면에서 단계별로 관리합니다.</td></tr>
+        <tr><td>등록 전환</td><td>상담 문의를 실제 학생으로 등록하는 것</td></tr>
+        <tr><td>요청사항</td><td>학부모가 포털에서 보내는 상담 요청·문의·결석 알림 등. 학원 답변과 함께 상담 이력으로 남습니다.</td></tr>
+        <tr><td>월 일괄 청구</td><td>재원생 전체의 이번 달 수강료 청구서를 한 번에 만드는 기능</td></tr>
+        <tr><td>메시지 포인트(P)</td><td>문자·알림톡 발송에 쓰는 포인트. 1건당 운영사가 정한 단가(알림톡·SMS·LMS별)만큼 차감되고, 발송 이력 화면에 현재 단가가 표시됩니다. 운영사가 충전합니다.</td></tr>
+        <tr><td>알림톡</td><td>카카오톡으로 보내는 알림 메시지. 카카오가 승인한 템플릿만 보낼 수 있습니다.</td></tr>
+        <tr><td>SMS / LMS</td><td>짧은 문자 / 긴 문자. 포인트 단가가 서로 다를 수 있습니다.</td></tr>
+        <tr><td>공용 알림톡</td><td>학원 전용 카카오 채널이 없을 때 운영사 공용 채널로 보내는 알림톡. 운영사가 학원별로 허용 여부를 정합니다.</td></tr>
+        <tr><td>진도표 / 교과과정</td><td>과목·학년별 단원 목록. 학습 관리 › 진도표 설정에서 관리하며, AI 문제 생성에서 단원(교과과정)을 고를 때 씁니다.</td></tr>
+        <tr><td>학습지</td><td>AI로 만든 문제 묶음. 학생(학부모 포털)에게 보내 풀고 제출하게 합니다.</td></tr>
+        <tr><td>자동 채점</td><td>객관식·단답형 답을 제출 즉시 정답과 비교해 채점하는 것. 서술형과 사진 답안은 선생님이 채점합니다.</td></tr>
+        <tr><td>LLM / AI 공급자</td><td>문제를 만들어 주는 AI 서비스(Claude, OpenAI, Gemini, DeepSeek)</td></tr>
+        <tr><td>API 키</td><td>AI 공급자 서비스를 쓰기 위한 비밀 열쇠. 비밀번호처럼 다룹니다.</td></tr>
+        <tr><td>학원 키 / 공용 AI 키</td><td>학원이 직접 등록한 키 / 운영사가 등록해 여러 학원이 함께 쓰는 키</td></tr>
+        <tr><td>AI 에이전트</td><td>학원 데이터(학생·출결·학습·수납 등)를 조회해 질문에 답하고 학생별 리포트를 써 주는 AI 대화 화면. 학원 키가 있을 때만 쓸 수 있습니다.</td></tr>
+        <tr><td>토큰</td><td>AI 사용량을 세는 단위(글자 조각). 1K = 1,000토큰. 입력(보낸 내용)과 출력(AI가 쓴 내용)을 합해 셉니다.</td></tr>
+        <tr><td>MRR / ARR</td><td>월 반복 매출 / 연 반복 매출 (운영 콘솔 지표)</td></tr>
+        <tr><td>테넌트</td><td>운영 콘솔에서 가입 학원 하나를 부르는 말</td></tr>
+        <tr><td>감사 로그</td><td>개인정보 조회, 권한·비밀번호 변경 등 중요한 작업을 누가 언제 했는지 남기는 기록</td></tr>
+      </table></div>
+    </section>
+    <div class="pager">
+      <a class="prev" href="14-platform-admin.html"><small>이전</small>운영 콘솔</a>
+      <a class="next" href="../sigma_doc.html"><small>다음</small>문서 홈</a>
+    </div>
+    <footer class="doc-foot">Sigma 학원관리 사용자 문서 · 2026-12-05 기준</footer>
+  </main>
+</div>
+</body>
+</html>

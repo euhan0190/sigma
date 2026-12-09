@@ -1,0 +1,46 @@
+# ---- 빌드 결과물 (다른 PC에서 gradlew build / npm install 로 다시 생성) ----
+build/
+.gradle/
+node_modules/
+dist/
+out/
+target/
+*.war
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+__pycache__/
+*.pyc
+
+# ---- 로그·크래시 덤프 ----
+*.log
+hs_err_pid*
+replay_pid*
+*.stackdump
+
+# ---- 비밀·서명키 (저장소에 절대 올리지 않음) ----
+05_src/android-sms/keystore/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+*.pem
+*.key
+*.p12
+client_secret*.json
+.env.local
+*.env
+!*.env.example
+
+# ---- 실데이터 (학생·사원 개인정보, 원본 엑셀, SSO 정보) ----
+00_constitution/*
+!00_constitution/.gitkeep
+*.dump
+*.backup
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

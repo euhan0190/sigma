@@ -1,0 +1,50 @@
+# 로컬 개발 환경 (T-002)
+# 실행: docker compose up -d
+# compose 프로젝트 = 서비스 이름(컨테이너 sigma-postgres-1 · sigma-redis-1 · sigma-app-1 · sigma-mailpit-1)
+name: sigma
+services:
+  postgres:
+    image: postgres:18.6
+    environment:
+      POSTGRES_DB: sigma
+      POSTGRES_USER: sigma_owner       # 마이그레이션(Flyway) 전용 계정
+      POSTGRES_PASSWORD: sigma_owner
+      TZ: UTC
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+      - sigma-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sigma_owner -d sigma"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8
+    ports:
+      - "6379:6379"
+
+  app:                                  # 애플리케이션 (먼저 ./gradlew build)
+    build: .
+    profiles: ["app"]                   # docker compose --profile app up -d 로 함께 실행
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      SIGMA_DB_URL: jdbc:postgresql://postgres:5432/sigma
+      SIGMA_MAIL_HOST: mailpit
+      SIGMA_PUBLIC_BASE_URL: http://localhost:8090
+    ports:
+      - "8090:8080"                     # 호스트 8090 → 컨테이너 8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  mailpit:                              # 메일 발송 확인용 (웹 UI: http://localhost:8025)
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  sigma-pgdata:
+    name: 05_src_sigma-pgdata   # 기존 데이터 볼륨(프로젝트 이름 변경 전 생성) 그대로 사용

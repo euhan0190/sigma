@@ -1,0 +1,1686 @@
+openapi: 3.1.0
+info:
+  title: Sigma 학원관리 SaaS API
+  version: 0.1.0
+  summary: MVP(P1) 핵심 API 명세 초안
+  description: |
+    - 규약: 02_api-conventions.md
+    - 전체 목록: 03_api-catalog.md (이 파일에는 ✅ 표시된 API만 상세 정의)
+    - 권한 코드: 01_permission-codes.md — 각 operation의 `x-permission`에 표기
+    - 학원(테넌트)은 Access Token의 `tid` 클레임으로만 결정됩니다.
+  contact:
+    name: Sigma 개발팀
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: https://api.sigma.example/api/v1
+    description: 운영
+  - url: http://localhost:8080/api/v1
+    description: 로컬
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: auth
+    description: 가입·로그인·토큰
+  - name: students
+    description: 학생 관리 (M-AC-02)
+  - name: classes
+    description: 반·시간표·수업 회차 (M-AC-04)
+  - name: attendance
+    description: 출결 (M-AC-05)
+  - name: billing
+    description: 청구·수납 (M-AC-07)
+  - name: messaging
+    description: 문자·알림톡 (M-AC-08)
+  - name: subscription
+    description: 학원 구독 (M-AC-11)
+  - name: portal
+    description: 학부모·학생 포털 (M-PT)
+  - name: pay
+    description: 결제 링크 (로그인 없음)
+
+paths:
+  # ===================================================================
+  # 인증
+  # ===================================================================
+  /public/signup/verification:
+    post:
+      tags: [auth]
+      operationId: sendSignupVerification
+      summary: 가입 인증번호 발송
+      security: []
+      x-requirements: [FR-CM-001]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [channel, target]
+              properties:
+                channel: { type: string, enum: [EMAIL, SMS] }
+                target: { type: string, description: 이메일 주소 또는 휴대폰 번호, examples: ["010-1234-5678"] }
+      responses:
+        '202':
+          description: 발송 요청됨
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [verificationId, expiresAt]
+                properties:
+                  verificationId: { $ref: '#/components/schemas/Id' }
+                  expiresAt: { type: string, format: date-time }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /public/signup:
+    post:
+      tags: [auth]
+      operationId: signup
+      summary: 원장 가입 + 학원 개설 (14일 체험 시작)
+      security: []
+      x-requirements: [FR-CM-001, FR-CM-008]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SignupRequest' }
+      responses:
+        '201':
+          description: 가입 완료. 개설한 학원으로 바로 로그인된 토큰을 돌려줍니다.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      summary: 로그인 (소속 학원 목록 반환)
+      security: []
+      x-requirements: [FR-CM-002]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [loginId, password]
+              properties:
+                loginId: { type: string }
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: 인증 성공. MFA가 켜진 계정이면 `mfaRequired=true`이고 `/auth/login/mfa`를 거쳐야 합니다.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LoginResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '423':
+          description: 5회 실패로 계정 잠김 (ACCOUNT_LOCKED)
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /auth/tenant-session:
+    post:
+      tags: [auth]
+      operationId: createTenantSession
+      summary: 학원 선택 → Access/Refresh 토큰 발급
+      description: 로그인 응답의 `loginToken`을 Bearer로 보냅니다. 학원 전환 시에도 사용합니다.
+      x-requirements: [FR-CM-007]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tenantId]
+              properties:
+                tenantId: { $ref: '#/components/schemas/Id' }
+      responses:
+        '200':
+          description: 토큰 발급
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /auth/token/refresh:
+    post:
+      tags: [auth]
+      operationId: refreshToken
+      summary: 토큰 재발급 (Refresh 회전)
+      security: []
+      x-requirements: [NFR-SEC-008]
+      description: 웹은 HttpOnly 쿠키 `sigma_rt`, 그 밖의 클라이언트는 본문의 `refreshToken`을 사용합니다.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken: { type: string }
+      responses:
+        '200':
+          description: 새 토큰
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /auth/me:
+    get:
+      tags: [auth]
+      operationId: getMe
+      summary: 내 정보·현재 학원·권한
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  # ===================================================================
+  # 학생
+  # ===================================================================
+  /academy/students:
+    get:
+      tags: [students]
+      operationId: listStudents
+      summary: 학생 목록
+      x-permission: STUDENT_READ
+      x-requirements: [FR-AC-012]
+      parameters:
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/StudentStatus' } }
+        - { name: classGroupId, in: query, schema: { $ref: '#/components/schemas/Id' } }
+        - { name: grade, in: query, schema: { type: string } }
+        - { name: school, in: query, schema: { type: string } }
+        - name: q
+          in: query
+          description: 이름 또는 연락처 뒷자리 4자리
+          schema: { type: string }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Size' }
+        - { $ref: '#/components/parameters/Sort' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageEnvelope'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items: { $ref: '#/components/schemas/StudentSummary' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [students]
+      operationId: createStudent
+      summary: 학생 등록
+      description: 재원생 수가 요금제 한도를 넘으면 `403 STUDENT_LIMIT_EXCEEDED`.
+      x-permission: STUDENT_WRITE
+      x-requirements: [FR-AC-010, FR-AC-016]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StudentCreateRequest' }
+      responses:
+        '201':
+          description: 등록됨
+          headers:
+            Location: { schema: { type: string } }
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /academy/students/{studentId}:
+    parameters:
+      - $ref: '#/components/parameters/StudentId'
+    get:
+      tags: [students]
+      operationId: getStudent
+      summary: 학생 상세
+      x-permission: STUDENT_READ
+      x-requirements: [FR-AC-013]
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentDetail' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [students]
+      operationId: updateStudent
+      summary: 학생 수정
+      x-permission: STUDENT_WRITE
+      x-requirements: [FR-AC-010]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StudentUpdateRequest' }
+      responses:
+        '200':
+          description: 수정됨
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
+  /academy/students/{studentId}/status-changes:
+    parameters:
+      - $ref: '#/components/parameters/StudentId'
+    post:
+      tags: [students]
+      operationId: changeStudentStatus
+      summary: 휴원·복원·퇴원 처리
+      description: |
+        퇴원·휴원 시 진행 중인 반 배정은 `effectiveOn` 기준으로 종료되고, 이후 일괄 청구 대상에서 빠집니다.
+        복원(ENROLLED) 시 요금제 한도를 다시 검사합니다.
+      x-permission: STUDENT_WRITE
+      x-requirements: [FR-AC-014]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [toStatus, effectiveOn]
+              properties:
+                toStatus: { $ref: '#/components/schemas/StudentStatus' }
+                effectiveOn: { type: string, format: date }
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200':
+          description: 변경됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentDetail' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ===================================================================
+  # 반·시간표·수업
+  # ===================================================================
+  /academy/class-groups:
+    get:
+      tags: [classes]
+      operationId: listClassGroups
+      summary: 반 목록
+      description: 강사(ASSIGNED 범위)는 담당 반만 조회됩니다.
+      x-permission: CLASS_READ
+      x-requirements: [FR-AC-031]
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [ACTIVE, CLOSED] } }
+        - { name: teacherMemberId, in: query, schema: { $ref: '#/components/schemas/Id' } }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Size' }
+      responses:
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageEnvelope'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items: { $ref: '#/components/schemas/ClassGroupSummary' }
+    post:
+      tags: [classes]
+      operationId: createClassGroup
+      summary: 반 생성 (주간 시간표 포함)
+      description: 생성 즉시 시작일부터 4주치 수업 회차(lesson)를 만듭니다. 이후는 일 배치가 생성합니다.
+      x-permission: CLASS_WRITE
+      x-requirements: [FR-AC-031, FR-AC-033]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ClassGroupCreateRequest' }
+      responses:
+        '201':
+          description: 생성됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClassGroupDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /academy/class-groups/{classGroupId}:
+    parameters:
+      - $ref: '#/components/parameters/ClassGroupId'
+    get:
+      tags: [classes]
+      operationId: getClassGroup
+      summary: 반 상세 (수강생, 주간 시간표)
+      x-permission: CLASS_READ
+      x-requirements: [FR-AC-031]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClassGroupDetail' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /academy/class-groups/{classGroupId}/enrollments:
+    parameters:
+      - $ref: '#/components/parameters/ClassGroupId'
+    post:
+      tags: [classes]
+      operationId: enrollStudents
+      summary: 학생 반 배정 (여러 명)
+      description: 정원을 넘거나 같은 기간에 이미 배정된 학생이 있으면 `409 CONFLICT`이며 전체가 취소됩니다.
+      x-permission: CLASS_WRITE
+      x-requirements: [FR-AC-032]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [studentIds, startDate]
+              properties:
+                studentIds:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  items: { $ref: '#/components/schemas/Id' }
+                startDate: { type: string, format: date }
+      responses:
+        '201':
+          description: 배정됨
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Enrollment' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /academy/timetable:
+    get:
+      tags: [classes]
+      operationId: getTimetable
+      summary: 시간표 (반·강사·강의실 기준)
+      description: 같은 시간에 강사 또는 강의실이 겹치는 회차는 `conflicts`에 표시합니다(경고).
+      x-permission: CLASS_READ
+      x-requirements: [FR-AC-033]
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date }, description: 최대 31일 }
+        - { name: view, in: query, schema: { type: string, enum: [class, teacher, classroom], default: class } }
+        - { name: targetId, in: query, schema: { $ref: '#/components/schemas/Id' }, description: view 대상 ID (없으면 전체) }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [lessons, conflicts]
+                properties:
+                  lessons:
+                    type: array
+                    items: { $ref: '#/components/schemas/Lesson' }
+                  conflicts:
+                    type: array
+                    items:
+                      type: object
+                      required: [type, lessonIds]
+                      properties:
+                        type: { type: string, enum: [TEACHER, CLASSROOM] }
+                        lessonIds:
+                          type: array
+                          items: { $ref: '#/components/schemas/Id' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /academy/lessons:
+    get:
+      tags: [classes]
+      operationId: listLessons
+      summary: 수업 회차 목록
+      x-permission: CLASS_READ
+      x-requirements: [FR-AC-033, FR-AC-040]
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date } }
+        - { name: classGroupId, in: query, schema: { $ref: '#/components/schemas/Id' } }
+      responses:
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Lesson' }
+
+  # ===================================================================
+  # 출결
+  # ===================================================================
+  /academy/lessons/{lessonId}/attendance:
+    parameters:
+      - $ref: '#/components/parameters/LessonId'
+    get:
+      tags: [attendance]
+      operationId: getLessonAttendance
+      summary: 회차 출결부
+      description: 해당 회차 시점에 배정된 수강생 전체와 현재 출결 상태(미체크는 null)를 돌려줍니다.
+      x-permission: ATTENDANCE_READ
+      x-requirements: [FR-AC-040]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttendanceSheet' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [attendance]
+      operationId: saveLessonAttendance
+      summary: 회차 출결 일괄 저장
+      description: 보낸 학생만 갱신합니다(부분 저장). 결석 처리 시 알림 규칙이 켜져 있으면 학부모에게 알립니다.
+      x-permission: ATTENDANCE_WRITE
+      x-requirements: [FR-AC-040, FR-AC-042]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [records]
+              properties:
+                records:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required: [studentId, status]
+                    properties:
+                      studentId: { $ref: '#/components/schemas/Id' }
+                      status: { $ref: '#/components/schemas/AttendanceStatus' }
+                      memo: { type: string, maxLength: 200 }
+      responses:
+        '200':
+          description: 저장됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttendanceSheet' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ===================================================================
+  # 청구·수납
+  # ===================================================================
+  /academy/invoices/monthly-batch/preview:
+    post:
+      tags: [billing]
+      operationId: previewMonthlyBatch
+      summary: 월 일괄 청구 미리보기
+      description: 실제로 저장하지 않고 대상 학생·금액·할인을 계산합니다. 이미 청구된 학생은 `alreadyIssued`에 표시합니다.
+      x-permission: BILLING_WRITE
+      x-requirements: [FR-AC-061]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MonthlyBatchRequest' }
+      responses:
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MonthlyBatchResult' }
+
+  /academy/invoices/monthly-batch:
+    post:
+      tags: [billing]
+      operationId: runMonthlyBatch
+      summary: 월 일괄 청구 실행
+      description: 재원생(ENROLLED) 중 해당 월에 수강 중인 학생에게 청구서를 만듭니다. 이미 청구된 학생은 건너뜁니다(멱등).
+      x-permission: BILLING_WRITE
+      x-requirements: [FR-AC-061, NFR-PRF-003]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MonthlyBatchRequest' }
+      responses:
+        '201':
+          description: 생성됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MonthlyBatchResult' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /academy/invoices:
+    get:
+      tags: [billing]
+      operationId: listInvoices
+      summary: 청구서 목록
+      x-permission: BILLING_READ
+      x-requirements: [FR-AC-061, FR-AC-064]
+      parameters:
+        - { name: billingMonth, in: query, schema: { $ref: '#/components/schemas/YearMonth' } }
+        - name: status
+          in: query
+          style: form
+          explode: false
+          schema:
+            type: array
+            items: { $ref: '#/components/schemas/InvoiceStatus' }
+        - { name: studentId, in: query, schema: { $ref: '#/components/schemas/Id' } }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Size' }
+        - { $ref: '#/components/parameters/Sort' }
+      responses:
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageEnvelope'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items: { $ref: '#/components/schemas/InvoiceSummary' }
+                      totals:
+                        type: object
+                        properties:
+                          totalAmount: { $ref: '#/components/schemas/Money' }
+                          paidAmount: { $ref: '#/components/schemas/Money' }
+                          unpaidAmount: { $ref: '#/components/schemas/Money' }
+
+  /academy/invoices/{invoiceId}:
+    parameters:
+      - $ref: '#/components/parameters/InvoiceId'
+    get:
+      tags: [billing]
+      operationId: getInvoice
+      summary: 청구서 상세
+      x-permission: BILLING_READ
+      x-requirements: [FR-AC-061]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceDetail' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /academy/invoices/send:
+    post:
+      tags: [billing]
+      operationId: sendInvoices
+      summary: 청구서·결제 링크 발송
+      description: 학생별 기본 보호자에게 알림톡(실패 시 SMS)으로 결제 링크를 보냅니다. 메시지 포인트가 차감됩니다.
+      x-permission: [BILLING_WRITE, MESSAGE_SEND]
+      x-requirements: [FR-AC-062]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [invoiceIds]
+              properties:
+                invoiceIds:
+                  type: array
+                  minItems: 1
+                  maxItems: 1000
+                  items: { $ref: '#/components/schemas/Id' }
+      responses:
+        '202':
+          description: 발송 요청됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MessageSendSummary' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /academy/invoices/{invoiceId}/payments:
+    parameters:
+      - $ref: '#/components/parameters/InvoiceId'
+    post:
+      tags: [billing]
+      operationId: recordOfflinePayment
+      summary: 오프라인 수납 등록 (현금·계좌이체)
+      x-permission: PAYMENT_WRITE
+      x-requirements: [FR-AC-063]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [method, amount, paidAt]
+              properties:
+                method: { type: string, enum: [CASH, TRANSFER] }
+                amount: { $ref: '#/components/schemas/Money' }
+                paidAt: { type: string, format: date-time }
+                payerName: { type: string }
+                memo: { type: string, maxLength: 200 }
+      responses:
+        '201':
+          description: 등록됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceDetail' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ===================================================================
+  # 메시지
+  # ===================================================================
+  /academy/message-sends/estimate:
+    post:
+      tags: [messaging]
+      operationId: estimateMessageSend
+      summary: 수신자 수·예상 포인트 계산
+      x-permission: MESSAGE_SEND
+      x-requirements: [FR-AC-071]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MessageSendRequest' }
+      responses:
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [recipientCount, excludedCount, estimatedPoints, balance, sendable]
+                properties:
+                  recipientCount: { type: integer }
+                  excludedCount: { type: integer, description: 수신 거부·번호 없음 등으로 제외된 수 }
+                  estimatedPoints: { type: integer }
+                  balance: { type: integer }
+                  sendable: { type: boolean }
+                  blockedReason:
+                    type: [string, 'null']
+                    enum: [INSUFFICIENT_POINTS, AD_NIGHT_TIME, null]
+
+  /academy/message-sends:
+    post:
+      tags: [messaging]
+      operationId: createMessageSend
+      summary: 문자·알림톡 발송 (즉시·예약)
+      description: |
+        - 포인트가 부족하면 `422 INSUFFICIENT_POINTS`
+        - 광고성(`isAd=true`)은 21시~08시 발송·예약 불가, 수신 동의자에게만 발송, `(광고)` 표기와 수신거부 안내 자동 추가
+        - 강사는 담당 반 수신자만 지정할 수 있음
+      x-permission: MESSAGE_SEND
+      x-requirements: [FR-AC-070, FR-AC-071, FR-AC-074]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MessageSendRequest' }
+      responses:
+        '202':
+          description: 접수됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MessageSendSummary' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  # ===================================================================
+  # 구독
+  # ===================================================================
+  /academy/subscription:
+    get:
+      tags: [subscription]
+      operationId: getSubscription
+      summary: 현재 구독·사용량
+      x-permission: SUBSCRIPTION_MANAGE
+      x-requirements: [FR-AC-103]
+      responses:
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Subscription' }
+
+  /academy/plans:
+    get:
+      tags: [subscription]
+      operationId: listPlans
+      summary: 선택 가능한 요금제
+      x-permission: SUBSCRIPTION_MANAGE
+      x-requirements: [FR-AC-103]
+      responses:
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Plan' }
+
+  /academy/subscription/change:
+    post:
+      tags: [subscription]
+      operationId: changeSubscription
+      summary: 요금제 변경 또는 체험 후 첫 결제
+      description: |
+        - 업그레이드: 즉시 적용, 남은 기간 일할 계산 금액을 바로 결제
+        - 다운그레이드: 다음 결제 주기부터 적용(`next_plan_id`), 새 한도를 넘으면 `409 CONFLICT`
+        - 체험 중: `billingKeyAuthCode`(PG 빌링키 발급 인증값)가 필수이며 첫 결제 후 ACTIVE 전환
+      x-permission: SUBSCRIPTION_MANAGE
+      x-requirements: [FR-AC-103, FR-AC-104, FR-PA-013]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [planCode, billingCycle]
+              properties:
+                planCode: { type: string, examples: [STANDARD] }
+                billingCycle: { type: string, enum: [MONTHLY, YEARLY] }
+                billingKeyAuthCode: { type: string, description: 결제수단 신규 등록 시 PG에서 받은 인증값 }
+                couponCode: { type: string }
+      responses:
+        '200':
+          description: 변경됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Subscription' }
+        '402':
+          description: 결제 실패 (EXTERNAL_SERVICE_ERROR 또는 카드 거절)
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ===================================================================
+  # 포털
+  # ===================================================================
+  /portal/children:
+    get:
+      tags: [portal]
+      operationId: listChildren
+      summary: 연결된 자녀 목록 (학생 계정은 본인 1명)
+      x-permission: PORTAL_READ
+      x-requirements: [FR-PT-007]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [studentId, name]
+                  properties:
+                    studentId: { $ref: '#/components/schemas/Id' }
+                    name: { type: string }
+                    grade: { type: string }
+                    classGroupNames:
+                      type: array
+                      items: { type: string }
+
+  /portal/children/{studentId}/home:
+    parameters:
+      - $ref: '#/components/parameters/StudentId'
+    get:
+      tags: [portal]
+      operationId: getPortalHome
+      summary: 포털 홈 (오늘 수업, 최근 알림, 미납)
+      x-permission: PORTAL_READ
+      x-requirements: [FR-PT-001]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [todayLessons, unpaidInvoices, recentNotices]
+                properties:
+                  todayLessons:
+                    type: array
+                    items: { $ref: '#/components/schemas/Lesson' }
+                  todayCheckIns:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        direction: { type: string, enum: [IN, OUT] }
+                        checkedAt: { type: string, format: date-time }
+                  unpaidInvoices:
+                    type: array
+                    items: { $ref: '#/components/schemas/InvoiceSummary' }
+                  recentNotices:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { $ref: '#/components/schemas/Id' }
+                        title: { type: string }
+                        publishedAt: { type: string, format: date-time }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /portal/children/{studentId}/invoices:
+    parameters:
+      - $ref: '#/components/parameters/StudentId'
+    get:
+      tags: [portal]
+      operationId: listPortalInvoices
+      summary: 자녀 청구서 목록 (결제 링크 포함)
+      x-permission: PORTAL_PAY
+      x-requirements: [FR-PT-005]
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Size' }
+      responses:
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageEnvelope'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          allOf:
+                            - $ref: '#/components/schemas/InvoiceSummary'
+                            - type: object
+                              properties:
+                                payUrl: { type: [string, 'null'], format: uri }
+
+  # ===================================================================
+  # 결제 링크 (로그인 없음)
+  # ===================================================================
+  /public/pay/{payToken}:
+    parameters:
+      - $ref: '#/components/parameters/PayToken'
+    get:
+      tags: [pay]
+      operationId: getPayableInvoice
+      summary: 결제할 청구서 요약
+      security: []
+      x-requirements: [FR-AC-062]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayableInvoice' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: 이미 결제됐거나 취소된 청구서 (INVALID_STATE)
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
+  /public/pay/{payToken}/prepare:
+    parameters:
+      - $ref: '#/components/parameters/PayToken'
+    post:
+      tags: [pay]
+      operationId: preparePayment
+      summary: 결제 준비 (PG 결제창 파라미터 발급)
+      security: []
+      x-requirements: [FR-AC-062]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [method]
+              properties:
+                method: { type: string, enum: [CARD, EASY_PAY, VIRTUAL_ACCOUNT] }
+      responses:
+        '200':
+          description: 결제창 호출 정보
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [paymentId, pgProvider, storeId, orderName, amount]
+                properties:
+                  paymentId: { type: string, description: PG에 넘길 주문 ID }
+                  pgProvider: { type: string }
+                  storeId: { type: string, description: 학원 가맹점 ID }
+                  orderName: { type: string }
+                  amount: { $ref: '#/components/schemas/Money' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /public/pay/{payToken}/confirm:
+    parameters:
+      - $ref: '#/components/parameters/PayToken'
+    post:
+      tags: [pay]
+      operationId: confirmPayment
+      summary: 결제 승인 확인
+      description: 클라이언트가 보낸 값만 믿지 않고 PG 조회 API로 금액·상태를 다시 확인한 뒤 수납 처리합니다.
+      security: []
+      x-requirements: [FR-AC-062, NFR-INT-003]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paymentId, pgTxId]
+              properties:
+                paymentId: { type: string }
+                pgTxId: { type: string }
+      responses:
+        '200':
+          description: 결제 완료 (가상계좌는 입금 대기)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, enum: [PAID, PENDING] }
+                  receiptUrl: { type: [string, 'null'], format: uri }
+                  virtualAccount:
+                    type: [object, 'null']
+                    properties:
+                      bank: { type: string }
+                      accountNo: { type: string }
+                      dueAt: { type: string, format: date-time }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '502': { $ref: '#/components/responses/BadGateway' }
+
+# =====================================================================
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  headers:
+    ETag:
+      description: 리소스 버전. 수정 시 If-Match로 보냅니다.
+      schema: { type: string }
+
+  parameters:
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 0, default: 0 }
+    Size:
+      name: size
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    Sort:
+      name: sort
+      in: query
+      description: '`필드,asc|desc` 형식. 여러 개 가능'
+      schema: { type: string, examples: ['name,asc'] }
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema: { type: string }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, format: uuid }
+    StudentId:
+      name: studentId
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+    ClassGroupId:
+      name: classGroupId
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+    LessonId:
+      name: lessonId
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+    InvoiceId:
+      name: invoiceId
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+    PayToken:
+      name: payToken
+      in: path
+      required: true
+      schema: { type: string, minLength: 32 }
+
+  responses:
+    BadRequest:
+      description: 입력값 오류 (VALIDATION_FAILED)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Unauthorized:
+      description: 인증 실패 (UNAUTHENTICATED, TOKEN_EXPIRED)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Forbidden:
+      description: 권한·요금제·한도·학원 상태로 거부 (PERMISSION_DENIED, FEATURE_NOT_IN_PLAN, *_LIMIT_EXCEEDED, TENANT_SUSPENDED)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NotFound:
+      description: 없거나 데이터 범위 밖 (NOT_FOUND)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Conflict:
+      description: 중복 또는 상태 충돌 (CONFLICT, INVALID_STATE)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    PreconditionFailed:
+      description: 버전 불일치 (PRECONDITION_FAILED)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Unprocessable:
+      description: 처리 불가 (IDEMPOTENCY_KEY_REUSED, INSUFFICIENT_POINTS)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    TooManyRequests:
+      description: 요청 한도 초과 (RATE_LIMITED)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    BadGateway:
+      description: 외부 연동 실패 (EXTERNAL_SERVICE_ERROR)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+
+  schemas:
+    # ---------------- 공통 ----------------
+    Id:
+      type: string
+      format: uuid
+      examples: ['0192f3a1-7c2e-7b3a-9f1d-2a6b8c0d4e5f']
+    Money:
+      type: integer
+      format: int64
+      minimum: 0
+      description: 원(KRW)
+    YearMonth:
+      type: string
+      pattern: '^\d{4}-(0[1-9]|1[0-2])$'
+      examples: ['2026-03']
+    MaskedPhone:
+      type: string
+      examples: ['010-****-5678']
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details
+      required: [title, status, code]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        code: { type: string, examples: [STUDENT_LIMIT_EXCEEDED] }
+        detail: { type: string }
+        instance: { type: string }
+        traceId: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field: { type: string }
+              message: { type: string }
+    PageEnvelope:
+      type: object
+      required: [content, page]
+      properties:
+        content:
+          type: array
+          items: {}
+        page:
+          type: object
+          required: [number, size, totalElements, totalPages]
+          properties:
+            number: { type: integer }
+            size: { type: integer }
+            totalElements: { type: integer, format: int64 }
+            totalPages: { type: integer }
+
+    # ---------------- 인증 ----------------
+    SignupRequest:
+      type: object
+      required: [verificationId, verificationCode, loginId, password, name, phone, academy, agreements]
+      properties:
+        verificationId: { $ref: '#/components/schemas/Id' }
+        verificationCode: { type: string, pattern: '^\d{6}$' }
+        loginId: { type: string, minLength: 4, maxLength: 30 }
+        password: { type: string, format: password, minLength: 10, maxLength: 64 }
+        name: { type: string, maxLength: 50 }
+        email: { type: string, format: email }
+        phone: { type: string }
+        academy:
+          type: object
+          required: [name]
+          properties:
+            name: { type: string, maxLength: 100 }
+            businessNo: { type: string, pattern: '^\d{3}-\d{2}-\d{5}$' }
+            academyRegNo: { type: string }
+            address: { type: string }
+        agreements:
+          type: array
+          description: 동의한 약관 ID 목록 (필수 약관 모두 포함해야 함)
+          items:
+            type: object
+            required: [termsId, agreed]
+            properties:
+              termsId: { $ref: '#/components/schemas/Id' }
+              agreed: { type: boolean }
+        couponCode: { type: string }
+    LoginResponse:
+      type: object
+      required: [loginToken, mfaRequired, tenants]
+      properties:
+        loginToken: { type: string, description: 학원 선택·MFA용 임시 토큰 (5분) }
+        mfaRequired: { type: boolean }
+        isPlatformOperator: { type: boolean }
+        tenants:
+          type: array
+          items:
+            type: object
+            required: [tenantId, name, roleCode, tenantStatus]
+            properties:
+              tenantId: { $ref: '#/components/schemas/Id' }
+              name: { type: string }
+              logoUrl: { type: [string, 'null'] }
+              roleCode: { type: string, examples: [OWNER, TEACHER, GUARDIAN] }
+              tenantStatus: { $ref: '#/components/schemas/TenantStatus' }
+    TokenResponse:
+      type: object
+      required: [accessToken, expiresIn]
+      properties:
+        accessToken: { type: string }
+        expiresIn: { type: integer, description: 초, examples: [900] }
+        refreshToken: { type: string, description: 웹 클라이언트는 쿠키로만 전달되고 본문에는 없음 }
+    Me:
+      type: object
+      required: [userId, name, tenant, member, permissions]
+      properties:
+        userId: { $ref: '#/components/schemas/Id' }
+        name: { type: string }
+        tenant:
+          type: object
+          required: [id, name, status, planCode]
+          properties:
+            id: { $ref: '#/components/schemas/Id' }
+            name: { type: string }
+            status: { $ref: '#/components/schemas/TenantStatus' }
+            planCode: { type: string }
+            trialEndsAt: { type: [string, 'null'], format: date-time }
+            features:
+              type: array
+              description: 요금제에서 사용 가능한 기능 코드
+              items: { type: string }
+        member:
+          type: object
+          required: [id, roleCode, dataScope]
+          properties:
+            id: { $ref: '#/components/schemas/Id' }
+            roleCode: { type: string }
+            dataScope: { type: string, enum: [ALL, BRANCH, ASSIGNED, SELF] }
+            branchIds:
+              type: array
+              items: { $ref: '#/components/schemas/Id' }
+        permissions:
+          type: array
+          description: 화면 메뉴 표시에 사용. 서버는 요청마다 다시 검사합니다.
+          items: { type: string }
+        impersonatedBy: { type: [string, 'null'] }
+
+    TenantStatus:
+      type: string
+      enum: [TRIAL, ACTIVE, PAST_DUE, SUSPENDED, CANCELED]
+
+    # ---------------- 학생 ----------------
+    StudentStatus:
+      type: string
+      enum: [ENROLLED, PAUSED, WITHDRAWN]
+    GuardianInput:
+      type: object
+      required: [name, phone, relation]
+      properties:
+        name: { type: string, maxLength: 50 }
+        phone: { type: string }
+        relation: { type: string, enum: [MOTHER, FATHER, GRANDPARENT, OTHER] }
+        isPrimary: { type: boolean, default: false }
+        receiveMarketing: { type: boolean, default: false }
+    Guardian:
+      type: object
+      required: [id, name, phone, relation, isPrimary, portalLinked]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        name: { type: string }
+        phone: { $ref: '#/components/schemas/MaskedPhone' }
+        relation: { type: string }
+        isPrimary: { type: boolean }
+        portalLinked: { type: boolean, description: 포털 가입 여부 }
+    StudentBase:
+      type: object
+      required: [name]
+      properties:
+        branchId: { $ref: '#/components/schemas/Id' }
+        studentNo: { type: string, maxLength: 20, description: 생략하면 자동 부여 }
+        name: { type: string, maxLength: 50 }
+        birthDate: { type: string, format: date }
+        gender: { type: string, enum: [M, F] }
+        schoolName: { type: string, maxLength: 100 }
+        grade: { type: string, examples: [중2] }
+        phone: { type: string }
+        memo: { type: string, maxLength: 2000 }
+    StudentCreateRequest:
+      allOf:
+        - $ref: '#/components/schemas/StudentBase'
+        - type: object
+          required: [guardians]
+          properties:
+            enrolledOn: { type: string, format: date }
+            guardians:
+              type: array
+              minItems: 1
+              items: { $ref: '#/components/schemas/GuardianInput' }
+            classGroupIds:
+              type: array
+              description: 등록과 동시에 배정할 반
+              items: { $ref: '#/components/schemas/Id' }
+    StudentUpdateRequest:
+      $ref: '#/components/schemas/StudentBase'
+    StudentSummary:
+      type: object
+      required: [id, studentNo, name, status]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        studentNo: { type: string }
+        name: { type: string }
+        schoolName: { type: [string, 'null'] }
+        grade: { type: [string, 'null'] }
+        status: { $ref: '#/components/schemas/StudentStatus' }
+        primaryGuardianPhone: { $ref: '#/components/schemas/MaskedPhone' }
+        classGroupNames:
+          type: array
+          items: { type: string }
+        unpaidAmount: { $ref: '#/components/schemas/Money' }
+    StudentDetail:
+      allOf:
+        - $ref: '#/components/schemas/StudentSummary'
+        - type: object
+          required: [branchId, enrolledOn, guardians, enrollments]
+          properties:
+            branchId: { $ref: '#/components/schemas/Id' }
+            birthDate: { type: [string, 'null'], description: '마스킹 (예: 2012-**-**)' }
+            gender: { type: [string, 'null'] }
+            phone: { oneOf: [{ $ref: '#/components/schemas/MaskedPhone' }, { type: 'null' }] }
+            enrolledOn: { type: string, format: date }
+            withdrawnOn: { type: [string, 'null'], format: date }
+            memo: { type: [string, 'null'] }
+            guardians:
+              type: array
+              items: { $ref: '#/components/schemas/Guardian' }
+            enrollments:
+              type: array
+              items: { $ref: '#/components/schemas/Enrollment' }
+
+    # ---------------- 반·수업 ----------------
+    WeeklySlot:
+      type: object
+      required: [dayOfWeek, startTime, endTime]
+      properties:
+        dayOfWeek: { type: integer, minimum: 1, maximum: 7, description: 1=월 ~ 7=일 }
+        startTime: { type: string, pattern: '^([01]\d|2[0-3]):[0-5]\d$', examples: ['19:00'] }
+        endTime: { type: string, pattern: '^([01]\d|2[0-3]):[0-5]\d$', examples: ['21:00'] }
+        classroomId: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
+    ClassGroupCreateRequest:
+      type: object
+      required: [branchId, courseId, name, startDate, tuitionAmount, schedule]
+      properties:
+        branchId: { $ref: '#/components/schemas/Id' }
+        courseId: { $ref: '#/components/schemas/Id' }
+        name: { type: string, maxLength: 100 }
+        teacherMemberId: { $ref: '#/components/schemas/Id' }
+        capacity: { type: integer, minimum: 1 }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+        billingType: { type: string, enum: [MONTHLY], default: MONTHLY, description: MVP는 MONTHLY만 (CL-005) }
+        tuitionAmount: { $ref: '#/components/schemas/Money' }
+        schedule:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/WeeklySlot' }
+    ClassGroupSummary:
+      type: object
+      required: [id, name, courseName, status, enrolledCount]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        name: { type: string }
+        courseName: { type: string }
+        subjectName: { type: string }
+        teacherName: { type: [string, 'null'] }
+        capacity: { type: [integer, 'null'] }
+        enrolledCount: { type: integer }
+        tuitionAmount: { $ref: '#/components/schemas/Money' }
+        status: { type: string, enum: [ACTIVE, CLOSED] }
+        scheduleText: { type: string, examples: ['월·수 19:00-21:00'] }
+    ClassGroupDetail:
+      allOf:
+        - $ref: '#/components/schemas/ClassGroupSummary'
+        - type: object
+          required: [branchId, startDate, schedule, students]
+          properties:
+            branchId: { $ref: '#/components/schemas/Id' }
+            teacherMemberId: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
+            startDate: { type: string, format: date }
+            endDate: { type: [string, 'null'], format: date }
+            schedule:
+              type: array
+              items: { $ref: '#/components/schemas/WeeklySlot' }
+            students:
+              type: array
+              items:
+                type: object
+                required: [enrollmentId, studentId, name, startDate]
+                properties:
+                  enrollmentId: { $ref: '#/components/schemas/Id' }
+                  studentId: { $ref: '#/components/schemas/Id' }
+                  name: { type: string }
+                  startDate: { type: string, format: date }
+    Enrollment:
+      type: object
+      required: [id, studentId, classGroupId, classGroupName, startDate]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        studentId: { $ref: '#/components/schemas/Id' }
+        classGroupId: { $ref: '#/components/schemas/Id' }
+        classGroupName: { type: string }
+        startDate: { type: string, format: date }
+        endDate: { type: [string, 'null'], format: date }
+    Lesson:
+      type: object
+      required: [id, classGroupId, classGroupName, startsAt, endsAt, type, status]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        classGroupId: { $ref: '#/components/schemas/Id' }
+        classGroupName: { type: string }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        classroomName: { type: [string, 'null'] }
+        teacherName: { type: [string, 'null'] }
+        type: { type: string, enum: [REGULAR, MAKEUP, EXTRA] }
+        status: { type: string, enum: [SCHEDULED, DONE, CANCELED] }
+        attendanceChecked: { type: boolean }
+
+    # ---------------- 출결 ----------------
+    AttendanceStatus:
+      type: string
+      enum: [PRESENT, LATE, ABSENT, EARLY_LEAVE, EXCUSED]
+    AttendanceSheet:
+      type: object
+      required: [lesson, records]
+      properties:
+        lesson: { $ref: '#/components/schemas/Lesson' }
+        records:
+          type: array
+          items:
+            type: object
+            required: [studentId, name, status]
+            properties:
+              studentId: { $ref: '#/components/schemas/Id' }
+              name: { type: string }
+              status:
+                oneOf:
+                  - $ref: '#/components/schemas/AttendanceStatus'
+                  - type: 'null'
+              memo: { type: [string, 'null'] }
+              checkedAt: { type: [string, 'null'], format: date-time }
+              checkedInAt: { type: [string, 'null'], format: date-time, description: 오늘 등원 시각 }
+
+    # ---------------- 청구·수납 ----------------
+    InvoiceStatus:
+      type: string
+      enum: [UNPAID, PARTIAL, PAID, CANCELED, REFUNDED, PARTIALLY_REFUNDED]
+    MonthlyBatchRequest:
+      type: object
+      required: [billingMonth, dueDate]
+      properties:
+        billingMonth: { $ref: '#/components/schemas/YearMonth' }
+        dueDate: { type: string, format: date }
+        branchId: { $ref: '#/components/schemas/Id' }
+        classGroupIds:
+          type: array
+          description: 생략하면 전체 반
+          items: { $ref: '#/components/schemas/Id' }
+        sendImmediately: { type: boolean, default: false, description: 생성 후 바로 결제 링크 발송 }
+    MonthlyBatchResult:
+      type: object
+      required: [billingMonth, createdCount, skippedCount, totalAmount, items]
+      properties:
+        billingMonth: { $ref: '#/components/schemas/YearMonth' }
+        createdCount: { type: integer }
+        skippedCount: { type: integer }
+        totalAmount: { $ref: '#/components/schemas/Money' }
+        items:
+          type: array
+          items:
+            type: object
+            required: [studentId, studentName, result]
+            properties:
+              studentId: { $ref: '#/components/schemas/Id' }
+              studentName: { type: string }
+              result: { type: string, enum: [CREATED, ALREADY_ISSUED, NO_ENROLLMENT] }
+              invoiceId: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
+              grossAmount: { $ref: '#/components/schemas/Money' }
+              discountAmount: { $ref: '#/components/schemas/Money' }
+              totalAmount: { $ref: '#/components/schemas/Money' }
+    InvoiceSummary:
+      type: object
+      required: [id, invoiceNo, studentId, studentName, title, totalAmount, paidAmount, status, dueDate]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        invoiceNo: { type: string }
+        studentId: { $ref: '#/components/schemas/Id' }
+        studentName: { type: string }
+        billingMonth: { oneOf: [{ $ref: '#/components/schemas/YearMonth' }, { type: 'null' }] }
+        title: { type: string }
+        totalAmount: { $ref: '#/components/schemas/Money' }
+        paidAmount: { $ref: '#/components/schemas/Money' }
+        status: { $ref: '#/components/schemas/InvoiceStatus' }
+        dueDate: { type: string, format: date }
+        sentAt: { type: [string, 'null'], format: date-time }
+    InvoiceDetail:
+      allOf:
+        - $ref: '#/components/schemas/InvoiceSummary'
+        - type: object
+          required: [grossAmount, discountAmount, items, payments]
+          properties:
+            grossAmount: { $ref: '#/components/schemas/Money' }
+            discountAmount: { $ref: '#/components/schemas/Money' }
+            refundedAmount: { $ref: '#/components/schemas/Money' }
+            items:
+              type: array
+              items:
+                type: object
+                required: [description, quantity, unitPrice, discountAmount, amount]
+                properties:
+                  studentTuitionId: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }], description: 이 항목을 만든 학생 수강료 }
+                  classGroupId: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
+                  description: { type: string }
+                  quantity: { type: integer }
+                  unitPrice: { $ref: '#/components/schemas/Money' }
+                  discountAmount: { $ref: '#/components/schemas/Money' }
+                  amount: { $ref: '#/components/schemas/Money' }
+            payments:
+              type: array
+              items:
+                type: object
+                required: [id, method, channel, amount, status]
+                properties:
+                  id: { $ref: '#/components/schemas/Id' }
+                  method: { type: string, enum: [CARD, EASY_PAY, VIRTUAL_ACCOUNT, TRANSFER, CASH] }
+                  channel: { type: string, enum: [ONLINE, OFFLINE] }
+                  amount: { $ref: '#/components/schemas/Money' }
+                  status: { type: string }
+                  paidAt: { type: [string, 'null'], format: date-time }
+    PayableInvoice:
+      type: object
+      required: [academyName, studentName, title, totalAmount, dueDate, items, availableMethods]
+      properties:
+        academyName: { type: string }
+        academyLogoUrl: { type: [string, 'null'] }
+        studentName: { type: string, description: '마스킹 (예: 김*준)' }
+        title: { type: string }
+        totalAmount: { $ref: '#/components/schemas/Money' }
+        dueDate: { type: string, format: date }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              description: { type: string }
+              amount: { $ref: '#/components/schemas/Money' }
+        availableMethods:
+          type: array
+          items: { type: string, enum: [CARD, EASY_PAY, VIRTUAL_ACCOUNT] }
+
+    # ---------------- 메시지 ----------------
+    MessageSendRequest:
+      type: object
+      required: [channel, recipients]
+      properties:
+        channel: { type: string, enum: [SMS, LMS, ALIMTALK] }
+        templateId: { $ref: '#/components/schemas/Id' }
+        content: { type: string, maxLength: 2000, description: 템플릿 미사용 시 필수 }
+        isAd: { type: boolean, default: false }
+        scheduledAt: { type: string, format: date-time }
+        recipients:
+          type: object
+          description: 대상 지정 (합집합, 중복 번호는 1건)
+          properties:
+            all: { type: boolean, default: false }
+            classGroupIds:
+              type: array
+              items: { $ref: '#/components/schemas/Id' }
+            studentIds:
+              type: array
+              items: { $ref: '#/components/schemas/Id' }
+            target: { type: string, enum: [PRIMARY_GUARDIAN, ALL_GUARDIANS, STUDENT], default: PRIMARY_GUARDIAN }
+    MessageSendSummary:
+      type: object
+      required: [id, status, totalCount, pointsReserved]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        status: { type: string, enum: [QUEUED, SENDING, DONE, CANCELED, FAILED] }
+        totalCount: { type: integer }
+        pointsReserved: { type: integer }
+        scheduledAt: { type: [string, 'null'], format: date-time }
+
+    # ---------------- 구독 ----------------
+    Plan:
+      type: object
+      required: [code, name, monthlyPrice, yearlyPrice, features]
+      properties:
+        code: { type: string }
+        name: { type: string }
+        monthlyPrice: { $ref: '#/components/schemas/Money' }
+        yearlyPrice: { $ref: '#/components/schemas/Money' }
+        features:
+          type: array
+          items:
+            type: object
+            required: [code, enabled]
+            properties:
+              code: { type: string }
+              enabled: { type: boolean }
+              limit: { type: [integer, 'null'], description: null = 무제한 }
+    Subscription:
+      type: object
+      required: [status, plan, billingCycle, usage]
+      properties:
+        status: { $ref: '#/components/schemas/TenantStatus' }
+        plan: { $ref: '#/components/schemas/Plan' }
+        billingCycle: { type: string, enum: [MONTHLY, YEARLY] }
+        price: { $ref: '#/components/schemas/Money' }
+        trialEndsAt: { type: [string, 'null'], format: date-time }
+        currentPeriodEnd: { type: [string, 'null'], format: date-time }
+        nextPlanCode: { type: [string, 'null'], description: 다운그레이드 예약 }
+        cancelAtPeriodEnd: { type: boolean }
+        cardDisplay: { type: [string, 'null'], examples: ['신한 ****1234'] }
+        usage:
+          type: object
+          required: [enrolledStudents, staffMembers, messagePoints]
+          properties:
+            enrolledStudents: { type: integer }
+            staffMembers: { type: integer }
+            messagePoints: { type: integer }

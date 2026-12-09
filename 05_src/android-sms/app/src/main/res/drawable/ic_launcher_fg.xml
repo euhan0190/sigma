@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Σ 로고 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M38,34 L70,34 L70,41 L49,41 L61,54 L49,67 L70,67 L70,74 L38,74 L38,69 L51.5,54 L38,39 Z" />
+</vector>
